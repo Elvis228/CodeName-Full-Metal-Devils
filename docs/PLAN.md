@@ -49,3 +49,60 @@ well below 3 GB, workspace < 15 GB. Local commits only; push only with El's appr
 
 Next scope decisions belong to El: the character pipeline, a GPU benchmark run, and the art-lock verdict. Do not add
 content before those.
+
+## Roadmap after v0.1
+
+### v0.2 — Visual uplift (Godot, same slice)
+**Status:** on the roadmap at El's request. Work starts once El gives the go-ahead and the inputs below exist.
+
+**Goal:** move the existing street, cafe, annex and Deep Sea from "clean prototype" to a convincing high-end indie
+look. The goal is better art on the same slice, not more content. Full AAA fidelity is out of reach for this team
+size on any engine. Aim for strong AA quality and judge it against the visual bible.
+
+**Inputs needed first:**
+1. **GPU numbers:** El's benchmark and capture results from a GPU PC. They set the frame budget for everything below.
+2. **Asset source:** either allow the CC0 libraries (Poly Haven and ambientCG download hosts) in the cloud
+   environment, or El supplies asset packs. Anything paid is El's purchase. Each asset's licence is recorded in
+   `assets_manifest.json`.
+3. **Character source:** either MPFB2 with MakeHuman assets (CC0 assets; the GPL add-on is used only as a tool), or a
+   paid or commissioned realistic base. An animation source is needed too (idle, walk, talk). Any account-based
+   service has to be El's account.
+
+**Work, in order of visual impact:**
+1. **Materials:** replace the generated PBR sets with scanned ones (asphalt, brick, concrete, painted metal, grime
+   decals), and add an HDRI sky for reflections. Keep the generators as the offline fallback.
+2. **Architecture and dressing:** a Blender pass that adds irregular facades, depth, trims and denser clutter. Merge
+   static meshes per block, which also cuts the roughly 4.6k draw calls.
+3. **Characters:** realistic civilians, guard and talkers, with skin, hair and cloth materials and the basic
+   animation set. This replaces the mannequin proxies (ADR-002) and unblocks the character gate.
+4. **Lighting:** a LightmapGI bake for static lights, reflection probes per space, and exposure and fog tuned
+   against GPU captures, not lavapipe.
+5. **Evidence:** recapture shots 01–17 on a GPU, run the benchmark before and after, and update the visual review.
+
+**Done when:**
+- El approves the GPU capture set;
+- the 60 FPS gate is measured on the target PC;
+- the character gate is passed, or explicitly deferred by El.
+
+### Engine decision gate (end of v0.2, El decides)
+Decide whether to stay on Godot or move to Unreal Engine. The brief requires owner approval to change engines.
+
+**What carries over to any engine:** meshes, PBR textures, audio, mission, network and dialogue data (JSON), and
+the Blender pipeline. **What would be rewritten:** the gameplay code (GDScript to C++), the UI, the test harness and
+the capture tooling.
+
+- **Blender:** already in the pipeline as Blender 5.3.1 `bpy`, scripted and headless. Its v0.2 role is to import,
+  clean up, UV and LOD scanned assets, bake textures (Cycles on the CPU is slow but works here) and build collision
+  proxies. It needs nothing new beyond the asset-source decision. Limit: Claude works through scripts, so there is
+  no hand sculpting or hand painting; that needs scanned sources or an artist.
+- **Unreal:** prefer Unreal Engine 5 over UE4. UE 4.27 is the final UE4 release and lacks the features that matter
+  for this goal: Lumen dynamic GI, Nanite geometry and MetaHuman characters. Requirements:
+  - El creates the Epic Games account and accepts the Unreal EULA, including its royalty terms. Claude cannot
+    create accounts.
+  - It runs on El's GPU PC, not the cloud container. The container has no GPU, and an Unreal install takes tens of
+    GB (well over 100 GB built from source), far beyond the 15 GB workspace budget.
+  - Visual Studio 2022 with the C++ workload, on Windows.
+  - El's project folder connected to the session through the Claude desktop app's Remote Control, so Claude can
+    run builds, Python editor scripts, automation tests and screenshot captures there.
+  - Code-first working style: C++, editor Python scripting and data, with minimal Blueprints. Blueprints are binary
+    assets that cannot be reviewed in a diff.

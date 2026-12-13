@@ -40,3 +40,5 @@ is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-
    gate.
 2. Decide the character pipeline (licensed human base mesh) to unblock character fidelity.
 3. Review the capture set and the visual bible, then lock or redirect the art. Listen to the audio pass.
+4. Decide the v0.2 visual-uplift inputs: the asset source (allow the CC0 hosts, or supply packs) and the character
+   source. Then decide the engine at the end of v0.2. See "Roadmap after v0.1" in `docs/PLAN.md`.
