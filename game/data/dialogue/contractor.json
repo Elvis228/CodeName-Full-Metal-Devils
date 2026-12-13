@@ -1,0 +1,57 @@
+{
+  "id": "contractor",
+  "speaker": "Pieter Mabaso",
+  "status": "INVENTED_TEST — original noncanonical NPC",
+  "entries": [
+    {"if": {"relay_restored": "relay.vela_07"}, "node": "restored"},
+    {"if": {"has_token": "tok.contractor_scoped"}, "node": "already"},
+    {"if": {"route": "alarm_triggered"}, "node": "alarm"},
+    {"if": null, "node": "intro"}
+  ],
+  "nodes": {
+    "intro": {
+      "text": "Annex is closed to the public, friend. Maintenance contract — VELA-07 is under service.",
+      "choices": [
+        {"text": "Naledi at the Bluenight sent me. The relay has been dark for two nights.", "next": "naledi", "if": {"stage": "accepted"}},
+        {"text": "What kind of maintenance?", "next": "maint"},
+        {"text": "Never mind."}
+      ]
+    },
+    "maint": {
+      "text": "Firmware flash on the routing card. Lane B was isolated for the window. Standard stuff.",
+      "choices": [
+        {"text": "Was lane B ever switched back?", "next": "doubt"},
+        {"text": "Thanks."}
+      ]
+    },
+    "doubt": {
+      "text": "…It's on the change ticket. Somebody signs it off. Usually me.",
+      "effects": [{"add_note": "note.change_ticket"}],
+      "choices": [
+        {"text": "Then let me check it for you. Naledi sent me.", "next": "naledi", "if": {"stage": "accepted"}},
+        {"text": "Thanks."}
+      ]
+    },
+    "naledi": {
+      "text": "Two nights? Our dashboard says green across the board. …Our dashboard also says I'm on leave. Look — I can't let you wander in. You carry a guild licence?",
+      "choices": [
+        {"text": "Candidate licence, registered with the Vela Street guild office.", "next": "token"},
+        {"text": "Forget it. I'll find another way."}
+      ]
+    },
+    "token": {
+      "text": "Fine. One shift, scoped to service and inspection: it opens the front panel and the cabinet, nothing else. Present it at the WaveOS panel by the door. If anything sparks, it was already sparking.",
+      "effects": [{"grant_token": "tok.contractor_scoped"}, {"set_flag": "got_token"}],
+      "choices": [{"text": "Thanks, Pieter."}]
+    },
+    "already": {
+      "text": "You have the token. Panel is left of the front door — WaveOS will ask you to present it."
+    },
+    "restored": {
+      "text": "Dashboard finally agrees with reality. Do me a favour and don't tell my supervisor it was lane B."
+    },
+    "alarm": {
+      "text": "My guard says someone was creeping round the yard. Until that's sorted, nobody gets a token from me."
+    }
+  }
+}

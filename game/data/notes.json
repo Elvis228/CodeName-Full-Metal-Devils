@@ -1,0 +1,7 @@
+{
+  "note.relay_fault": {"title": "VELA-07 diagnostic", "text": "Relay console: routing lane B in PRIVATE mode since maintenance window MW-2207-14. Public traffic to the Civic Exchange is dropped at the relay."},
+  "note.change_ticket": {"title": "Change ticket MW-2207-14", "text": "Pieter Mabaso: lane B was isolated for a firmware flash. Reverting it depends on someone signing the ticket off."},
+  "note.lane_b_private": {"title": "USHER-7's account", "text": "Inside the Civic Exchange: lane B was set PRIVATE. Public traffic 'drowns at the threshold'."},
+  "note.maintenance_override": {"title": "Maglock isolator", "text": "Walkway utility box: a labelled isolator cuts power to the annex maglock circuit. Maglocks are fail-safe — they release when unpowered. The relay feed is separate."},
+  "note.charter": {"title": "Charter of the Civic Exchange", "text": "Lane A carries the public. Lane B carries the public. Lane C carries the service."}
+}

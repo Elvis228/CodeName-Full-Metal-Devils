@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "quiet_signal",
+  "title": "The Quiet Signal",
+  "status": "INVENTED_TEST — noncanonical prototype incident",
+  "relay": "relay.vela_07",
+  "stages": ["not_started", "accepted", "relay_restored", "complete"],
+  "objectives": {
+    "not_started": "Find Naledi Sithole inside the Bluenight Cafe",
+    "accepted": "Reach community relay VELA-07 in the service annex and restore public service",
+    "relay_restored": "Return to Naledi at the Bluenight Cafe and file your report",
+    "complete": "Contract closed. Explore Vela Street freely or restart"
+  },
+  "hints": {
+    "accepted": [
+      "Authorised: ask the relay contractor at the annex gate for a scoped service token",
+      "Quiet: an upper walkway runs above the market toward the annex side yard",
+      "Diver: the cafe's public dive booth connects to the Civic Exchange domain"
+    ]
+  },
+  "reward": {"credits": 400, "standing": 1},
+  "report_options": {
+    "public": {
+      "label": "Full report: the contractor left lane B private — post a public notice",
+      "outcome": "Naledi pins the notice on the cafe board. The contractor's office sends a terse apology by morning."
+    },
+    "discreet": {
+      "label": "Discreet report: service restored — let the contractor correct their own records",
+      "outcome": "Naledi nods. The contractor owes Vela Street a favour, and both of them know it."
+    }
+  }
+}

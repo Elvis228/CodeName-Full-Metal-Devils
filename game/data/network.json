@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "comment": "Fictional, isolated simulation of the Vela Street community relay. No host networking. Shared by the physical street and the Deep Sea domain.",
+  "nodes": {
+    "pwr.annex_main": {"type": "power_source", "label": "Annex supply 3-phase", "on": true},
+    "brk.maglock": {"type": "breaker", "label": "Maglock circuit isolator", "fed_by": "pwr.annex_main", "closed": true},
+    "relay.vela_07": {"type": "relay", "label": "Community relay VELA-07", "fed_by": "pwr.annex_main", "fault": "lane_b_private", "restored": false},
+    "lock.annex_front": {"type": "lock", "label": "Annex front door maglock", "fed_by": "brk.maglock", "requires_scope": "annex.service"},
+    "lock.annex_side": {"type": "lock", "label": "Annex side service door maglock", "fed_by": "brk.maglock", "requires_scope": "annex.service"},
+    "term.annex_front": {"type": "terminal", "label": "WaveOS access panel A-01", "links": ["lock.annex_front", "relay.vela_07"]},
+    "term.annex_console": {"type": "terminal", "label": "WaveOS relay console R-07", "links": ["relay.vela_07"]},
+    "term.cafe_dive": {"type": "terminal", "label": "Bluenight public dive booth", "links": ["domain.civic_exchange"]},
+    "domain.civic_exchange": {"type": "domain", "label": "Civic Exchange public domain", "depends_on": "relay.vela_07"}
+  },
+  "tokens": {
+    "tok.contractor_scoped": {"label": "Scoped service token (contractor, 1 shift)", "scopes": ["annex.service", "relay.inspect"]}
+  },
+  "faults": {
+    "lane_b_private": {
+      "summary": "Routing lane B left in PRIVATE mode after maintenance window",
+      "detail": "Change ticket MW-2207-14 set lane B to PRIVATE for a firmware flash and was never reverted. Public traffic to the Civic Exchange domain is dropped at the relay."
+    }
+  }
+}

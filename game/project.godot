@@ -1,0 +1,53 @@
+; Engine configuration file. Godot 4.7.2-stable. See docs/decisions/ADR-001-engine-renderer.md
+config_version=5
+
+[application]
+
+config/name="NOEN — Vela Street"
+config/description="Project NOEN v0.1 — Vela Street / The Quiet Signal (prototype)"
+config/version="0.1.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+WorldState="*res://core/world_state.gd"
+Settings="*res://core/settings.gd"
+SaveService="*res://core/save_service.gd"
+SceneRouter="*res://core/scene_router.gd"
+
+[audio]
+
+buses/default_bus_layout="res://core/default_bus_layout.tres"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/default_filters/anisotropic_filtering_level=3
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/atlas_size=4096
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/use_taa=true
+environment/defaults/default_clear_color=Color(0.05, 0.06, 0.08, 1)
+environment/ssao/quality=2
+environment/ssil/quality=1
+environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_depth=96

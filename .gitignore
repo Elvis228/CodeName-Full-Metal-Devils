@@ -1,0 +1,19 @@
+# Local toolchain cache (Godot binary, Blender bpy venv, Mesa lavapipe, downloads) — restored by tools/bootstrap.sh
+.tools/
+# Godot generated caches
+game/.godot/
+*.import.tmp
+# Local saves / user data never committed
+*.save
+user_saves/
+# Exports
+builds/
+# Private lore originals must never be committed
+lore/source_private/
+# OS / editor noise
+.DS_Store
+*.swp
+__pycache__/
+*.pyc
+# Large raw evidence (PNG sets and raw video) kept locally; summaries and contact sheets are tracked
+artifacts/**/video/

@@ -1,0 +1,88 @@
+{
+  "id": "liaison",
+  "speaker": "Naledi Sithole",
+  "status": "INVENTED_TEST — original noncanonical NPC",
+  "entries": [
+    {"if": {"stage": "complete"}, "node": "after"},
+    {"if": {"stage": "relay_restored"}, "node": "report"},
+    {"if": {"stage": "accepted", "route": "alarm_triggered"}, "node": "progress_alarm"},
+    {"if": {"stage": "accepted"}, "node": "progress"},
+    {"if": {"stage": "not_started", "relay_restored": "relay.vela_07"}, "node": "early_fix"},
+    {"if": null, "node": "intro"}
+  ],
+  "nodes": {
+    "intro": {
+      "text": "You're the guild's new candidate? Sit — not that stool, it bites. I'm Naledi. I keep the Bluenight's public board, and right now the board is dark.",
+      "effects": [{"set_flag": "met_liaison"}],
+      "choices": [
+        {"text": "What happened to the board?", "next": "what"},
+        {"text": "I'm here about the relay contract.", "next": "contract"},
+        {"text": "Just passing through."}
+      ]
+    },
+    "what": {
+      "text": "The Civic Exchange — our little public domain. Clinic queues, the rent ledger, rain advisories. It all runs through relay VELA-07 in the service annex at the end of the street. Since the maintenance window two nights ago: nothing. People are queuing for paper notices.",
+      "choices": [
+        {"text": "Who maintains the relay?", "next": "who"},
+        {"text": "I'll take the contract.", "next": "contract"}
+      ]
+    },
+    "who": {
+      "text": "A private contractor. Pieter Mabaso runs their shift from the annex gate — not a bad man, just keeps a clipboard where his curiosity should be. Their guard walks the yard like it owes him money.",
+      "choices": [
+        {"text": "I'll take the contract.", "next": "contract"}
+      ]
+    },
+    "contract": {
+      "text": "Low risk, guild rate: four hundred credits. Find out why VELA-07 is dropping our traffic, get it carrying again, and tell me what you found. Nobody gets hurt over a relay. Understood?",
+      "choices": [
+        {"text": "Understood. How do I get in?", "next": "routes", "effects": [{"accept_mission": true}]}
+      ]
+    },
+    "routes": {
+      "text": "Three ways I can see. Ask Pieter — he can issue a scoped service token. Or take the old walkway above the market; maintenance crews use it to reach the annex side yard. Or dive: the booth behind me connects to the Exchange, and whatever is wrong at the relay shows from inside too.",
+      "choices": [
+        {"text": "I'll be back."}
+      ]
+    },
+    "progress": {
+      "text": "Still dark. Pieter is at the annex gate, the walkway stairs are past the noodle stall, and the dive booth is behind me. Your call, candidate.",
+      "choices": [
+        {"text": "Remind me what the contract is.", "next": "contract_reminder"},
+        {"text": "On it."}
+      ]
+    },
+    "contract_reminder": {
+      "text": "Get VELA-07 carrying public traffic again, then come back and tell me what was wrong. Four hundred credits. No heroics.",
+      "choices": [{"text": "On it."}]
+    },
+    "progress_alarm": {
+      "text": "I heard the annex sirens from here. Whatever that was — Vela Street does not need a scene. The relay is still dark.",
+      "choices": [{"text": "It's handled. I'll finish the job."}]
+    },
+    "early_fix": {
+      "text": "You're the guild candidate? The board just woke up on its own — or did it? If that was you, I owe you a contract. I'm Naledi.",
+      "effects": [{"set_flag": "met_liaison"}],
+      "choices": [
+        {"text": "It was me. Lane B on the relay was misconfigured.", "next": "report", "effects": [{"accept_mission": true}]},
+        {"text": "No idea what you mean."}
+      ]
+    },
+    "report": {
+      "text": "The board is awake — clinic queue, rain advisory, all of it. So. What do I tell people?",
+      "choices": [
+        {"text": "[Full report] The contractor left lane B private after maintenance. Post a public notice.", "next": "closing_public", "effects": [{"report": "public"}]},
+        {"text": "[Discreet report] It's fixed. Let the contractor correct their own records.", "next": "closing_discreet", "effects": [{"report": "discreet"}]}
+      ]
+    },
+    "closing_public": {
+      "text": "Then a public notice it is. The Exchange belongs to the street; the street should know who switched it off. Your fee is on the guild ledger."
+    },
+    "closing_discreet": {
+      "text": "Quiet favours have long memories on Vela Street. Your fee is on the guild ledger. Good work, candidate."
+    },
+    "after": {
+      "text": "Board's running. Stay for a coffee, or go walk the market — you've earned a slow evening."
+    }
+  }
+}

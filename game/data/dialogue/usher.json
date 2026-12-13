@@ -1,0 +1,44 @@
+{
+  "id": "usher",
+  "speaker": "USHER-7",
+  "status": "INVENTED_TEST — original construct in the Civic Exchange",
+  "entries": [
+    {"if": {"relay_restored": "relay.vela_07"}, "node": "restored"},
+    {"if": {"flag": "met_usher"}, "node": "again"},
+    {"if": null, "node": "intro"}
+  ],
+  "nodes": {
+    "intro": {
+      "text": "Welcome, construct. You stand in the Civic Exchange, public domain of Vela Street. Service is degraded. Most citizens have stopped arriving.",
+      "effects": [{"set_flag": "met_usher"}],
+      "choices": [
+        {"text": "Why is it degraded?", "next": "why"},
+        {"text": "How do I restore it?", "next": "how"},
+        {"text": "Goodbye."}
+      ]
+    },
+    "again": {
+      "text": "The lanes still disagree with the charter, construct.",
+      "choices": [
+        {"text": "Explain the levers again.", "next": "how"},
+        {"text": "Why is it degraded?", "next": "why"},
+        {"text": "Goodbye."}
+      ]
+    },
+    "why": {
+      "text": "Lane B of the relay was set PRIVATE. Public traffic drowns at the threshold. I am permitted to tell you. I am not permitted to touch it.",
+      "effects": [{"add_note": "note.lane_b_private"}],
+      "choices": [
+        {"text": "How do I restore it?", "next": "how"},
+        {"text": "Goodbye."}
+      ]
+    },
+    "how": {
+      "text": "The relay hall lies beyond the long arch. Three levers, three lanes. The charter in this foyer says what each lane must carry. Each lever leans on the lane to its right — except the last, which stands alone. Every pull costs stability. If you come apart, you wake in the booth and the lanes forget your pulls.",
+      "choices": [{"text": "Understood."}]
+    },
+    "restored": {
+      "text": "The lanes agree with the charter. Citizens are arriving again. The Exchange remembers you, diver."
+    }
+  }
+}

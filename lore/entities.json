@@ -1,0 +1,496 @@
+{
+ "schema": 1,
+ "note": "Originals not provided; all CANON tags derive from the master prompt digest (\u00a702) and inherit its confidence. See lore/decisions.md.",
+ "entities": [
+  {
+   "id": "loc.tyria",
+   "name": "Tyria",
+   "kind": "location",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest row 1",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Southern African megacity, 2200s. Only name/era used."
+  },
+  {
+   "id": "hist.dark_decade",
+   "name": "Dark Decade",
+   "kind": "history",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest row 1",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Referenced only as 'pre-Dark-Decade' architecture in the Deep Sea domain."
+  },
+  {
+   "id": "org.noen",
+   "name": "Noen",
+   "kind": "faction",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Civilians permitted to capture threats under restricted authority, supported by guilds and armories. Player is a newly contracted Noen candidate."
+  },
+  {
+   "id": "org.guilds_armories",
+   "name": "Guilds / Armories",
+   "kind": "faction",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Support structures for Noen. Prototype invents a local guild office name only in text."
+  },
+  {
+   "id": "role.divers",
+   "name": "Divers",
+   "kind": "role",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "People who enter the Deep Sea. Used as route label 'Digital / Diver'."
+  },
+  {
+   "id": "role.agents",
+   "name": "Agents",
+   "kind": "role",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Covert corporate enforcers. Not present in prototype."
+  },
+  {
+   "id": "role.ronin",
+   "name": "Ronin",
+   "kind": "role",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Unregistered operators. Not present."
+  },
+  {
+   "id": "tech.ware_classes",
+   "name": "Wetware / cyberware / neuralware",
+   "kind": "technology",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Used only as categories in the journal augmentation page."
+  },
+  {
+   "id": "tech.daemon",
+   "name": "DAEMONs",
+   "kind": "technology",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Defend neural systems. Prototype shows a passive DAEMON status line in the Deep Sea HUD; no combat."
+  },
+  {
+   "id": "tech.heam",
+   "name": "HEAM",
+   "kind": "technology",
+   "source": "Noen Bible.docx / Three Petal Flower.docx",
+   "anchor": "brief \u00a702 canon constraints; TPF 'Juno HEAM'",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Regulates physiological stress. Prototype: HEAM-limited movement burst with stress meter."
+  },
+  {
+   "id": "tech.juno_heam",
+   "name": "Juno HEAM",
+   "kind": "technology",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Model name not used in UI (avoid implying the player has canon gear)."
+  },
+  {
+   "id": "place.deep_sea",
+   "name": "Deep Sea",
+   "kind": "place/digital",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Lived digital environment, not a hacking menu."
+  },
+  {
+   "id": "tech.lovelace_protocol",
+   "name": "Lovelace Protocol",
+   "kind": "plot technology",
+   "source": "Noen Bible.docx / Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "High-stakes AI-linked plot technology. Deliberately ABSENT from the prototype."
+  },
+  {
+   "id": "tech.waveos",
+   "name": "WaveOS",
+   "kind": "technology",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Terminal OS skin in annex/cafe terminals. Visual design is PROVISIONAL."
+  },
+  {
+   "id": "tech.ras",
+   "name": "RAs",
+   "kind": "technology",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Meaning not in digest. Not used."
+  },
+  {
+   "id": "tech.forever_vr",
+   "name": "Forever VR",
+   "kind": "technology",
+   "source": "Noen Bible.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Not used."
+  },
+  {
+   "id": "org.hanasabu",
+   "name": "Hanasabu",
+   "kind": "organisation",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 canon constraints",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Private intelligence/security organisation. Offstage. Not blamed for incident."
+  },
+  {
+   "id": "loc.neo_tokyo",
+   "name": "Neo Tokyo",
+   "kind": "location",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Not used."
+  },
+  {
+   "id": "char.iseki",
+   "name": "Iseki (Tsuiseki Oto)",
+   "kind": "character",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Canon character \u2014 offstage."
+  },
+  {
+   "id": "char.hana",
+   "name": "Hana",
+   "kind": "character",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Canon character \u2014 offstage."
+  },
+  {
+   "id": "tech.mullen",
+   "name": "Mullen pseudo-neural systems",
+   "kind": "technology",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Not used."
+  },
+  {
+   "id": "tech.kiku_optics",
+   "name": "Hanasabu Kiku optics",
+   "kind": "technology",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Prototype ability is a 'Kiku-pattern optic scan' (licensed civilian variant) \u2014 see decisions D-04."
+  },
+  {
+   "id": "tech.stuttgart_frame",
+   "name": "Stuttgart frame",
+   "kind": "technology",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Not used."
+  },
+  {
+   "id": "tech.pursuitos",
+   "name": "EE PursuitOS",
+   "kind": "technology",
+   "source": "Three Petal Flower.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "HUD is 'PursuitOS-inspired' original design; not named as the player's OS in UI."
+  },
+  {
+   "id": "char.kc",
+   "name": "KC",
+   "kind": "character",
+   "source": "Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Canon character \u2014 offstage."
+  },
+  {
+   "id": "tech.cyberdeck",
+   "name": "Cyberdeck",
+   "kind": "technology",
+   "source": "Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Public dive booth in the cafe is a cyberdeck interface."
+  },
+  {
+   "id": "tech.personalised_construct",
+   "name": "Personalised Construct",
+   "kind": "technology",
+   "source": "Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Deep Sea login shows the player's construct id; domain usher is a construct."
+  },
+  {
+   "id": "tech.ot_stability",
+   "name": "OT Algorithm Stability",
+   "kind": "technology",
+   "source": "Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Drives the 'stability' meter in the domain. Exact mechanics PROVISIONAL."
+  },
+  {
+   "id": "place.public_domain_sandton",
+   "name": "Public domain inspired by pre-Dark-Decade Sandton/Pretoria",
+   "kind": "place/digital",
+   "source": "Lovelace Protocol.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Prototype domain 'Civic Exchange' uses red-brick civic architecture; layout INVENTED_TEST."
+  },
+  {
+   "id": "char.kit",
+   "name": "Kit / Katlego",
+   "kind": "character",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Canon character \u2014 offstage."
+  },
+  {
+   "id": "loc.wastes",
+   "name": "The Wastes",
+   "kind": "location",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Vela Street sits in the Wastes (lower city)."
+  },
+  {
+   "id": "loc.multichoice_tower",
+   "name": "MultiChoice Tower",
+   "kind": "landmark",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Not depicted by name; real-world brand clearance not obtained. Skyline towers are unnamed."
+  },
+  {
+   "id": "tech.transition_elevators",
+   "name": "Transition Elevators",
+   "kind": "infrastructure",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Suggested in skyline silhouettes only."
+  },
+  {
+   "id": "loc.vela_street_market",
+   "name": "Vela Street Market",
+   "kind": "location",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Name used. LAYOUT is PROVISIONAL (proposed adaptation, not canonical map)."
+  },
+  {
+   "id": "loc.rennys_park_drive",
+   "name": "Rennys Park Drive",
+   "kind": "location",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Appears on a street sign only."
+  },
+  {
+   "id": "loc.festival_park",
+   "name": "Festival Park",
+   "kind": "location",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Appears on a direction sign only."
+  },
+  {
+   "id": "loc.bluenight_cafe",
+   "name": "Bluenight Cafe",
+   "kind": "location",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Interior design PROVISIONAL. Not conflated with unrelated projects."
+  },
+  {
+   "id": "env.acidic_rain",
+   "name": "Acidic rain",
+   "kind": "environment",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Rain advisory signage; rain toggle."
+  },
+  {
+   "id": "org.gas",
+   "name": "GAS",
+   "kind": "organisation?",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Meaning not in digest. Not used."
+  },
+  {
+   "id": "place.churchs_domain",
+   "name": "Church's Domain",
+   "kind": "place/digital",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Not used."
+  },
+  {
+   "id": "infra.high_city_rail",
+   "name": "High-city rail",
+   "kind": "infrastructure",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "high",
+   "notes": "Elevated rail visible in skyline; distant rail ambience."
+  },
+  {
+   "id": "place.hanasabu_mobile_domains",
+   "name": "Hanasabu mobile domains",
+   "kind": "place/digital",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "low",
+   "notes": "Not used."
+  },
+  {
+   "id": "theme.neon",
+   "name": "The dream of Neon",
+   "kind": "theme",
+   "source": "Neon Gods.docx",
+   "anchor": "brief \u00a702 digest",
+   "status": "CANON",
+   "confidence": "medium",
+   "notes": "Tonal reference only."
+  },
+  {
+   "id": "char.naledi",
+   "name": "Naledi Sithole \u2014 Bluenight community liaison",
+   "kind": "character",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "game/data/dialogue/liaison.json",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Original, noncanonical prototype NPC."
+  },
+  {
+   "id": "char.pieter",
+   "name": "Pieter Mabaso \u2014 relay maintenance contractor",
+   "kind": "character",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "game/data/dialogue/contractor.json",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Original, noncanonical. Contractor firm is unnamed (no megacorp guilt)."
+  },
+  {
+   "id": "char.usher",
+   "name": "USHER-7 \u2014 public domain construct",
+   "kind": "character",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "game/data/dialogue/usher.json",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Original construct in the Civic Exchange domain."
+  },
+  {
+   "id": "incident.quiet_signal",
+   "name": "The Quiet Signal",
+   "kind": "incident",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "game/data/mission_quiet_signal.json",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Local relay misconfiguration; no canon outcome decided."
+  },
+  {
+   "id": "place.civic_exchange",
+   "name": "Civic Exchange (public domain)",
+   "kind": "place/digital",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "game/deep_sea",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Original domain serving Vela Street."
+  },
+  {
+   "id": "org.vela_guild_office",
+   "name": "Vela Street Noen Guild Office",
+   "kind": "organisation",
+   "source": "prototype (v0.1 build agent)",
+   "anchor": "journal text",
+   "status": "INVENTED_TEST",
+   "confidence": "n/a",
+   "notes": "Local guild office issuing the player's candidate licence."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "updated": "2026-12-13",
+  "policy": "Project-local only (.tools/, git-ignored). Restored by tools/bootstrap.sh which verifies every hash before use.",
+  "tools": {
+    "godot": {
+      "version": "4.7.2-stable",
+      "build": "official ed1daf0bf",
+      "role": "engine/editor/runtime (Forward+, Jolt, NavigationServer3D)",
+      "license": "MIT",
+      "url": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+      "sha512": "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65",
+      "verification": "publisher: matched official SHA512-SUMS.txt from the same release"
+    },
+    "godot_windows": {
+      "version": "4.7.2-stable",
+      "role": "reference only \u2014 Windows editor binary for El's PC",
+      "url": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip",
+      "sha512": "83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993",
+      "verification": "publisher hash from SHA512-SUMS.txt; not downloaded on this host"
+    },
+    "godot_export_templates": {
+      "version": "4.7.2-stable",
+      "role": "export templates (Linux/Windows)",
+      "url": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz",
+      "sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079",
+      "verification": "publisher hash from SHA512-SUMS.txt; downloaded only by tools/export.sh"
+    },
+    "bpy": {
+      "version": "5.3.1",
+      "role": "offline asset authoring (Blender as Python module, background mode)",
+      "license": "GPL-2.0-or-later (offline tool only; no Blender code ships in the game)",
+      "url": "https://files.pythonhosted.org/packages/7a/ab/b8de75a117ccd13cb5affb61276cbd9bb80bc7009bec7d30ea810f2bc34e/bpy-5.3.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "840909a6f9295f38a9316372300cf2c98aa27831e1a75bf9e94d41c786c01177",
+      "verification": "publisher: matched PyPI JSON digest",
+      "transitive": [
+        "numpy==2.5.5",
+        "zstandard==0.26.0",
+        "requests==2.34.2",
+        "Cython==3.3.2",
+        "attrs==26.1.0",
+        "cattrs==26.2.1",
+        "certifi==2026.11.20",
+        "charset-normalizer==3.5.3",
+        "idna==3.22",
+        "urllib3==2.8.0",
+        "typing_extensions==4.16.0"
+      ]
+    },
+    "mesa_lavapipe": {
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "role": "CPU Vulkan driver for GPU-less hosts only (never shipped)",
+      "license": "MIT (Mesa)",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa-vulkan-drivers_25.2.8-0ubuntu0.24.04.5_amd64.deb",
+      "sha256": "899f3708357e1cec871de41f34ab62303ea003f1fff2a41999b792af5e09e065",
+      "verification": "matched Ubuntu noble-updates main/binary-amd64 Packages index (GPG chain of Release file not checked)"
+    },
+    "python_host": {
+      "version": "3.13.18 with numpy 2.5.3, Pillow 13.0.0",
+      "role": "texture/audio generators, contact sheet, benchmark summary",
+      "verification": "pre-installed on host; versions recorded"
+    }
+  },
+  "fonts": {
+    "Inter": {
+      "version": "4.0 (Ubuntu fonts-inter 4.0+ds-1)",
+      "license": "OFL-1.1",
+      "files": [
+        "game/assets/runtime/fonts/Inter-Regular.otf",
+        "game/assets/runtime/fonts/Inter-SemiBold.otf"
+      ]
+    },
+    "JetBrains Mono": {
+      "version": "2.304 (Ubuntu fonts-jetbrains-mono 2.304+ds-4)",
+      "license": "OFL-1.1",
+      "files": [
+        "game/assets/runtime/fonts/JetBrainsMono-Regular.ttf",
+        "game/assets/runtime/fonts/JetBrainsMono-Bold.ttf"
+      ]
+    }
+  },
+  "rejected_or_deferred": {
+    "COGITO": "not downloaded \u2014 native controller is smaller; avoids importing inventory/quest/save systems",
+    "Kenney Starter-Kit-FPS": "not needed",
+    "GUT": "native test runner used",
+    "LimboAI": "native FSM used",
+    "Dialogue Manager": "native JSON dialogue used",
+    "Effekseer / Terrain3D / Voxel Tools / FuncGodot / TrenchBroom": "not needed for footprint",
+    "Poly Haven / ambientCG / Quaternius / MPFB2 assets": "hosts unreachable from this environment; replaced by first-party generators",
+    "Godot 4.8": "not evaluated; no material issue found with 4.7.2"
+  }
+}
