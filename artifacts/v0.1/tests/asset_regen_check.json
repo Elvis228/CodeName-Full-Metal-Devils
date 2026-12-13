@@ -1,0 +1,26 @@
+{
+ "pass": true,
+ "subdirs": {
+  "textures": {
+   "committed": 83,
+   "identical": 83,
+   "equivalent": 0,
+   "different": [],
+   "missing": []
+  },
+  "audio": {
+   "committed": 37,
+   "identical": 37,
+   "equivalent": 0,
+   "different": [],
+   "missing": []
+  },
+  "models": {
+   "committed": 49,
+   "identical": 16,
+   "equivalent": 33,
+   "different": [],
+   "missing": []
+  }
+ }
+}

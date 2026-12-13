@@ -1,0 +1,692 @@
+{
+  "build_id": "v0.1",
+  "captures": [
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          4.0,
+          1.62,
+          1.4
+        ],
+        "rotation_deg": [
+          1.269,
+          -85.394,
+          0.0
+        ]
+      },
+      "capture_id": "01_street_day",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.266,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1628
+      },
+      "domain": "physical",
+      "file": "screenshots/01_street_day.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "daylight",
+      "rain": false,
+      "rain_amount": 0.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "c0ad869a2ea84d3484ef1e159a71c1f16078b92681d1b14dc7ce7a0d52420c0a",
+      "utc": "2026-12-13T06:32:19",
+      "wall_ms": 48561,
+      "wetness": 0.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          4.0,
+          1.62,
+          1.4
+        ],
+        "rotation_deg": [
+          1.269,
+          -85.394,
+          0.0
+        ]
+      },
+      "capture_id": "02_street_wet",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1668,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0783
+      },
+      "domain": "physical",
+      "file": "screenshots/02_street_wet.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "b7c83a2902a9923aa7fa38721c2f6fb9907285c6de1b527fd004e4c07154badf",
+      "utc": "2026-12-13T06:32:57",
+      "wall_ms": 37426,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          11.0,
+          1.621,
+          0.8
+        ],
+        "rotation_deg": [
+          -4.16,
+          -111.801,
+          0.0
+        ]
+      },
+      "capture_id": "03_market_eye",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1712,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0825
+      },
+      "domain": "physical",
+      "file": "screenshots/03_market_eye.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "d00943ddfc37697c22b14a8b36e2b17cad458c79500c7e85a0328450eebf2af9",
+      "utc": "2026-12-13T06:33:35",
+      "wall_ms": 37034,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          30.0,
+          1.621,
+          -1.0
+        ],
+        "rotation_deg": [
+          26.948,
+          -105.739,
+          0.0
+        ]
+      },
+      "capture_id": "04_skyline",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.2021,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0565
+      },
+      "domain": "physical",
+      "file": "screenshots/04_skyline.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "0de8076be51cba189961cfe1216412063571f71a36e2ec8779910418ba78c5d2",
+      "utc": "2026-12-13T06:34:11",
+      "wall_ms": 35228,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          22.0,
+          1.621,
+          1.2
+        ],
+        "rotation_deg": [
+          1.607,
+          0.0,
+          0.0
+        ]
+      },
+      "capture_id": "05_cafe_entry",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1577,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0968
+      },
+      "domain": "physical",
+      "file": "screenshots/05_cafe_entry.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "f2a7bdb3c16ca1a93b306be46c8e8bdc8d51db774ffa1e51f487b18fd7c3a129",
+      "utc": "2026-12-13T06:34:45",
+      "wall_ms": 33467,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          26.6,
+          1.74,
+          -7.2
+        ],
+        "rotation_deg": [
+          -3.412,
+          52.651,
+          0.0
+        ]
+      },
+      "capture_id": "06_cafe_interior",
+      "checks": {
+        "black_fraction": 0.0194,
+        "mean_luma": 0.2062,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1125
+      },
+      "domain": "physical",
+      "file": "screenshots/06_cafe_interior.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "8abe19ede4f439ba1eae361363a4d7b177bdf6ced7417d2828aae3e1080e9d2a",
+      "utc": "2026-12-13T06:35:20",
+      "wall_ms": 33991,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          22.15,
+          1.739,
+          -10.75
+        ],
+        "rotation_deg": [
+          -5.493,
+          -8.13,
+          0.0
+        ]
+      },
+      "capture_id": "07_character",
+      "checks": {
+        "black_fraction": 0.0052,
+        "mean_luma": 0.1818,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1253
+      },
+      "domain": "physical",
+      "file": "screenshots/07_character.png",
+      "height": 1080,
+      "hud": false,
+      "note": "Naledi Sithole (segmented proxy character, fidelity BLOCKED per ADR-002)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "b557a9f9bebefc702f0cd84eff3e6b2e729506e1c8836ed7f2ea6108673d31a6",
+      "utc": "2026-12-13T06:35:52",
+      "wall_ms": 31875,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          66.6,
+          1.74,
+          0.4
+        ],
+        "rotation_deg": [
+          -6.365,
+          -120.466,
+          0.0
+        ]
+      },
+      "capture_id": "08_augmentation",
+      "checks": {
+        "black_fraction": 0.0001,
+        "mean_luma": 0.2561,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1631
+      },
+      "domain": "physical",
+      "file": "screenshots/08_augmentation.png",
+      "height": 1080,
+      "hud": true,
+      "note": "optic scan active, augmented forearm raised",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "scan",
+      "sha256": "2f342a160e41eec2772fc88f7ef7ea677a7e5949222bba31e253182e67ed55d1",
+      "utc": "2026-12-13T06:36:33",
+      "wall_ms": 39622,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          71.3,
+          1.74,
+          3.48
+        ],
+        "rotation_deg": [
+          -3.392,
+          -64.767,
+          0.0
+        ]
+      },
+      "capture_id": "09_annex",
+      "checks": {
+        "black_fraction": 0.0137,
+        "mean_luma": 0.1732,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0939
+      },
+      "domain": "physical",
+      "file": "screenshots/09_annex.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "e8c1a7da461c01980a3604e3a8abc0f8b16baab2686249bf229749bb5ccda678",
+      "utc": "2026-12-13T06:37:06",
+      "wall_ms": 32552,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          68.8,
+          1.741,
+          3.0
+        ],
+        "rotation_deg": [
+          -5.147,
+          -97.765,
+          0.0
+        ]
+      },
+      "capture_id": "10_terminal",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.3412,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.152
+      },
+      "domain": "physical",
+      "file": "screenshots/10_terminal.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "c27c7831cfb5d75ec04a26514b93976e8e4c925ffda89c2b69eafb46a121e33f",
+      "utc": "2026-12-13T06:37:41",
+      "wall_ms": 34599,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          2000.0,
+          1.62,
+          11.5
+        ],
+        "rotation_deg": [
+          -0.1,
+          0.0,
+          0.0
+        ]
+      },
+      "capture_id": "11_deep_sea",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.2542,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.127
+      },
+      "domain": "civic_exchange",
+      "file": "screenshots/11_deep_sea.png",
+      "height": 1080,
+      "hud": false,
+      "note": "",
+      "preset": "domain",
+      "rain": false,
+      "rain_amount": 0.0,
+      "settle_frames": 24,
+      "setup": "dive",
+      "sha256": "8addcfd0a18f650bc4ce63e0d89bb94492bd954539f12fe0c6ef156cf5e0884c",
+      "utc": "2026-12-13T06:38:14",
+      "wall_ms": 32038,
+      "wetness": 0.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          19.6,
+          1.74,
+          -10.6
+        ],
+        "rotation_deg": [
+          -4.393,
+          50.194,
+          0.0
+        ]
+      },
+      "capture_id": "12_return",
+      "checks": {
+        "black_fraction": 0.0144,
+        "mean_luma": 0.2247,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1466
+      },
+      "domain": "physical",
+      "file": "screenshots/12_return.png",
+      "height": 1080,
+      "hud": false,
+      "note": "after a digital restore: board online, back at the booth",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "dive_solve_return",
+      "sha256": "80bf996ab1d47d4b5c124dab903bfc7292305059bb718ac640f584ea2847f2b6",
+      "utc": "2026-12-13T06:38:59",
+      "wall_ms": 44840,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          66.9,
+          1.74,
+          4.1
+        ],
+        "rotation_deg": [
+          -6.122,
+          -58.496,
+          0.0
+        ]
+      },
+      "capture_id": "13_route_social",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.2171,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1604
+      },
+      "domain": "physical",
+      "file": "screenshots/13_route_social.png",
+      "height": 1080,
+      "hud": true,
+      "note": "token accepted at WaveOS A-01, front door open",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "social",
+      "sha256": "83fbd6511d4e71d75bb0ef05b82ed3ab5983e41f90078a90bf1e30ed5646988d",
+      "utc": "2026-12-13T06:39:35",
+      "wall_ms": 34924,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          58.2,
+          5.341,
+          4.961
+        ],
+        "rotation_deg": [
+          -17.202,
+          -76.515,
+          0.0
+        ]
+      },
+      "capture_id": "14_route_stealth",
+      "checks": {
+        "black_fraction": 0.0031,
+        "mean_luma": 0.1788,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1181
+      },
+      "domain": "physical",
+      "file": "screenshots/14_route_stealth.png",
+      "height": 1080,
+      "hud": true,
+      "note": "maglock circuit isolated from the walkway; side stair down to the annex side door",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "stealth",
+      "sha256": "6e3a64e12cfe4edfa4e104edd719c018926a18049db26157969bb5f3543b5d54",
+      "utc": "2026-12-13T06:40:12",
+      "wall_ms": 36402,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          2009.0,
+          -38.38,
+          -27.5
+        ],
+        "rotation_deg": [
+          -2.758,
+          13.392,
+          0.0
+        ]
+      },
+      "capture_id": "15_route_digital",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.2487,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1352
+      },
+      "domain": "civic_exchange",
+      "file": "screenshots/15_route_digital.png",
+      "height": 1080,
+      "hud": true,
+      "note": "relay hall below the foyer; one lever pulled (stability cost visible)",
+      "preset": "domain",
+      "rain": false,
+      "rain_amount": 0.0,
+      "settle_frames": 24,
+      "setup": "dive_hall",
+      "sha256": "7d140c4554ac0d875d38c6ea45ed17db6e59c3e3bfbdb6a210d9b6f507e07ddd",
+      "utc": "2026-12-13T06:40:46",
+      "wall_ms": 33137,
+      "wetness": 0.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          5.0,
+          1.62,
+          0.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -82.03,
+          0.0
+        ]
+      },
+      "capture_id": "16_debug_perf",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1645,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0924
+      },
+      "domain": "physical",
+      "file": "screenshots/16_debug_perf.png",
+      "height": 1080,
+      "hud": true,
+      "note": "",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "perf",
+      "sha256": "734040e80eac6d7658206bffdf4e7d6ae87cdd5cd47671c1db09e831df7c47c3",
+      "utc": "2026-12-13T06:41:24",
+      "wall_ms": 38105,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          -400.0,
+          1.62,
+          4.6
+        ],
+        "rotation_deg": [
+          -7.431,
+          0.0,
+          0.0
+        ]
+      },
+      "capture_id": "17_material_lab",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.4692,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.108
+      },
+      "domain": "physical",
+      "file": "screenshots/17_material_lab.png",
+      "height": 1080,
+      "hud": false,
+      "note": "triplanar material calibration row (neutral daylight, dry)",
+      "preset": "daylight",
+      "rain": false,
+      "rain_amount": 0.0,
+      "settle_frames": 24,
+      "setup": "lab",
+      "sha256": "529cd16bb426d607671e6407675ce145bd1ca669d755375c1b578660f1b9ff54",
+      "utc": "2026-12-13T06:41:50",
+      "wall_ms": 25100,
+      "wetness": 0.0,
+      "width": 1920
+    }
+  ],
+  "created_utc": "2026-12-13T06:31:30",
+  "note": "Real Forward+ renders read back from the viewport after frame_post_draw. On a GPU-less host the Vulkan device is Mesa lavapipe (CPU); frame times from such a host are not performance evidence.",
+  "profile": "quality",
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "api_version": "1.4.318",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_threads": 4,
+    "display_server": "X11",
+    "driver": "vulkan",
+    "godot": "4.7.2-stable (official)",
+    "msaa_3d": 0,
+    "os": "Linux",
+    "profile": "quality",
+    "rendering_method": "forward_plus",
+    "scaling_3d_scale": 1.0,
+    "vendor": "Unknown",
+    "window": [
+      1920,
+      1080
+    ]
+  },
+  "seed": 2207,
+  "settle_frames": 24
+}

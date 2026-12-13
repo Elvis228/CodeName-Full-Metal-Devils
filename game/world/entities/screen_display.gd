@@ -44,13 +44,15 @@ func setup(size_m: Vector2, px: Vector2i, energy: float = 1.4) -> void:
 	q.size = size_m
 	quad.mesh = q
 	_mat = StandardMaterial3D.new()
-	# Emissive-only screen: a near-black glossy albedo keeps reflections, the viewport drives emission.
+	# Emissive-only screen: near-black albedo; the viewport drives emission. Matte anti-glare finish (rough,
+	# low specular) so nearby practical bulbs leave a soft sheen instead of blown highlights over the text.
 	_mat.albedo_color = Color(0.01, 0.012, 0.014)
+	_mat.metallic_specular = 0.25
 	_mat.emission_enabled = true
 	_mat.emission_texture = viewport.get_texture()
 	_mat.emission = Color.BLACK  # ADD operator: emission colour is added to the texture, so keep it black
 	_mat.emission_energy_multiplier = energy
-	_mat.roughness = 0.15
+	_mat.roughness = 0.5
 	_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	quad.material_override = _mat
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

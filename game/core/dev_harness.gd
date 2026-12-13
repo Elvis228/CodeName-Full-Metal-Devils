@@ -38,13 +38,18 @@ func _ready() -> void:
 func _run() -> void:
 	for i in 6:
 		await get_tree().physics_frame
-	if Settings.has_arg("capture-suite"):
+	if WorldState.has_meta("restart_probe"):  # second half of the "restart" route, after the scene reload
+		var fr: Object = load("res://core/route_runner.gd").new()
+		exit_code = await fr.call("finish_restart", self)
+	elif Settings.has_arg("capture-suite"):
 		await capture_suite()
 	elif Settings.has_arg("benchmark"):
 		await benchmark()
 	elif Settings.has_arg("autoplay"):
 		var rr: Object = load("res://core/route_runner.gd").new()
 		exit_code = await rr.call("run", self, str(Settings.arg("autoplay")))
+		if exit_code < 0:
+			return  # Restart was pressed: this scene is being freed and the reloaded one reports
 	elif Settings.has_arg("stress"):
 		var sr: Object = load("res://core/route_runner.gd").new()
 		exit_code = await sr.call("stress", self)
@@ -121,7 +126,7 @@ func renderer_info() -> Dictionary:
 		"os": OS.get_name(),
 		"cpu": OS.get_processor_name(),
 		"cpu_threads": OS.get_processor_count(),
-		"profile": str(Settings.arg("profile", "default")),
+		"profile": str(Settings.arg("profile", Settings.quality)),  # effective profile, as LightingRig applies it
 		"msaa_3d": get_viewport().msaa_3d,
 		"scaling_3d_scale": get_viewport().scaling_3d_scale,
 		"window": [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y],
@@ -178,7 +183,7 @@ func capture_suite() -> void:
 	var shots_dir := out_dir.path_join("screenshots")
 	DirAccess.make_dir_recursive_absolute(shots_dir)
 	var manifest := {"build_id": build_id, "created_utc": Time.get_datetime_string_from_system(true), "renderer": renderer_info(),
-		"seed": int(Settings.arg("seed", "2207")), "profile": str(Settings.arg("profile", "quality")), "settle_frames": settle,
+		"seed": int(Settings.arg("seed", "2207")), "profile": str(Settings.arg("profile", Settings.quality)), "settle_frames": settle,
 		"note": "Real Forward+ renders read back from the viewport after frame_post_draw. On a GPU-less host the Vulkan device is Mesa lavapipe (CPU); frame times from such a host are not performance evidence.",
 		"captures": []}
 	var thumbs: Array[Image] = []

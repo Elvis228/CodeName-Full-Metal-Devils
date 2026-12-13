@@ -1,0 +1,18 @@
+{
+ "assets": 173,
+ "references_checked": 163,
+ "problems": [],
+ "unreferenced_runtime_assets": [
+  "game/assets/runtime/models/cafe_chair.glb",
+  "game/assets/runtime/models/civic_bench.glb",
+  "game/assets/runtime/models/facade_cladding.glb",
+  "game/assets/runtime/models/facade_plain.glb",
+  "game/assets/runtime/models/facade_shop.glb",
+  "game/assets/runtime/models/roof_vent.glb",
+  "game/assets/runtime/models/sat_dish.glb",
+  "game/assets/runtime/textures/grime_mask.png",
+  "game/assets/runtime/textures/puddle_mask.png",
+  "game/assets/runtime/textures/sign_wave_logo.png"
+ ],
+ "result": "PASS"
+}

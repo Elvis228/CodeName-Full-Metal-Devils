@@ -15,7 +15,9 @@ prefers Blender + CC0 resources and forbids generation-service dependencies.
    Ubuntu font packages; licence copied into `third_party/licenses/`). Plain English and original symbols only.
 3. **Geometry**: `assets/source/blender/build_kit.py` runs in Blender 5.3.1 (`bpy`) background mode, builds the
    modular kit and hero props with bevels and weighted normals on a 1/2/4 m grid, applies transforms, and exports one
-   GLB per asset to `game/assets/runtime/models/`. Material slots carry names (`M_*`) only.
+   GLB per asset to `game/assets/runtime/models/`. Material slots carry names (`M_*`) only. The geometry is
+   reproducible, but the bytes are not: Blender's export varies triangle order and planar-face triangulation from
+   run to run. `tools/regen_check.sh` checks geometric equivalence (known issue 20a).
 4. **Materials**: `game/world/material_library.gd` maps `M_*` names to shared Godot materials. Architecture uses
    world-space triplanar mapping (consistent texel density, no UV stretching). Wetness is a shared shader parameter
    that changes roughness, darkens albedo and adds puddle masks/ripples — never global metalness.

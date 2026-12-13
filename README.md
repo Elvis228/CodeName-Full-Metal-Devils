@@ -84,6 +84,7 @@ Optional user arguments go after `--`:
 | `--no-rain` | Start with dry weather |
 | `--dev` | Turn on the F3 performance overlay and F12 screenshot in a release build |
 | `--save-dir=<dir>` | Write saves somewhere other than `user://saves` |
+| `--profile=performance` | Turn off SSR and SSIL for this run (also available as a settings toggle) |
 
 On a GPU PC, set `NOEN_USE_LAVAPIPE=0` so the wrappers never select the CPU renderer. They pick it only when
 `/dev/dri` is missing.
@@ -107,7 +108,8 @@ On a GPU PC, set `NOEN_USE_LAVAPIPE=0` so the wrappers never select the CPU rend
 | F3 / F12 | Performance overlay / screenshot (dev builds or `--dev` only) |
 
 The pause menu has options for mouse sensitivity, field of view, master volume, head bob (on, restrained by default),
-invert Y, subtitles/notifications, rain and lighting preset. They are saved to `user://settings.cfg`. The game has
+invert Y, subtitles/notifications, performance profile (SSR/SSIL off), rain and lighting preset. They are saved
+to `user://settings.cfg`; evidence runs ignore that file. The game has
 no camera shake or motion blur.
 
 ## Test, capture, benchmark, export
@@ -117,11 +119,14 @@ Every wrapper writes into `artifacts/<build_id>/`.
 | Command | What it does | Output |
 | --- | --- | --- |
 | `tools/test.sh artifacts/<id>/tests` | Runs the headless unit tests for the pure models | `test_results.json`, `test_results.junit.xml`, `test_log.txt` |
-| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 10 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
+| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 11 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
 | `python3 tools/validate_assets.py [--write]` | Checks the asset manifest, hashes, licences and references; `--write` rebuilds `assets_manifest.json` | console, `--report <json>` |
 | `tools/capture.sh <id> [all\|01,02,…]` | Renders the 17 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
-| `tools/benchmark.sh <id> [seconds] [tag]` | Fixed camera route in a real window, timed by wall clock | `benchmarks/<tag>_frames.csv`, `<tag>_summary.json`, hardware/settings JSON |
+| `tools/benchmark.sh <id> [seconds] [tag]` | Fixed route (street → cafe → annex → Deep Sea) in a real window, timed by wall clock. Three runs: one cold, two warm (`BENCH_RUNS`, `BENCH_COLD`, `BENCH_PROFILE`); see `docs/performance.md` | `benchmarks/<tag>_runN_frames.csv`, `<tag>_runN_summary.json`, `<tag>_runs.json` |
 | `tools/export.sh <id>` | Fetches and verifies the export templates, then exports Linux and Windows | `builds/NOEN_v0.1_*`, `artifacts/<id>/build_hashes.sha256` |
+| `tools/smoke_export.sh <id>` | Runs the route suite inside the exported Linux binary, then launches it plainly and takes a screenshot | `logs/export_linux_routes.log`, `launch/launch_plain_t60.png` |
+| `tools/regen_check.sh <id>` | Runs every asset generator into a scratch folder and compares the output with the committed assets. Textures and audio must be byte-identical; models must be geometrically equivalent | `tests/asset_regen_check.{txt,json}` |
+| `tools/run.sh` / `tools/gen_assets.sh` | Play from source / regenerate all assets | — |
 
 The route tests can also be run on their own:
 
@@ -132,7 +137,7 @@ godot --headless --fixed-fps 60 --path game -- --autoplay=all --artifact-dir="$P
 `--autoplay` takes `all` or a single route: `social`, `stealth`, `digital`, `late_switch`, `late_switch_physical`,
 `alarm_recover`, `caught_reset`, `save_load`, `scale_data` or `audio`.
 
-A headless pass proves logic, not visuals. Only `capture.sh` and `benchmark.sh` count as rendered evidence, and only a
+Godot runs with its working directory in `game/`, so give it absolute paths. A headless pass proves logic, not visuals. Only `capture.sh` and `benchmark.sh` count as rendered evidence, and only a
 benchmark on target hardware says anything about frame rate.
 
 ## Repository map
@@ -140,7 +145,7 @@ benchmark on target hardware says anything about frame rate.
 | Path | Contents |
 | --- | --- |
 | `game/` | Godot project: `core/`, `network/`, `mission/`, `player/`, `npc/`, `deep_sea/`, `world/`, `ui/`, `data/`, `tests/` |
-| `assets/source/` | Deterministic generators for textures (numpy), models (Blender `bpy`) and audio (numpy) |
+| `assets/source/` | Seeded generators for textures (numpy), models (Blender `bpy`) and audio (numpy). Textures and audio are byte-reproducible; models are geometrically reproducible |
 | `game/assets/runtime/` | Generated runtime assets, listed with hashes in `assets_manifest.json` |
 | `docs/` | `PLAN.md`, `architecture.md`, `visual_bible.md`, `performance.md`, `preflight.md`, `decisions/` (ADRs) |
 | `lore/` | Canon index with status flags, the entity list, and lore decisions |

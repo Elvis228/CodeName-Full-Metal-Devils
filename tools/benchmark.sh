@@ -4,6 +4,7 @@
 # Usage: tools/benchmark.sh <build_id> [seconds=75] [tag=street_route] [extra user args]
 # Env:   BENCH_RUNS=3 (run 1 cold, the rest warm)   BENCH_COLD=1 (clear only this project's own Godot shader and
 #        pipeline caches before run 1; driver/OS caches are never touched)
+#        BENCH_PROFILE=quality|performance (default quality; a --profile=… in the extra args wins)
 set -uo pipefail
 source "$(dirname "$0")/env.sh"
 BUILD_ID="${1:-dev}"; SECS="${2:-75}"; TAG="${3:-street_route}"
@@ -28,7 +29,7 @@ for r in $(seq 1 "$RUNS"); do
   RTAG="${TAG}_run${r}"
   "$(dirname "$0")/_run_godot.sh" "$OUT/logs/benchmark_$RTAG.log" "$OUT" --path "$NOEN_GAME" --resolution 1920x1080 \
     -- --benchmark --benchmark-seconds="$SECS" --bench-tag="$RTAG" --bench-run-kind="$KIND" --artifact-dir="$OUT" \
-    --build-id="$BUILD_ID" "$@" || status=$?
+    --build-id="$BUILD_ID" --profile="${BENCH_PROFILE:-quality}" "$@" || status=$?
   grep -E "^benchmark|DevHarness|watchdog" "$OUT/logs/benchmark_$RTAG.log"
 done
 # Combined table of all runs (raw per-run CSV/JSON stay alongside).

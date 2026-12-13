@@ -8,19 +8,22 @@ is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-
 | 0 Preflight | DONE | `docs/preflight.md`, `docs/PLAN.md`, ADR-001..005, `third_party/dependencies.lock.json`, `lore/*` |
 | 1 Core logic + tests / visual lab | DONE | 28 unit tests (`tools/test.sh`), material lab capture 17 |
 | 2 Art lock candidate | DONE, awaiting El | `docs/visual_bible.md`, `artifacts/v0.1/contact_sheet.png`, `reviews/visual_review.md` |
-| 3 Physical loop | DONE | Routes social, stealth, alarm_recover, caught_reset and save_load pass headless |
+| 3 Physical loop | DONE | Routes social, stealth, alarm_recover, caught_reset, save_load and restart pass headless |
 | 4 Digital layer | DONE | Routes digital, late_switch and late_switch_physical pass headless; captures 11, 12, 15 |
-| 5 Hardening + release | DONE, with blocked gates | Stress run, benchmark tooling, Linux/Windows export, exported Linux build route-tested |
+| 5 Hardening + release | DONE, with blocked gates | Clean import, stress run, benchmark tooling, Linux/Windows export, exported Linux build route-tested |
 
 ## Gates at a glance
-- **Functional:** PASS. All 10 headless route playthroughs and the stress run pass, in source and in the exported
+- **Functional:** PASS. All 11 headless route playthroughs (including Restart from the completion screen) and the stress run pass, in source and in the exported
   Linux build.
 - **Visual:** inspected by Claude; El's approval is pending. Character fidelity is **BLOCKED** (mannequin proxies,
   ADR-002).
 - **Runtime (≥60 FPS, 1080p, target PC):** NOT_RUN. There is no GPU on this host; lavapipe numbers are recorded
   but are not representative.
-- **Reproducibility:** PASS on this host. Bootstrap is hash-pinned, assets regenerate deterministically, and the
-  game runs offline.
+- **Reproducibility:** PASS on this host.
+  - Bootstrap is hash-pinned, and the game runs offline.
+  - `tools/regen_check.sh` passes: textures and audio regenerate byte-identically, and models are geometrically
+    equivalent (Blender's GLB bytes vary from run to run, known issue 20a).
+  - A clean import (cache deleted) has no errors.
 - **Windows build:** exported only, **not launched**.
 - **Audio:** generated and wired, and its loading and crossfades are machine-checked. It has **not been listened
   to**, because the host has no audio device.

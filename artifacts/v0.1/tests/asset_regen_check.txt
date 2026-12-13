@@ -1,0 +1,5 @@
+Asset regeneration check · 2026-12-13T07:02:11Z · scratch root /tmp/claude-0/s/861349692211/scratchpad/regen_tool
+textures  83 committed · byte-identical  83 · geometrically equivalent   0 · different 0 · missing 0
+audio     37 committed · byte-identical  37 · geometrically equivalent   0 · different 0 · missing 0
+models    49 committed · byte-identical  16 · geometrically equivalent  33 · different 0 · missing 0
+compare_assets: PASS

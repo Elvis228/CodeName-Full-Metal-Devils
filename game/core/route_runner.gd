@@ -13,13 +13,20 @@ var cases: Array = []
 var _cur: Dictionary = {}
 
 const ROUTES := ["social", "stealth", "digital", "late_switch", "late_switch_physical", "alarm_recover", "caught_reset",
-	"save_load", "scale_data", "audio"]
+	"save_load", "scale_data", "audio", "restart"]
+## "restart" presses the completion screen's real Restart button, which reloads the whole scene and frees this
+## harness. It always runs last: it leaves a probe on the WorldState autoload, and the harness of the reloaded scene
+## calls finish_restart() to check the fresh game and write the results.
+const RESTART_PROBE := "restart_probe"
 
 
 func run(harness: Node, route: String) -> int:
 	h = harness
 	gr = h.gr
-	var list: Array = ROUTES if route == "all" or route == "true" else Array(route.split(","))
+	var list: Array = ROUTES.duplicate() if route == "all" or route == "true" else Array(route.split(","))
+	if list.has("restart"):
+		list.erase("restart")
+		list.append("restart")
 	for r: String in list:
 		h.reset_state()
 		await _settle()
@@ -29,6 +36,8 @@ func run(harness: Node, route: String) -> int:
 			_check(false, "unknown route %s" % r)
 			continue
 		await call("_r_" + r)
+		if WorldState.has_meta(RESTART_PROBE):
+			return -1  # the scene is reloading; the next harness finishes the suite
 		_cur["ms"] = Time.get_ticks_msec() - int(_cur["t0"])
 		print("ROUTE %-22s %s  (%d checks, %d ms)" % [r, "PASS" if _cur.ok else "FAIL", _cur.checks.size(), _cur.ms])
 	var failed := 0
@@ -567,6 +576,57 @@ func _r_audio() -> void:
 	_use("domain.exit", "exit")
 	await _wait(3.5)
 	_check(ad.bed_level["domain"] < 0.2, "jack-out: drone fades (%.2f)" % ad.bed_level["domain"])
+
+
+## Restart: finish a contract for real, then press the completion screen's own "Restart mission" button.
+func _r_restart() -> void:
+	await _r_social()
+	# _talk() closes the completion panel so later routes are not blocked; reopen it the way GameRoot does.
+	gr.ui.call("show_mission_complete")
+	await _settle(10)
+	var panel: Control = gr.ui.get("complete")
+	_check(panel != null and panel.visible, "completion screen open before restart")
+	var btn: Button = null
+	if panel != null:
+		for b in panel.find_children("*", "Button", true, false):
+			if (b as Button).text == "Restart mission":
+				btn = b
+	if not _check(btn != null, "completion screen offers 'Restart mission'"):
+		return
+	_log("pressing Restart mission")
+	WorldState.set_meta(RESTART_PROBE, {"cases": cases, "old_root": gr.get_instance_id(),
+		"credits": S().credits, "stage": S().mission.stage, "flags": S().flags.size()})
+	btn.pressed.emit()
+
+
+## Second half of "restart", run by the harness of the reloaded scene.
+func finish_restart(harness: Node) -> int:
+	h = harness
+	gr = h.gr
+	var probe: Dictionary = WorldState.get_meta(RESTART_PROBE)
+	WorldState.remove_meta(RESTART_PROBE)
+	cases = probe["cases"]
+	_cur = cases[cases.size() - 1]
+	_log("reloaded scene running")
+	_check(gr.get_instance_id() != int(probe["old_root"]), "Restart reloaded the scene (new GameRoot)")
+	_check(not gr.get_tree().paused, "game not paused after restart")
+	_check(S().mission.stage == "not_started", "fresh contract: stage %s (was %s)" % [S().mission.stage, probe["stage"]])
+	_check(S().credits == 0, "credits reset: %d (was %d)" % [S().credits, probe["credits"]])
+	# Keys starting with "_" are world presentation (light preset, rain) that GameRoot stores with every pose
+	# capture; they are not gameplay or route flags.
+	var left: Array = S().flags.keys().filter(func(k: String) -> bool: return not k.begins_with("_"))
+	_check(left.is_empty(), "gameplay and route flags cleared: %s (had %d; presentation keys ignored)" % [str(left), probe["flags"]])
+	_check(S().mission.report_choice == "" and S().tokens.is_empty(), "no report or token carried over")
+	_check(not (gr.ui.get("complete") as Control).visible, "completion screen closed")
+	_check(_p() != null and _p().is_inside_tree(), "player present in the new scene")
+	_cur["ms"] = Time.get_ticks_msec() - int(_cur["t0"])
+	print("ROUTE %-22s %s  (%d checks, %d ms)" % [_cur.name, "PASS" if _cur.ok else "FAIL", _cur.checks.size(), _cur.ms])
+	var failed := 0
+	for c: Dictionary in cases:
+		if not c.ok:
+			failed += 1
+	_write(failed)
+	return failed
 
 
 # -------------------------------------------------------------------------------------- stress

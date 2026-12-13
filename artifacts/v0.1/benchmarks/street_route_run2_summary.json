@@ -1,0 +1,210 @@
+{
+  "crowd": {
+    "civilians": 9,
+    "guards": 1,
+    "talkers": 2
+  },
+  "duration_s": 75.0,
+  "frames": 61,
+  "max_fps": 0,
+  "max_hitch_ms": 1859.76,
+  "mean_fps": 0.8,
+  "mean_ms": 1252.177,
+  "median_ms": 1409.037,
+  "memory": {
+    "static_peak_mb": 130.1,
+    "video_mem_mb": 1301.5
+  },
+  "note": "Timed with a real window (no --fixed-fps, no --write-movie, not headless). Values from a CPU Vulkan device (lavapipe) are not representative of target hardware.",
+  "one_percent_low_definition": "1000 / mean of the slowest 1% of frame intervals",
+  "one_percent_low_fps": 0.54,
+  "p95_ms": 1677.285,
+  "p99_ms": 1859.76,
+  "peak_draw_calls": 4577,
+  "peak_primitives": 1122650,
+  "preset": "blue_hour",
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "api_version": "1.4.318",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_threads": 4,
+    "display_server": "X11",
+    "driver": "vulkan",
+    "godot": "4.7.2-stable (official)",
+    "msaa_3d": 0,
+    "os": "Linux",
+    "profile": "default",
+    "rendering_method": "forward_plus",
+    "scaling_3d_scale": 1.0,
+    "vendor": "Unknown",
+    "window": [
+      1920,
+      1080
+    ]
+  },
+  "route": [
+    {
+      "name": "street_cafe",
+      "points": [
+        [
+          3.0,
+          1.74,
+          0.5
+        ],
+        [
+          14.0,
+          1.74,
+          1.5
+        ],
+        [
+          22.0,
+          1.74,
+          -2.0
+        ],
+        [
+          22.0,
+          1.74,
+          -8.5
+        ],
+        [
+          26.0,
+          1.74,
+          -9.5
+        ],
+        [
+          22.0,
+          1.74,
+          -3.0
+        ],
+        [
+          40.0,
+          1.74,
+          -0.5
+        ],
+        [
+          52.0,
+          1.74,
+          1.0
+        ],
+        [
+          62.0,
+          1.74,
+          0.0
+        ],
+        [
+          66.5,
+          1.74,
+          0.8
+        ]
+      ],
+      "seconds": 42.0,
+      "space": "street"
+    },
+    {
+      "name": "annex",
+      "points": [
+        [
+          71.3,
+          1.74,
+          3.6
+        ],
+        [
+          76.5,
+          1.74,
+          2.5
+        ],
+        [
+          80.0,
+          1.74,
+          -2.5
+        ],
+        [
+          74.0,
+          1.74,
+          -3.5
+        ],
+        [
+          72.0,
+          1.74,
+          1.0
+        ]
+      ],
+      "seconds": 12.0,
+      "space": "street"
+    },
+    {
+      "name": "domain",
+      "points": [
+        [
+          0.0,
+          1.62,
+          11.5
+        ],
+        [
+          0.0,
+          1.62,
+          3.0
+        ],
+        [
+          -4.0,
+          1.62,
+          0.0
+        ],
+        [
+          4.0,
+          1.62,
+          -2.0
+        ],
+        [
+          0.0,
+          1.62,
+          6.0
+        ]
+      ],
+      "seconds": 21.0,
+      "space": "domain"
+    }
+  ],
+  "run_kind": "warm",
+  "segments": {
+    "annex": {
+      "frames": 9,
+      "max_hitch_ms": 1618.83,
+      "mean_fps": 0.71,
+      "mean_ms": 1414.237,
+      "median_ms": 1532.151,
+      "one_percent_low_fps": 0.62,
+      "p95_ms": 1618.83,
+      "p99_ms": 1618.83
+    },
+    "domain": {
+      "frames": 24,
+      "max_hitch_ms": 1065.004,
+      "mean_fps": 1.17,
+      "mean_ms": 856.999,
+      "median_ms": 854.555,
+      "one_percent_low_fps": 0.94,
+      "p95_ms": 956.847,
+      "p99_ms": 1065.004
+    },
+    "street_cafe": {
+      "frames": 28,
+      "max_hitch_ms": 1859.76,
+      "mean_fps": 0.65,
+      "mean_ms": 1538.81,
+      "median_ms": 1514.687,
+      "one_percent_low_fps": 0.54,
+      "p95_ms": 1824.387,
+      "p99_ms": 1859.76
+    }
+  },
+  "startup_to_route_ms": 2330,
+  "tag": "street_route_run2",
+  "transitions": {
+    "enter_domain_ms": 11396.7,
+    "note": "Includes the deliberate UI fades (enter 0.6 s out + 0.8 s in; return 0.5 s + 0.8 s).",
+    "return_physical_ms": 12034.0
+  },
+  "user_data_dir": "/root/.local/share/godot/app_userdata/NOEN — Vela Street",
+  "vsync": 1
+}

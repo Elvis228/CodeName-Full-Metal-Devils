@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.318 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+VelaStreet built in 2098 ms: { "glb": 382, "boxes": 190, "colliders": 116, "lights": 47, "shadow_lights": 6 }
+capture 01_street_day: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/01_street_day.png luma=0.266 std=0.163 pass=true (48356 ms)
+capture 02_street_wet: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/02_street_wet.png luma=0.168 std=0.078 pass=true (38084 ms)
+capture 03_market_eye: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/03_market_eye.png luma=0.172 std=0.083 pass=true (38480 ms)
+capture 04_skyline: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/04_skyline.png luma=0.202 std=0.057 pass=true (36423 ms)
+capture 05_cafe_entry: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/05_cafe_entry.png luma=0.160 std=0.097 pass=true (33650 ms)
+capture 06_cafe_interior: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/06_cafe_interior.png luma=0.207 std=0.113 pass=true (33616 ms)
+capture 07_character: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/07_character.png luma=0.182 std=0.125 pass=true (31242 ms)
+capture 08_augmentation: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/08_augmentation.png luma=0.256 std=0.163 pass=true (38225 ms)
+capture 09_annex: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/09_annex.png luma=0.173 std=0.094 pass=true (32992 ms)
+capture 10_terminal: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/10_terminal.png luma=0.343 std=0.150 pass=true (35178 ms)
+capture 11_deep_sea: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/11_deep_sea.png luma=0.254 std=0.127 pass=true (31283 ms)
+capture 12_return: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/12_return.png luma=0.233 std=0.153 pass=true (45374 ms)
+capture 13_route_social: /home/user/CodeName-Full-Metal-Devils/artifacts/v0.1/screenshots/13_route_social.png luma=0.217 std=0.161 pass=true (33889 ms)
+X connection to :99 broken (explicit kill or server shutdown).
+ERROR: BUG: Unreferenced static string to 0: luminance_buffers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: color_upscaled
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: quarter_texture
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: sky_buffers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: half_texture
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: reflection
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: back_color
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: back_depth
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: VRS
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: sdfgi
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: NavMapBuilder3D
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: NavRegionBuilder3D
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: .
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: _request_gizmo_for_id
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: _enter_world
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: Variant
+   at: unref (core/string/string_name.cpp:118)
+WARNING: A Thread object is being destroyed without its completion having been realized.
+Please call wait_to_finish() on it to ensure correct cleanup.
+     at: ~Thread (core/os/thread.cpp:116)
+ERROR: 7 RID allocations of type '23NavMeshGeometryParser2D' were leaked at exit.
+ERROR: 6 RID allocations of type '23NavMeshGeometryParser3D' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)

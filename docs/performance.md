@@ -42,7 +42,43 @@ rasteriser. They prove that the tooling works and are **not representative** of 
 ## Results on this host (lavapipe; NOT REPRESENTATIVE)
 See `artifacts/v0.1/benchmarks/street_route_runs.json`; the table below is copied from it.
 
-RESULTS_TABLE
+Host: llvmpipe (LLVM 20.1.2) on an Intel Xeon @ 2.30 GHz with 4 threads, Godot 4.7.2-stable, Forward+ on
+Vulkan, 1920×1080, render scale 1.0, MSAA off, VSync on (irrelevant at this rate), quality profile (all effects on),
+blue hour with rain. Crowd: 9 civilians, 1 guard, 2 talkers. Commit `a32277c+dirty` (the matte-screen material change
+was uncommitted).
+
+The v0.1 files record `"profile": "default"` in their hardware block. That only meant no `--profile` argument
+was passed; the effective profile was `quality`, because harness runs never load user settings. The field now
+records the effective profile, and `tools/benchmark.sh` passes it explicitly (`BENCH_PROFILE`).
+
+| Run | Kind | Frames | Mean FPS | Median ms | p95 ms | p99 ms | 1% low FPS | Max hitch ms | Startup ms | Enter Deep Sea ms | Return ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | cold | 62 | 0.81 | 1365 | 1624 | 1903 | 0.53 | 1903 | 3215 | 11412 | 11525 |
+| 2 | warm | 61 | 0.80 | 1409 | 1677 | 1860 | 0.54 | 1860 | 2330 | 11397 | 12034 |
+| 3 | warm | 64 | 0.84 | 1333 | 1621 | 1937 | 0.52 | 1937 | 2519 | 11260 | 11546 |
+
+Per segment (run 2):
+
+| Segment | Frames | Mean ms | p95 ms |
+| --- | --- | --- | --- |
+| street_cafe | 28 | 1539 | 1824 |
+| annex | 9 | 1414 | 1619 |
+| domain | 24 | 857 | 957 |
+
+Counters (all runs):
+- peak draw calls about 4,580;
+- peak primitives about 1.12 M;
+- static memory peak 130 MB;
+- video memory 1,302 MB as reported by lavapipe.
+
+**Reading:** every number is CPU rasterisation, about 1.4 s per frame, against a 16.7 ms target. It cannot be compared
+with a GPU, and no conclusion about the 60 FPS gate follows from it. Three things are still useful:
+1. The street costs about 1.8× the domain on the same device, because it has the lights, volumetric fog, rain and
+   draw calls.
+2. A peak of about 4.6 k draw calls marks the first thing to check in a GPU profile.
+3. Transitions take about 11 s here only because the deliberate fades span several 1.5 s frames. On a GPU they
+   should be dominated by the 1.3–1.4 s of fades. That is unverified.
+
 
 ## Known cost centres and levers (to verify on a GPU with a profiler)
 | Area | Current | Lever, in this order (the brief says to cut scope before key visual traits) |
@@ -52,7 +88,7 @@ RESULTS_TABLE
 | Lights | 47 lights, 6 of which cast shadows | Bake static shadows (LightmapGI) or reduce shadow casters |
 | Rain | 9000 GPU particles with a heightfield collider that follows the camera | Lower the particle amount |
 | Draw calls | The street build places 382 kit GLB instances and 190 primitive boxes, each its own mesh instance (MultiMesh is used only for the Deep Sea fragments) | Merge static kit per block, or use MultiMesh for repeated props |
-| Crowd | 9 civilians, 1 guard, 3 talkers | The brief asks for a 2× crowd and props check; `scale_data` covers data-driven doubling of entities |
+| Crowd | 9 civilians, 1 guard, 2 talkers | The brief asks for a 2× crowd and props check; `scale_data` covers data-driven doubling of entities |
 
 ## How El runs it on a GPU PC
 On Linux:

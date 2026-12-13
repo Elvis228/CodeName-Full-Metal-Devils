@@ -82,7 +82,10 @@ Created only when user args ask for it (`core/dev_harness.gd`):
 - `--capture-suite`: renders 17 fixed shots through the real renderer and rejects black or uniform frames.
 - `--benchmark`: a fixed camera route that records wall-clock frame intervals into CSV.
 - `--autoplay=<route>`: `core/route_runner.gd` drives the real player through the real level with real
-  interactions, and writes `tests/routes.json` and `tests/routes.junit.xml`.
+  interactions, and writes `tests/routes.json` and `tests/routes.junit.xml`. The `restart` route always runs last.
+  It presses the completion screen's real "Restart mission" button, and that reload frees the harness. So before
+  pressing, it leaves a probe on the `WorldState` autoload; the harness of the reloaded scene finds the probe, checks
+  the game is fresh, and writes the results.
 - `--stress`: dive cycles, forced ejections, save/load round trips, door, alarm and interaction spam, and node-count
   baselines.
 

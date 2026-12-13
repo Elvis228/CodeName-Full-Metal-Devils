@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="routes" tests="11" failures="0">
+  <testcase classname="routes" name="social" time="1.23"></testcase>
+  <testcase classname="routes" name="stealth" time="4.75"></testcase>
+  <testcase classname="routes" name="digital" time="3.38"></testcase>
+  <testcase classname="routes" name="late_switch" time="0.91"></testcase>
+  <testcase classname="routes" name="late_switch_physical" time="0.84"></testcase>
+  <testcase classname="routes" name="alarm_recover" time="2.13"></testcase>
+  <testcase classname="routes" name="caught_reset" time="0.37"></testcase>
+  <testcase classname="routes" name="save_load" time="0.90"></testcase>
+  <testcase classname="routes" name="scale_data" time="0.01"></testcase>
+  <testcase classname="routes" name="audio" time="1.58"></testcase>
+  <testcase classname="routes" name="restart" time="1.55"></testcase>
+</testsuite>
