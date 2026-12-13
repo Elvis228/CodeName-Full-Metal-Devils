@@ -23,6 +23,8 @@ this prototype, noncanonical) · CONFLICT (none recorded yet).
 | Deep Sea, Divers, cyberdeck, Personalised Construct, OT stability, DAEMONs | CANON / PROVISIONAL mechanics | Digital route |
 | Public domain inspired by pre-Dark-Decade Sandton/Pretoria | CANON concept / INVENTED_TEST layout | "Civic Exchange" red-brick domain |
 | Naledi Sithole, Pieter Mabaso, USHER-7, The Quiet Signal | INVENTED_TEST | Prototype NPCs and incident |
+| Service Annex 7, relay VELA-07, WaveOS A-01 / R-07, scoped contractor token | INVENTED_TEST | Mission location, shared relay component, terminals, social-route credential |
+| Annex security guard, street civilians, cafe patrons | INVENTED_TEST | Unnamed ambient/security NPCs |
 
 ## Deliberately offstage
 Kit/Katlego, KC, Iseki, Hana and all other canon characters; Lovelace Protocol; Hanasabu as an actor; Agents; Ronin;

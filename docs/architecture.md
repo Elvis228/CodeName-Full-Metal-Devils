@@ -1,0 +1,101 @@
+# Architecture — Project NOEN v0.1
+
+Godot 4.7.2-stable, typed GDScript, Forward+ (Vulkan), Jolt physics, physics interpolation. There is no addon
+dependency; ADR-001 explains why each candidate framework was rejected. The whole game is about 8 k lines of
+GDScript under `game/`.
+
+## Layers
+
+```
+            data/*.json  (mission, network, dialogue, notes, levels)
+                 │ loaded by
+   ┌─────────────▼──────────────────────────────────────────────┐
+   │  Pure models (RefCounted, no nodes, no rendering)          │  ← unit-tested headless (game/tests)
+   │  GameState ─┬─ NetworkGraph   (power/access/alarm, shared) │
+   │             ├─ MissionModel   (stages, flags, reward once) │
+   │             ├─ AugmentModel   (scan, HEAM burst, stability)│
+   │             ├─ DomainPuzzle   (3 lanes, coupled levers)    │
+   │             └─ DialogueRunner (conditions/effects)         │
+   │  SaveCodec  (versioned JSON, atomic write, rejects bad)    │
+   └─────────────▲──────────────────────────────────────────────┘
+                 │ owned by autoload WorldState (single instance)
+   ┌─────────────┴──────────────────────────────────────────────┐
+   │  Scenes reflect state; they never own mission truth        │
+   │  GameRoot → LightingRig, VelaStreet, DeepSeaDomain, Player,│
+   │             UIRoot, AudioDirector, [DevHarness]            │
+   │  EntityFactory: level JSON → door/terminal/relay/breaker/  │
+   │    dive_booth/board/evidence/npc/guard/civilian            │
+   └────────────────────────────────────────────────────────────┘
+```
+
+### Autoloads (`project.godot`)
+
+| Autoload | Role |
+| --- | --- |
+| `WorldState` | Owns the single `GameState` and re-emits `notify` and `state_changed` |
+| `Settings` | Input map, user options (`user://settings.cfg`), and parsing of user args after `--` |
+| `SaveService` | Save slots. Uses `--save-dir`, otherwise `<artifact-dir>/saves`, otherwise `user://saves` |
+| `SceneRouter` | Registers the game root and handles restarts |
+
+### Key invariants
+
+- **One network, two worlds.** The street's breaker, maglock door, relay and terminals and the Deep Sea's levers,
+  gates and commit plinth all read and write the same `NetworkGraph` and `DomainPuzzle` held by `GameState`. Restoring
+  the relay physically also syncs the domain lane table (`test_physical_restore_syncs_domain_lane_table`), so a
+  late route switch in either direction stays consistent.
+- **The reward is granted once.** `MissionModel` grants `credits`/`standing` when a report is filed and refuses a
+  second filing. Repeated restore or report attempts are covered by unit tests and the stress run.
+- **No death.** If a guard catches the player, `GameRoot.on_player_caught` restores the last checkpoint and lowers
+  the alarm. Getting ejected from the Deep Sea at zero stability returns you to the booth, refills stability and resets the puzzle unless it is already solved.
+- **Saves are data.** `GameState.to_dict()` / `apply_dict()` cover flags, tokens, notes, network, mission, augments,
+  puzzle, current domain and pose. JSON turns ints into floats, so whole-number flags are converted back on load.
+  `SaveCodec` rejects any file with the wrong format or version, or that is truncated.
+
+## Physical world
+
+| Module | Notes |
+| --- | --- |
+| `world/vela_street.gd` | Builds the street, cafe, annex, walkway, signage, lights, reflection probes and interior fog carve-outs from the kit and material library; spawns entities from `data/levels/vela_street.json` |
+| `world/kit_builder.gd` | Places generated GLBs and primitive boxes with colliders (layer 1, group `nav_source`). A collider for a parented box is created under that parent |
+| `world/material_library.gd` | Named materials: a triplanar world-space shader for architecture so texel density stays constant, plus emissive signs and screens (emission colour black, so the texture drives the light) |
+| `world/lighting_rig.gd` | WorldEnvironment presets (`blue_hour`, `daylight`, `domain`), sun, AgX tonemap, SSR/SSAO/SSIL, volumetric fog and GPU rain. A camera-following heightfield collision keeps rain out of interiors |
+| `world/entities/*` | `Interactable` component (`performed(action_id, result)` signal) plus one script per entity type |
+| `player/player.gd` | Compact first-person controller: walk, run, crouch, jump, a 0.35 m step-up (`core/step_up.gd`), interaction ray, scan and burst |
+| `npc/guard.gd` | FSM PATROL → SUSPICIOUS → ALERT → SEARCH → RETURN; vision cone + range + line of sight (fences on layer 16 are see-through); crouching shortens view range |
+| `npc/civilian.gd`, `npc/talker_npc.gd` | Ambient walkers on the runtime navmesh, and dialogue NPCs |
+| `core/audio_director.gd` | Crossfades the ambient beds (street/interior rain, cafe, annex, domain), plays footsteps by surface and maps UI and interaction sounds. An alarm loop plays at alarm level ≥ 2 |
+
+Navigation uses a NavigationServer3D runtime bake from the `nav_source` colliders (cell 0.25 m / 0.1 m). Collision
+layers are: world 1, player 2, npc 4, interact 8, see-through 16.
+
+## Deep Sea domain
+
+`deep_sea/deep_sea_domain.gd` builds the "Civic Exchange": a red-brick foyer with a charter plaque, a corridor that
+turns impossible, and a relay hall with three levers and a commit plinth. Instanced floating fragments sit around it.
+Everything is local geometry and the network is fictional. `domain_*` calls on `GameState` spend construct
+stability through `AugmentModel`.
+
+## Dev harness (not part of normal play)
+
+Created only when user args ask for it (`core/dev_harness.gd`):
+
+- `--capture-suite`: renders 17 fixed shots through the real renderer and rejects black or uniform frames.
+- `--benchmark`: a fixed camera route that records wall-clock frame intervals into CSV.
+- `--autoplay=<route>`: `core/route_runner.gd` drives the real player through the real level with real
+  interactions, and writes `tests/routes.json` and `tests/routes.junit.xml`.
+- `--stress`: dive cycles, forced ejections, save/load round trips, door, alarm and interaction spam, and node-count
+  baselines.
+
+Each mode writes `logs/harness_exit.txt`. `tools/_run_godot.sh` watches that file, because Godot can stall in Vulkan
+teardown after `quit()` under lavapipe.
+
+## Extending
+
+- **New entity instance:** add it to `data/levels/*.json`; no code change. `scale_data` tests this with
+  `data/levels/scale_demo.json`.
+- **New entity type:** add a script under `world/entities/` that composes an `Interactable`, then register it in
+  `EntityFactory.TYPES`.
+- **New dialogue:** add `data/dialogue/<id>.json`. Conditions and effects use the same vocabulary as
+  `GameState.eval_cond` / `apply_effects`.
+- **New asset:** extend a generator in `assets/source/`, run `tools/gen_assets.sh`, then
+  `python3 tools/validate_assets.py --write`.

@@ -71,11 +71,23 @@ func arg(name: String, default: Variant = null) -> Variant:
 	return user_args.get(name, default)
 
 
+## Dev-only keys (F3 perf overlay, F12 screenshot): debug builds / editor runs, or a release run with --dev.
+func dev_keys() -> bool:
+	return OS.is_debug_build() or has_arg("dev")
+
+
 func has_arg(name: String) -> bool:
 	return user_args.has(name)
 
 
+## Evidence runs (capture/benchmark/routes/stress) use defaults only and never touch the player's settings file.
+func harness_run() -> bool:
+	return has_arg("capture-suite") or has_arg("benchmark") or has_arg("autoplay") or has_arg("stress")
+
+
 func load_settings() -> void:
+	if harness_run():
+		return
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) != OK:
 		return
@@ -87,10 +99,17 @@ func load_settings() -> void:
 	camera_shake = bool(cfg.get_value("video", "camera_shake", camera_shake))
 	master_volume_db = clampf(float(cfg.get_value("audio", "master_volume_db", master_volume_db)), -60.0, 6.0)
 	subtitles = bool(cfg.get_value("ui", "subtitles", subtitles))
+	rain = bool(cfg.get_value("video", "rain", rain))
+	var lp := str(cfg.get_value("video", "light_preset", light_preset))
+	light_preset = lp if lp in ["blue_hour", "daylight"] else "blue_hour"
+	var q := str(cfg.get_value("video", "quality", quality))
+	quality = q if q in ["quality", "performance"] else "quality"
 	apply_audio()
 
 
 func save_settings() -> void:
+	if harness_run():
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("input", "mouse_sensitivity", mouse_sensitivity)
 	cfg.set_value("input", "invert_y", invert_y)
@@ -100,6 +119,9 @@ func save_settings() -> void:
 	cfg.set_value("video", "camera_shake", camera_shake)
 	cfg.set_value("audio", "master_volume_db", master_volume_db)
 	cfg.set_value("ui", "subtitles", subtitles)
+	cfg.set_value("video", "rain", rain)
+	cfg.set_value("video", "light_preset", light_preset)
+	cfg.set_value("video", "quality", quality)
 	cfg.save(PATH)
 
 

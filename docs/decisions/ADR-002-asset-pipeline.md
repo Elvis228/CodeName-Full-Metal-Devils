@@ -10,7 +10,7 @@ prefers Blender + CC0 resources and forbids generation-service dependencies.
 ## Decision
 1. **Textures**: `assets/source/textures/gen_textures.py` (numpy + Pillow, fixed seeds) writes original PBR sets
    (albedo sRGB; normal OpenGL/+Y as Godot expects; roughness/metal/AO as linear data) into
-   `game/assets/runtime/textures/`. Deterministic: same script → same bytes (hashes in `third_party/assets_manifest.json`).
+   `game/assets/runtime/textures/`. Deterministic: same script → same bytes (hashes in `assets_manifest.json`).
 2. **Signage / decals**: generated in the same script with Pillow using Inter / JetBrains Mono (OFL-1.1, from the
    Ubuntu font packages; licence copied into `third_party/licenses/`). Plain English and original symbols only.
 3. **Geometry**: `assets/source/blender/build_kit.py` runs in Blender 5.3.1 (`bpy`) background mode, builds the
@@ -25,4 +25,4 @@ prefers Blender + CC0 resources and forbids generation-service dependencies.
    segmented proxy (clothed mannequin construction). **Character fidelity = BLOCKED** for the visual gate.
 
 ## Consequences
-Every runtime asset is first-party and recreatable with `tools/build_assets.sh`. No downloaded art ships.
+Every runtime asset is first-party and recreatable with `tools/gen_assets.sh`. No downloaded art ships.

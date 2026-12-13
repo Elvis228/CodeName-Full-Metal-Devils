@@ -1,21 +1,39 @@
 # STATUS — Project NOEN v0.1 (Vela Street / The Quiet Signal)
 
-Resume from here after any interruption. Update after every checkpoint.
+Resume from here after any interruption, and update it after every checkpoint. Build id: **v0.1**. The evidence
+is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-page result.
 
 | Stage | State | Evidence |
 | --- | --- | --- |
-| 0 Preflight | DONE | `docs/preflight.md`, `docs/PLAN.md`, `docs/decisions/ADR-00{1,2,3}*`, `third_party/dependencies.lock.json`, `lore/*` |
-| 1 Core logic + tests | IN PROGRESS | — |
-| 2 Asset factory + visual lab | NOT STARTED | — |
-| 3 Physical loop | NOT STARTED | — |
-| 4 Digital layer | NOT STARTED | — |
-| 5 Hardening + release | NOT STARTED | — |
+| 0 Preflight | DONE | `docs/preflight.md`, `docs/PLAN.md`, ADR-001..005, `third_party/dependencies.lock.json`, `lore/*` |
+| 1 Core logic + tests / visual lab | DONE | 28 unit tests (`tools/test.sh`), material lab capture 17 |
+| 2 Art lock candidate | DONE, awaiting El | `docs/visual_bible.md`, `artifacts/v0.1/contact_sheet.png`, `reviews/visual_review.md` |
+| 3 Physical loop | DONE | Routes social, stealth, alarm_recover, caught_reset and save_load pass headless |
+| 4 Digital layer | DONE | Routes digital, late_switch and late_switch_physical pass headless; captures 11, 12, 15 |
+| 5 Hardening + release | DONE, with blocked gates | Stress run, benchmark tooling, Linux/Windows export, exported Linux build route-tested |
+
+## Gates at a glance
+- **Functional:** PASS. All 10 headless route playthroughs and the stress run pass, in source and in the exported
+  Linux build.
+- **Visual:** inspected by Claude; El's approval is pending. Character fidelity is **BLOCKED** (mannequin proxies,
+  ADR-002).
+- **Runtime (≥60 FPS, 1080p, target PC):** NOT_RUN. There is no GPU on this host; lavapipe numbers are recorded
+  but are not representative.
+- **Reproducibility:** PASS on this host. Bootstrap is hash-pinned, assets regenerate deterministically, and the
+  game runs offline.
+- **Windows build:** exported only, **not launched**.
+- **Audio:** generated and wired, and its loading and crossfades are machine-checked. It has **not been listened
+  to**, because the host has no audio device.
 
 ## Environment facts (see docs/preflight.md)
-- No GPU. Forward+ renders on CPU via local Mesa lavapipe under Xvfb → real screenshots, non-representative FPS.
-- Toolchain in `.tools/` (git-ignored); restore with `tools/bootstrap.sh`.
-- Repo is PUBLIC: local commits only; ask El before any push.
-- Original lore drafts not supplied; digest-only canon (lore/decisions.md D-01).
+- No GPU. Forward+ renders on the CPU via a local Mesa lavapipe under Xvfb. Screenshots are real; FPS is not
+  representative.
+- The toolchain lives in `.tools/` (git-ignored); restore it with `tools/bootstrap.sh`.
+- The repository is PUBLIC: commit locally only, and ask El before any push.
+- The original lore drafts were not supplied, so canon comes from the digest only (lore/decisions.md D-01).
 
-## Next actions
-1. Core models + test runner.
+## Next actions (for El, or the next agent)
+1. Run `tools/benchmark.sh <id>` and `tools/capture.sh <id>` on a GPU PC (Windows or Linux), and record the 60 FPS
+   gate.
+2. Decide the character pipeline (licensed human base mesh) to unblock character fidelity.
+3. Review the capture set and the visual bible, then lock or redirect the art. Listen to the audio pass.

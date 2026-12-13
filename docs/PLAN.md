@@ -35,3 +35,17 @@ Benchmark tooling is delivered so El can run it on a GPU PC with one command.
 
 Two integration attempts per dependency, three focused iterations per visual defect per pass, downloads capped
 well below 3 GB, workspace < 15 GB. Local commits only; push only with El's approval (repo is public).
+
+## Progress (v0.1)
+
+| # | Result |
+| --- | --- |
+| 0 | Done. ADR-001..005, lock file with hashes, digest-only lore index |
+| 1 | Done. 28 unit tests: network, mission, augments/puzzle, dialogue/save |
+| 2 | Art lock **candidate**. 17-shot capture set inspected by Claude and awaiting El. Characters BLOCKED (ADR-002) |
+| 3 | Done. Social, stealth, alarm → search → recover, caught → checkpoint, and save/load are route-tested headless |
+| 4 | Done. Digital route, late switches in both directions, and ejection are tested; shared NetworkGraph |
+| 5 | Done, with blocked gates. Stress run, benchmark tooling (lavapipe numbers only), Linux and Windows export, exported Linux build route-tested and launched. Windows NOT_RUN; 60 FPS gate NOT_RUN |
+
+Next scope decisions belong to El: the character pipeline, a GPU benchmark run, and the art-lock verdict. Do not add
+content before those.

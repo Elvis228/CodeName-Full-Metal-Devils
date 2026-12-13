@@ -206,6 +206,12 @@ func restore_relay(method: String) -> Dictionary:
 	if method == "digital" and not puzzle.solved:
 		return {"ok": false, "reason": "domain_access_not_authorised"}
 	var r := network.restore_relay(RELAY_ID, method)
+	if r.ok and method == "physical":
+		# The cabinet and the domain levers edit the same lane table: a hands-on reset writes the charter
+		# table, so the Civic Exchange hall shows the restored lanes too (late route switches stay coherent).
+		puzzle.lanes.assign(DomainPuzzle.TARGET)
+		puzzle.solved = true
+		puzzle.changed.emit()
 	return r
 
 
@@ -283,6 +289,11 @@ func to_dict() -> Dictionary:
 func apply_dict(d: Dictionary) -> void:
 	new_game()
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
+	# JSON has one number type: restore whole-number flag values (counters) as ints so a load is exact.
+	for k: String in flags:
+		var v: Variant = flags[k]
+		if v is float and is_finite(v) and float(v) == floorf(v) and absf(v) < 1e15:
+			flags[k] = int(v)
 	credits = int(d.get("credits", 0))
 	standing = int(d.get("standing", 0))
 	tokens.assign((d.get("tokens", []) as Array).map(func(v): return str(v)))

@@ -5,10 +5,21 @@ signal saved(slot: String)
 signal load_failed(slot: String, error: String)
 
 const DIR := "user://saves"
+## Effective save directory. Harness runs (any --artifact-dir) save under <artifact-dir>/saves so automated
+## tests never overwrite a player's saves and parallel runs cannot collide. --save-dir=<path> overrides.
+var save_dir: String = DIR
+
+
+func _ready() -> void:
+	if Settings.has_arg("save-dir"):
+		save_dir = str(Settings.arg("save-dir"))
+	elif Settings.has_arg("artifact-dir"):
+		save_dir = str(Settings.arg("artifact-dir")).path_join("saves")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(save_dir))
 
 
 func slot_path(slot: String) -> String:
-	return "%s/%s.json" % [DIR, slot]
+	return "%s/%s.json" % [save_dir, slot]
 
 
 ## Captures the live player pose through SceneRouter (if a world is loaded), then writes the file.

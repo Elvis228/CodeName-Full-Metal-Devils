@@ -1,2 +1,157 @@
-# CodeName-Full-Metal-Devils
-This repo will be the foundations for the cyberpunk game based on the Noen webnovel setting
+# Project NOEN v0.1 — *Vela Street / The Quiet Signal*
+
+A small first-person immersive-sim prototype set in the Noen webnovel setting (Tyria, the Wastes). The scope is
+deliberately small and should not be expanded without El:
+
+- one rainy street segment, about 90 m (Vela Street Market);
+- the Bluenight Cafe interior;
+- a service annex;
+- one small Deep Sea public domain (the "Civic Exchange").
+
+Community relay **VELA-07** has gone quiet. You are a newly contracted Noen candidate. Three routes reach the relay:
+
+| Route | How | Flag recorded |
+| --- | --- | --- |
+| Social | Talk to the relay contractor at the annex gate and get a scoped service token | `authorized` |
+| Stealth | Take the upper walkway to the annex yard, trip the breaker to drop the maglock, and avoid the guard | `unnoticed` (if never seen) |
+| Digital | Jack in at the cafe dive booth, solve the relay-lane puzzle in the Civic Exchange, and watch your stability | `digital` |
+
+You can switch routes at any time; the physical and digital layers share one network model. If you are seen, the
+annex escalates through alarm, search and recovery. Getting caught resets you to a checkpoint; there is no death.
+The reward is granted exactly once, after one of two report choices. A mission-complete screen lets you restart.
+
+All prototype NPCs, the incident and the annex are **original and noncanonical**. See `lore/canon_index.md`.
+
+## Requirements
+
+- **Godot 4.7.2-stable**, the official build. `tools/bootstrap.sh` fetches it into `.tools/` and verifies its hash.
+- A Vulkan-capable GPU, for real play and for performance numbers. A GPU-less Linux host can still render through
+  Mesa lavapipe; screenshots are correct but frame rates are not representative (ADR-003).
+- Python 3.10+ with numpy and Pillow, only to regenerate textures and audio.
+- Blender 5.3.1 as the `bpy` wheel, only to regenerate models. Bootstrap installs it into `.tools/venv`.
+- On headless Linux, `xvfb-run` for the tool wrappers.
+
+Nothing is installed system-wide. The game needs no network access and no AI or online service at runtime.
+
+## Install
+
+```bash
+tools/bootstrap.sh
+```
+
+```bash
+tools/import.sh
+```
+
+`tools/bootstrap.sh` restores the pinned toolchain into `.tools/` (git-ignored) and checks every download against
+`third_party/dependencies.lock.json`. `tools/import.sh` runs a headless import of `game/`, which creates `.godot/`.
+
+If you already have Godot 4.7.2-stable, skip bootstrap and run `export GODOT=/path/to/godot` first.
+
+The runtime assets in `game/assets/runtime/` are generated. Rebuild them with:
+
+```bash
+tools/gen_assets.sh all
+```
+
+## Launch
+
+From source, on Linux or macOS:
+
+```bash
+tools/run.sh
+```
+
+The same thing without the wrapper, which also works on Windows:
+
+```bash
+godot --path game
+```
+
+To launch the exported Linux build:
+
+```bash
+builds/NOEN_v0.1_linux_x86_64/NOEN_v0.1.x86_64
+```
+
+On Windows, run `builds\NOEN_v0.1_windows_x86_64\NOEN_v0.1.exe`. Keep the `.pck` next to the executable.
+
+Optional user arguments go after `--`:
+
+| Argument | Effect |
+| --- | --- |
+| `--light=daylight` / `--light=blue_hour` | Lighting preset (default: blue hour) |
+| `--no-rain` | Start with dry weather |
+| `--dev` | Turn on the F3 performance overlay and F12 screenshot in a release build |
+| `--save-dir=<dir>` | Write saves somewhere other than `user://saves` |
+
+On a GPU PC, set `NOEN_USE_LAVAPIPE=0` so the wrappers never select the CPU renderer. They pick it only when
+`/dev/dri` is missing.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| W A S D / arrows | Move |
+| Mouse | Look |
+| Shift | Run |
+| Ctrl or C | Crouch (quieter, lower profile) |
+| Space | Jump |
+| E | Interact / talk / use |
+| F | Kiku-pattern optic scan: labels nearby devices, interactables and guards (has a cooldown) |
+| Q | Movement burst (costs HEAM stress) |
+| 1–4 | Dialogue choices |
+| Tab | Journal: objective, ways in, route record, notes, credits, standing and tokens |
+| Esc | Pause: resume, save, load, settings, controls, restart, quit |
+| F6 / F7 | Toggle rain / toggle lighting preset |
+| F3 / F12 | Performance overlay / screenshot (dev builds or `--dev` only) |
+
+The pause menu has options for mouse sensitivity, field of view, master volume, head bob (on, restrained by default),
+invert Y, subtitles/notifications, rain and lighting preset. They are saved to `user://settings.cfg`. The game has
+no camera shake or motion blur.
+
+## Test, capture, benchmark, export
+
+Every wrapper writes into `artifacts/<build_id>/`.
+
+| Command | What it does | Output |
+| --- | --- | --- |
+| `tools/test.sh artifacts/<id>/tests` | Runs the headless unit tests for the pure models | `test_results.json`, `test_results.junit.xml`, `test_log.txt` |
+| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 10 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
+| `python3 tools/validate_assets.py [--write]` | Checks the asset manifest, hashes, licences and references; `--write` rebuilds `assets_manifest.json` | console, `--report <json>` |
+| `tools/capture.sh <id> [all\|01,02,…]` | Renders the 17 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
+| `tools/benchmark.sh <id> [seconds] [tag]` | Fixed camera route in a real window, timed by wall clock | `benchmarks/<tag>_frames.csv`, `<tag>_summary.json`, hardware/settings JSON |
+| `tools/export.sh <id>` | Fetches and verifies the export templates, then exports Linux and Windows | `builds/NOEN_v0.1_*`, `artifacts/<id>/build_hashes.sha256` |
+
+The route tests can also be run on their own:
+
+```bash
+godot --headless --fixed-fps 60 --path game -- --autoplay=all --artifact-dir="$PWD/artifacts/dev"
+```
+
+`--autoplay` takes `all` or a single route: `social`, `stealth`, `digital`, `late_switch`, `late_switch_physical`,
+`alarm_recover`, `caught_reset`, `save_load`, `scale_data` or `audio`.
+
+A headless pass proves logic, not visuals. Only `capture.sh` and `benchmark.sh` count as rendered evidence, and only a
+benchmark on target hardware says anything about frame rate.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `game/` | Godot project: `core/`, `network/`, `mission/`, `player/`, `npc/`, `deep_sea/`, `world/`, `ui/`, `data/`, `tests/` |
+| `assets/source/` | Deterministic generators for textures (numpy), models (Blender `bpy`) and audio (numpy) |
+| `game/assets/runtime/` | Generated runtime assets, listed with hashes in `assets_manifest.json` |
+| `docs/` | `PLAN.md`, `architecture.md`, `visual_bible.md`, `performance.md`, `preflight.md`, `decisions/` (ADRs) |
+| `lore/` | Canon index with status flags, the entity list, and lore decisions |
+| `third_party/` | `dependencies.lock.json` (URLs and hashes) and `licenses/` |
+| `tools/` | Bootstrap, asset generation, validation, test, capture, benchmark and export wrappers |
+| `artifacts/<id>/` | Evidence per build: screenshots, logs, tests, benchmarks, reviews |
+| `STATUS.md` | Current state; resume from here |
+
+## Licences
+
+The code, textures, models and audio are original to this project and generated by the scripts in
+`assets/source/`; `assets_manifest.json` lists the source and method of each file. The bundled fonts are under the
+SIL Open Font License 1.1, with notices in `third_party/licenses/`. Godot Engine is MIT-licensed. No third-party art,
+music, logos or text from reference works are included.

@@ -113,3 +113,22 @@ func test_objective_text_per_stage() -> void:
 		s.mission.stage = st
 		check(s.mission.objective_text() != "", "objective text for %s" % st)
 	done()
+
+
+func test_physical_restore_syncs_domain_lane_table() -> void:
+	var s := fresh_state()
+	s.apply_effects([{"accept_mission": true}])
+	check(not s.puzzle.matches_target(), "lanes start off charter")
+	s.domain_pull_lever(0)
+	var before := s.augments.stability
+	check(s.restore_relay("physical").ok, "restored by hand mid-dive")
+	eq(s.puzzle.lanes, DomainPuzzle.TARGET, "hall lane table mirrors the cabinet")
+	check(s.puzzle.solved, "puzzle marked solved")
+	eq(s.domain_pull_lever(1).reason, "solved", "levers locked after a hands-on restore")
+	eq(s.domain_commit().reason, "already", "no second commit")
+	eq(s.augments.stability, before, "no stability spent after restore")
+	eq(s.mission.stage, "relay_restored", "single stage advance")
+	var copy := fresh_state()
+	copy.apply_dict(s.to_dict())
+	check(copy.puzzle.solved and copy.puzzle.matches_target(), "synced lanes survive save/load")
+	done()

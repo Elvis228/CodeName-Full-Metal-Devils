@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "comment": "Scale-readiness demo: a new maglocked store-room door and its WaveOS panel declared only in data. Merged at runtime by the 'scale_data' route test; no engine or gameplay code changes are needed to add more.",
+  "network_nodes": {
+    "lock.demo_store": {"type": "lock", "label": "Passage store-room maglock", "fed_by": "pwr.annex_main", "requires_scope": "annex.service"},
+    "term.demo_store": {"type": "terminal", "label": "WaveOS access panel P-02", "links": ["lock.demo_store", "relay.vela_07"]}
+  },
+  "entities": [
+    {"id": "door.demo_store", "type": "door", "lock": "lock.demo_store", "via": "store", "pos": [80.0, 0.12, 9.42], "rot": 180, "open_deg": 95},
+    {"id": "term.demo_store", "type": "terminal", "node": "term.demo_store", "mode": "access", "lock": "lock.demo_store", "pos": [78.4, 1.0, 9.42], "rot": 180}
+  ]
+}

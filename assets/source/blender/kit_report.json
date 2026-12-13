@@ -1,0 +1,247 @@
+{
+ "ac_unit": {
+  "tris": 300,
+  "sha256": "43994557f3d111b2fb25c60ffbb813152b02d70891f3055b50dcc52a95af8d42",
+  "bytes": 14036
+ },
+ "arm_fp": {
+  "tris": 1054,
+  "sha256": "bb6754941c7f6ba3cd2c056f5da47e517f0c1cb0bbe2ef823a3027101d424bba",
+  "bytes": 30052
+ },
+ "awning": {
+  "tris": 688,
+  "sha256": "11051f0acb13886bf6d8491e2f02b2835f68e2d0d962e07820956b9830b499bc",
+  "bytes": 22564
+ },
+ "barrel": {
+  "tris": 388,
+  "sha256": "10da02bb0a06734fabe5c45d74f357894ae057c0129160f75a3a6ed803738239",
+  "bytes": 12984
+ },
+ "booth_bench": {
+  "tris": 592,
+  "sha256": "0f3d92d2eac8ffaac5fec07a3b231f0318ffa3b0fb0e7d52c86160a3c7ce3c7d",
+  "bytes": 15736
+ },
+ "breaker_lever": {
+  "tris": 252,
+  "sha256": "3b09949741b5eb5213fb9fbc30c0811b71969533c5fd080e9037b6522b6c3c2e",
+  "bytes": 9516
+ },
+ "brewing_station": {
+  "tris": 1800,
+  "sha256": "d2dcdd3d3bb713d715b4f7ce1b21775a89c20ef8d3d0dda861f663c5808f495a",
+  "bytes": 65356
+ },
+ "cables_span": {
+  "tris": 930,
+  "sha256": "b97b4501c717c1cf2d05b0491a86dcf11444767c7d28e81c603d4209cdc0d8b5",
+  "bytes": 30672
+ },
+ "cafe_chair": {
+  "tris": 972,
+  "sha256": "1ebd3e9195bb79ba685e741f10c55a5cd0e9b044a437c415938bc37a0467e6ca",
+  "bytes": 27640
+ },
+ "cafe_counter": {
+  "tris": 680,
+  "sha256": "043b3036c82866e4d91aed919892cfff3f26fe3ed6e9c6ca0bf1b220afc45c55",
+  "bytes": 28076
+ },
+ "cafe_table": {
+  "tris": 496,
+  "sha256": "f4f208b01ba02e447e951c5d853914c59e752260742ca993798d1966cb7193c2",
+  "bytes": 17864
+ },
+ "civic_arch": {
+  "tris": 1306,
+  "sha256": "e2a2d9b32ee4cc98e570e32def997f7bf2cfc6410001e072dd2e2551700edba0",
+  "bytes": 48516
+ },
+ "civic_bench": {
+  "tris": 324,
+  "sha256": "c2243f0b7b91dd6ade4c4385948debabc70a851989ecedff2720302765a22ec0",
+  "bytes": 11100
+ },
+ "civic_column": {
+  "tris": 308,
+  "sha256": "53ab87c20c6b798b8cfb122d2ac48aa738ed8cdbb57f2030c7b12b9219d7cbbf",
+  "bytes": 9828
+ },
+ "crate": {
+  "tris": 132,
+  "sha256": "478c51e921441a361a8a9d445bb26e49a347e9f0120ca97df54acd8b2a95c81d",
+  "bytes": 5300
+ },
+ "dive_booth": {
+  "tris": 1394,
+  "sha256": "76bb6b39801f77fbea5b5d9faa1695ca6dd0cdeae20301b5d12adfc23d096335",
+  "bytes": 47944
+ },
+ "domain_console": {
+  "tris": 444,
+  "sha256": "ccdc1794a4f34a72c35acfc0fc41889926c7086dcf6da46f75b7bbaa20cda5d0",
+  "bytes": 16732
+ },
+ "domain_lever": {
+  "tris": 248,
+  "sha256": "4e08e9d10ff72a9f2abb42b929f2c645d3f079d1749757b4955ff3cc30593640",
+  "bytes": 7524
+ },
+ "door_frame": {
+  "tris": 400,
+  "sha256": "4c1d498a6ab856ecdca4b29392b10df0459b820a8503f41ce203d8c5e46d6363",
+  "bytes": 13524
+ },
+ "door_leaf_steel": {
+  "tris": 528,
+  "sha256": "70388de6b62f34aa0b011e1374e1a8292965d88a912640a14926ec0fb0b77411",
+  "bytes": 19332
+ },
+ "facade_cladding": {
+  "tris": 944,
+  "sha256": "90c52e5b9f69b0d2ccd42c168af9d8353565b0775d53b7b56a5f650b9c1553d2",
+  "bytes": 42640
+ },
+ "facade_plain": {
+  "tris": 616,
+  "sha256": "1bef9121e5fe7584880029b4d377077f37b62eecbb3c8b1af860bdbd05439cbd",
+  "bytes": 25448
+ },
+ "facade_shop": {
+  "tris": 1548,
+  "sha256": "6b4174a07440b3c64af39ee760a904b484c782248d7b01c0e8bcde8060391f32",
+  "bytes": 55028
+ },
+ "facade_window": {
+  "tris": 1088,
+  "sha256": "b11e9b50ce51c4077aef4e76ba4e35874015b36847d52ae4a0a09f939ba1c284",
+  "bytes": 44036
+ },
+ "fence_panel": {
+  "tris": 564,
+  "sha256": "aef30ec3f5ff82513ab44627bd3779541498fc6000d50ee524525c82be001a5e",
+  "bytes": 25772
+ },
+ "gas_bottle": {
+  "tris": 380,
+  "sha256": "4b105948d9c9a541a7fce21f17adbb5ac527f9dc262dd0f1d4e028d984a11a8f",
+  "bytes": 11260
+ },
+ "jersey_barrier": {
+  "tris": 216,
+  "sha256": "32dbdb692a95a45bde4ee3edd7da2eb43f19e8644ea92cc9c9d5e80d6dca1cff",
+  "bytes": 6948
+ },
+ "mannequin": {
+  "tris": 4128,
+  "sha256": "386c75a30a4daca0fd11c96bc2dd342b31a3f211d6096fe8b1b07f61bc01efec",
+  "bytes": 103152
+ },
+ "parapet": {
+  "tris": 216,
+  "sha256": "cc15727e0c33eb1f1b7206372cce31ee8c187a308be656359691e58a05be3e68",
+  "bytes": 8292
+ },
+ "pendant_lamp": {
+  "tris": 232,
+  "sha256": "32c4d85a77bb7fcb96bbbb6ff3c9050f29d1f9b7d1c3b51c8f3ea6e5ed684f8b",
+  "bytes": 9656
+ },
+ "pipe_bundle": {
+  "tris": 468,
+  "sha256": "9664d512a1d3c23c50e7c0e5ddffeac7375fe6edf64e974f09fdf8586035fa91",
+  "bytes": 17768
+ },
+ "plaque_frame": {
+  "tris": 368,
+  "sha256": "ef2cc129f68216919b23889d89faa1259fa6f65fece67c007e82ebb081ade9c2",
+  "bytes": 11536
+ },
+ "plastic_chair": {
+  "tris": 328,
+  "sha256": "a8137dd1f1606c7eb1ea083032a002f14cea78011a4f3d0fad6437ee0869fbd8",
+  "bytes": 12256
+ },
+ "plastic_table": {
+  "tris": 380,
+  "sha256": "6f4af411af97d5f102deba7b3ed2160837a9a3e0315e143f3bcc8c9625ce80ca",
+  "bytes": 13524
+ },
+ "relay_cabinet": {
+  "tris": 2116,
+  "sha256": "703606a655de31509a2deb1d81bc968640fbb705ecbf04e4327d5fdf32b0a100",
+  "bytes": 96948
+ },
+ "repair_bench": {
+  "tris": 588,
+  "sha256": "6971ada1ec464193d6f8cf9eadf1be29ac03d478856144cb265ef919e7f224e5",
+  "bytes": 26608
+ },
+ "roller_door": {
+  "tris": 2368,
+  "sha256": "1450708663826c33a5b8cbd01a47300e46790166ae95d0f41f93ff94695432fd",
+  "bytes": 78996
+ },
+ "roof_vent": {
+  "tris": 228,
+  "sha256": "de18becbf88c08ac45937cfda86f9993c9e218b7871d16a6b531c1f0509fbe92",
+  "bytes": 7424
+ },
+ "sat_dish": {
+  "tris": 328,
+  "sha256": "5ca1bc28d2df2f4ce3f35dfe14f95ba97cee58af582a4f26ed3ff45a59ce508f",
+  "bytes": 9464
+ },
+ "shelf_jars": {
+  "tris": 3304,
+  "sha256": "a7079d93cb8e5e565f51e9245923e726e9970faef1c918ec6c03fed09d09453c",
+  "bytes": 112456
+ },
+ "stairs_steel": {
+  "tris": 1240,
+  "sha256": "c248039929b5eac590b4e94e471eba685c29974dccf232664a2061a1c439a31e",
+  "bytes": 48060
+ },
+ "stall": {
+  "tris": 3324,
+  "sha256": "3cd6cf557e2f627a9bc4cba83f2ed04668d27a21f4dfcd18d2f3f6da8a6abcf9",
+  "bytes": 88952
+ },
+ "stool": {
+  "tris": 424,
+  "sha256": "b5cf05dbe31df683d738ff13471daff6e5cf178b0994cee0a8ee78d615073f25",
+  "bytes": 14956
+ },
+ "streetlamp": {
+  "tris": 372,
+  "sha256": "3b2d84e6f257993ddde0a268cce5dcbae61dd935ec7a778c20755fe57a4aa1e9",
+  "bytes": 12748
+ },
+ "terminal_wall": {
+  "tris": 1464,
+  "sha256": "764ff02d08f75036f23e26533f7d403395ac537bf6f08e65fd6bfec12374920c",
+  "bytes": 52224
+ },
+ "utility_box": {
+  "tris": 376,
+  "sha256": "cbad1d89197be1f8f580120899e22728e2e90fe775c464cc77228b0f2dac0038",
+  "bytes": 16744
+ },
+ "walkway_4m": {
+  "tris": 236,
+  "sha256": "fa43d96a0e09e6a81486b387bbc6c28d9c5aea8e1bd46bf012613926bc29fcfa",
+  "bytes": 13384
+ },
+ "water_tank": {
+  "tris": 652,
+  "sha256": "eb1b60f640a21e8e12deb7e0f4aa550902689a329be5e8756d9192903a432f44",
+  "bytes": 23600
+ },
+ "window_frame_wide": {
+  "tris": 812,
+  "sha256": "45fa7cd61493e897b0707fd90dc57a7c6aa92a7c6291e49454eea32939b345e4",
+  "bytes": 26088
+ }
+}

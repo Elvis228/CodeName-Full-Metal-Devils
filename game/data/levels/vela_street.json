@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "comment": "Interactive entities for Vela Street. Adding a door/terminal/prop here (with its node in data/network.json) needs no core code change.",
+  "entities": [
+    {"id": "door.annex_front", "type": "door", "lock": "lock.annex_front", "via": "front", "pos": [70.15, 0.12, 1.41], "rot": -90, "open_deg": 95},
+    {"id": "door.annex_side", "type": "door", "lock": "lock.annex_side", "via": "side", "pos": [76.41, 0.12, 5.85], "rot": 0, "open_deg": 95},
+    {"id": "term.annex_front", "type": "terminal", "node": "term.annex_front", "mode": "access", "lock": "lock.annex_front", "pos": [70.0, 1.0, 3.25], "rot": -90},
+    {"id": "term.annex_console", "type": "terminal", "node": "term.annex_console", "mode": "relay", "pos": [81.7, 1.0, 3.0], "rot": -90},
+    {"id": "relay.vela_07", "type": "relay", "node": "relay.vela_07", "pos": [79.8, 0.12, 0.0], "rot": -90},
+    {"id": "brk.maglock", "type": "breaker", "node": "brk.maglock", "pos": [61.0, 4.32, 6.0], "rot": 180},
+    {"id": "booth.cafe_dive", "type": "dive_booth", "node": "term.cafe_dive", "pos": [18.3, 0.12, -13.8], "rot": 0},
+    {"id": "board.cafe", "type": "board", "pos": [16.33, 1.95, -10.65], "rot": 90},
+    {"id": "evidence.change_ticket", "type": "evidence", "note": "note.change_ticket", "label": "Clipboard — change ticket MW-2207-14", "pos": [75.0, 0.92, -5.3], "rot": 10},
+    {"id": "npc.liaison", "type": "npc", "role": "liaison", "name": "Naledi Sithole", "dialogue": "res://data/dialogue/liaison.json", "pos": [22.4, 0.12, -12.5], "rot": 0,
+     "look": {"skin": "skin_1", "top": "cloth_rust", "bottom": "cloth_black", "hair": "hair_black", "accessories": ["headwrap", "apron", "earrings"], "height": 1.0}},
+    {"id": "npc.contractor", "type": "npc", "role": "contractor", "name": "Pieter Mabaso", "dialogue": "res://data/dialogue/contractor.json", "pos": [62.5, 0.12, 2.5], "rot": -90,
+     "look": {"skin": "skin_3", "top": "cloth_navy", "bottom": "cloth_denim", "hair": "hair_grey", "accessories": ["hivis", "cap", "tablet"], "height": 1.03}},
+    {"id": "npc.guard", "type": "guard", "name": "Annex security", "pos": [66.5, 0.12, -3.0],
+     "patrol": [[66.4, 0.12, -3.2], [68.8, 0.12, 4.4], [66.0, 0.12, 4.6], [68.9, 0.12, -4.8]], "wait": 2.5,
+     "look": {"skin": "skin_2", "top": "guard_uniform", "bottom": "guard_uniform", "hair": "hair_black", "accessories": ["cap", "torch"], "height": 1.04}},
+    {"id": "npc.civ_vendor_1", "type": "civilian", "mode": "stand", "pos": [17.6, 0.12, 4.3], "rot": 180, "look": {"skin": "skin_4", "top": "cloth_ochre", "bottom": "cloth_grey", "hair": "hair_black", "accessories": ["apron"]}},
+    {"id": "npc.civ_vendor_2", "type": "civilian", "mode": "stand", "pos": [33.0, 0.12, -4.4], "rot": 0, "look": {"skin": "skin_1", "top": "cloth_teal", "bottom": "cloth_black", "hair": "hair_black", "accessories": ["headwrap"]}},
+    {"id": "npc.civ_walk_1", "type": "civilian", "mode": "walk", "path": [[6.0, 0.12, -2.2], [30.0, 0.12, -1.8], [48.0, 0.12, -1.2], [30.0, 0.12, -1.0]], "look": {"skin": "skin_2", "top": "cloth_olive", "bottom": "cloth_denim", "hair": "hair_black"}},
+    {"id": "npc.civ_walk_2", "type": "civilian", "mode": "walk", "path": [[52.0, 0.12, 1.4], [26.0, 0.12, 1.2], [8.0, 0.12, 1.8], [26.0, 0.12, 1.6]], "look": {"skin": "skin_3", "top": "cloth_black", "bottom": "cloth_grey", "hair": "hair_black", "accessories": ["cap"]}},
+    {"id": "npc.civ_walk_3", "type": "civilian", "mode": "walk", "path": [[12.0, 0.12, -4.6], [27.0, 0.12, -4.7], [27.0, 0.12, -4.7], [12.0, 0.12, -4.6]], "look": {"skin": "skin_1", "top": "cloth_rust", "bottom": "cloth_black", "hair": "hair_black", "accessories": ["headwrap"]}},
+    {"id": "npc.civ_patron_1", "type": "civilian", "mode": "sit", "pos": [16.75, 0.12, -8.3], "rot": 90, "look": {"skin": "skin_3", "top": "cloth_denim", "bottom": "cloth_black", "hair": "hair_black"}},
+    {"id": "npc.civ_patron_2", "type": "civilian", "mode": "sit", "pos": [19.95, 0.12, -8.6], "rot": 90, "look": {"skin": "skin_4", "top": "cloth_ochre", "bottom": "cloth_grey", "hair": "hair_grey", "accessories": ["headwrap"]}},
+    {"id": "npc.civ_patron_3", "type": "civilian", "mode": "sit", "pos": [21.45, 0.12, -12.6], "rot": -90, "look": {"skin": "skin_2", "top": "cloth_teal", "bottom": "cloth_denim", "hair": "hair_black"}},
+    {"id": "npc.civ_stall_3", "type": "civilian", "mode": "stand", "pos": [44.6, 0.12, -1.6], "rot": 180, "look": {"skin": "skin_2", "top": "cloth_grey", "bottom": "cloth_black", "hair": "hair_black", "accessories": ["cap"]}}
+  ]
+}

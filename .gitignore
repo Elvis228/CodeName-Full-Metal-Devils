@@ -15,5 +15,8 @@ lore/source_private/
 *.swp
 __pycache__/
 *.pyc
-# Large raw evidence (PNG sets and raw video) kept locally; summaries and contact sheets are tracked
+# Evidence: only release build ids are tracked; scratch/iteration runs (lab*, rt*, st*, bench*, latest) stay local
+artifacts/*
+!artifacts/v0.1/
 artifacts/**/video/
+artifacts/**/saves/
