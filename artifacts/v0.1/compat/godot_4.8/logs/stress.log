@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+VelaStreet built in 1281 ms: { "glb": 382, "boxes": 190, "colliders": 116, "lights": 47, "shadow_lights": 6 }
+STRESS PASS (13 checks, 6091 ms) {"dive_cycles":10,"nodes_end":2153.0,"nodes_start":2152.0,"objects_end":5428.0,"objects_start":5334.0,"static_mem_mb":363.658774375916}
+DevHarness done, exit 0

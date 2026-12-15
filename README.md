@@ -25,6 +25,9 @@ All prototype NPCs, the incident and the annex are **original and noncanonical**
 ## Requirements
 
 - **Godot 4.7.2-stable**, the official build. `tools/bootstrap.sh` fetches it into `.tools/` and verifies its hash.
+  Godot 4.8-stable also works: import, unit tests, all routes, the stress run and three renders were checked on it
+  (`artifacts/v0.1/compat/godot_4.8/`). Opening the project in 4.8 rewrites the `.import` files; do not commit that
+  unless the project moves to 4.8.
 - A Vulkan-capable GPU, for real play and for performance numbers. A GPU-less Linux host can still render through
   Mesa lavapipe; screenshots are correct but frame rates are not representative (ADR-003).
 - Python 3.10+ with numpy and Pillow, only to regenerate textures and audio.

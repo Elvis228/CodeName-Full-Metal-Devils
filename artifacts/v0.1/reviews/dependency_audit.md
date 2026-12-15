@@ -42,7 +42,7 @@ The `.tools/` workspace is 3.1 GB, including the unpacked venv. The repository p
 | Dialogue Manager | Not used | Native JSON dialogue shares the conditions and effects of `GameState` |
 | Effekseer, Terrain3D, Voxel Tools, FuncGodot, TrenchBroom | Not needed | Out of scope for this footprint |
 | Poly Haven, ambientCG, Quaternius, MPFB2 | Not reachable | Hosts are blocked from this environment. Replaced by first-party generators. MPFB2 remains the recommended route for character fidelity (BLOCKED) |
-| Godot 4.8 | Not evaluated | 4.7.2-stable met every need |
+| Godot 4.8 | Compatible, not adopted | Checked on 2026-12-15 because El's PC has it. Import, 28/28 unit tests, 11/11 routes, stress and 3 renders all match 4.7.2 (`compat/godot_4.8/`). Moving the pin to 4.8 is El's decision |
 | Any AI generation service | Forbidden by the brief | None used, at build time or at runtime |
 
 ## Licence status of shipped content

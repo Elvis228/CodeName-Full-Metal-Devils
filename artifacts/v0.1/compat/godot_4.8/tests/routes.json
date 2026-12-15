@@ -1,0 +1,775 @@
+{
+  "build_id": "godot48",
+  "cases": [
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "contractor granted scoped token",
+          "ok": true
+        },
+        {
+          "desc": "guard does not react to a credentialed contractor tech (suspicion 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "front maglock engaged before presenting token",
+          "ok": true
+        },
+        {
+          "desc": "term.annex_front offers enabled action 'present'",
+          "ok": true
+        },
+        {
+          "desc": "WaveOS A-01 accepts token",
+          "ok": true
+        },
+        {
+          "desc": "front maglock released (authorised)",
+          "ok": true
+        },
+        {
+          "desc": "front door opens",
+          "ok": true
+        },
+        {
+          "desc": "annex interior zone registered entry",
+          "ok": true
+        },
+        {
+          "desc": "relay inspected, fault noted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "stage relay_restored",
+          "ok": true
+        },
+        {
+          "desc": "Civic Exchange back online (shared component)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1327,
+      "name": "social",
+      "ok": true,
+      "t0": 1911
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "on the walkway deck (y=3.72)",
+          "ok": true
+        },
+        {
+          "desc": "maglock circuit isolated",
+          "ok": true
+        },
+        {
+          "desc": "side maglock released (fail-safe on power loss)",
+          "ok": true
+        },
+        {
+          "desc": "override noted in journal",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "no alarm raised",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag unnoticed == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after discreet report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = discreet",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[3.1s] guard at (68.2, 0.1, -2.2) after 7.8s"
+      ],
+      "ms": 5290,
+      "name": "stealth",
+      "ok": true,
+      "t0": 3255
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "dived into the Civic Exchange (domain=civic_exchange)",
+          "ok": true
+        },
+        {
+          "desc": "USHER-7 explains lane B",
+          "ok": true
+        },
+        {
+          "desc": "impossible transition moved the diver 40 m down without a load (y 0.0 → -40.0)",
+          "ok": true
+        },
+        {
+          "desc": "lane table matches charter",
+          "ok": true
+        },
+        {
+          "desc": "commit accepted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored from the domain",
+          "ok": true
+        },
+        {
+          "desc": "stability cost applied (54 == 54)",
+          "ok": true
+        },
+        {
+          "desc": "jacked out to the physical world",
+          "ok": true
+        },
+        {
+          "desc": "returned to the booth pose ((18.3, 0.12, -11.9))",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after discreet report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = discreet",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[2.8s] solution [2, 2, 2] from [1, 2, 0]"
+      ],
+      "ms": 3727,
+      "name": "digital",
+      "ok": true,
+      "t0": 8561
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "stealth prep: side maglock released",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "digital restore after switching plans",
+          "ok": true
+        },
+        {
+          "desc": "annex cabinet reflects the digital restore (Relay VELA-07 · ONLINE)",
+          "ok": true
+        },
+        {
+          "desc": "hands-on restore now unavailable (already restored)",
+          "ok": true
+        },
+        {
+          "desc": "isolated circuit stays isolated (world state persists)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1009,
+      "name": "late_switch",
+      "ok": true,
+      "t0": 12303
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "lane pulls persist after jacking out ([2, 0, 1])",
+          "ok": true
+        },
+        {
+          "desc": "switch to authorised route",
+          "ok": true
+        },
+        {
+          "desc": "hands-on restore after a partial dive",
+          "ok": true
+        },
+        {
+          "desc": "domain lane table now matches the charter too",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 851,
+      "name": "late_switch_physical",
+      "ok": true,
+      "t0": 13323
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "trespasser seen → ALERT alarm (after 1.0s)",
+          "ok": true
+        },
+        {
+          "desc": "alarm_triggered route flag set",
+          "ok": true
+        },
+        {
+          "desc": "search ends and security stands down (2.0s)",
+          "ok": true
+        },
+        {
+          "desc": "alarm remains on the record after recovery",
+          "ok": true
+        },
+        {
+          "desc": "not caught",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[1.7s] sidestep around npc_civ_walk_3"
+      ],
+      "ms": 2255,
+      "name": "alarm_recover",
+      "ok": true,
+      "t0": 14190
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "checkpoint saved at mission accept",
+          "ok": true
+        },
+        {
+          "desc": "guard closes in and catches the player (1.0s)",
+          "ok": true
+        },
+        {
+          "desc": "checkpoint restored: stage accepted",
+          "ok": true
+        },
+        {
+          "desc": "player back at the checkpoint pose ((22.26, 0.12, -10.42))",
+          "ok": true
+        },
+        {
+          "desc": "alarm cleared after reset",
+          "ok": true
+        },
+        {
+          "desc": "being caught stays on the record",
+          "ok": true
+        },
+        {
+          "desc": "guard back on patrol",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 485,
+      "name": "caught_reset",
+      "ok": true,
+      "t0": 16460
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "physical save written",
+          "ok": true
+        },
+        {
+          "desc": "physical save loads",
+          "ok": true
+        },
+        {
+          "desc": "relay state rolled back by load",
+          "ok": true
+        },
+        {
+          "desc": "token + authorisation restored",
+          "ok": true
+        },
+        {
+          "desc": "player pose restored",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "mid-dive save written",
+          "ok": true
+        },
+        {
+          "desc": "mid-dive save resumes in the physical world",
+          "ok": true
+        },
+        {
+          "desc": "lane pulls and stability preserved",
+          "ok": true
+        },
+        {
+          "desc": "resumes at the booth return anchor",
+          "ok": true
+        },
+        {
+          "desc": "corrupt save rejected (parse: Expected value, got 'EOF' (line 0))",
+          "ok": true
+        },
+        {
+          "desc": "running game unchanged after rejected load",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1013,
+      "name": "save_load",
+      "ok": true,
+      "t0": 16963
+    },
+    {
+      "checks": [
+        {
+          "desc": "scale demo data present",
+          "ok": true
+        },
+        {
+          "desc": "network validates with data-only additions []",
+          "ok": true
+        },
+        {
+          "desc": "spawned 2 data-only entities",
+          "ok": true
+        },
+        {
+          "desc": "new maglock engaged",
+          "ok": true
+        },
+        {
+          "desc": "new terminal offers token presentation",
+          "ok": true
+        },
+        {
+          "desc": "new terminal authorises the new lock with existing rules",
+          "ok": true
+        },
+        {
+          "desc": "new door reads the shared lock state",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 8,
+      "name": "scale_data",
+      "ok": true,
+      "t0": 17991
+    },
+    {
+      "checks": [
+        {
+          "desc": "audio director present",
+          "ok": true
+        },
+        {
+          "desc": "37 audio streams load (bad: [])",
+          "ok": true
+        },
+        {
+          "desc": "street: open rain bed (1.00 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "cafe: muffled rain crossfade (0.90 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "Deep Sea: drone in, physical beds out (1.00 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "jack-out: drone fades (0.00)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1770,
+      "name": "audio",
+      "ok": true,
+      "t0": 18013
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "contractor granted scoped token",
+          "ok": true
+        },
+        {
+          "desc": "guard does not react to a credentialed contractor tech (suspicion 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "front maglock engaged before presenting token",
+          "ok": true
+        },
+        {
+          "desc": "term.annex_front offers enabled action 'present'",
+          "ok": true
+        },
+        {
+          "desc": "WaveOS A-01 accepts token",
+          "ok": true
+        },
+        {
+          "desc": "front maglock released (authorised)",
+          "ok": true
+        },
+        {
+          "desc": "front door opens",
+          "ok": true
+        },
+        {
+          "desc": "annex interior zone registered entry",
+          "ok": true
+        },
+        {
+          "desc": "relay inspected, fault noted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "stage relay_restored",
+          "ok": true
+        },
+        {
+          "desc": "Civic Exchange back online (shared component)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        },
+        {
+          "desc": "completion screen open before restart",
+          "ok": true
+        },
+        {
+          "desc": "completion screen offers 'Restart mission'",
+          "ok": true
+        },
+        {
+          "desc": "Restart reloaded the scene (new GameRoot)",
+          "ok": true
+        },
+        {
+          "desc": "game not paused after restart",
+          "ok": true
+        },
+        {
+          "desc": "fresh contract: stage not_started (was complete)",
+          "ok": true
+        },
+        {
+          "desc": "credits reset: 0 (was 400)",
+          "ok": true
+        },
+        {
+          "desc": "gameplay and route flags cleared: [] (had 8; presentation keys ignored)",
+          "ok": true
+        },
+        {
+          "desc": "no report or token carried over",
+          "ok": true
+        },
+        {
+          "desc": "completion screen closed",
+          "ok": true
+        },
+        {
+          "desc": "player present in the new scene",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[1.6s] pressing Restart mission",
+        "[1.8s] reloaded scene running"
+      ],
+      "ms": 1763,
+      "name": "restart",
+      "ok": true,
+      "t0": 19795
+    }
+  ],
+  "failed": 0,
+  "fixed_fps": 0,
+  "mode": "headless",
+  "suite": "routes",
+  "total": 11,
+  "utc": "2026-12-15T16:27:56"
+}
