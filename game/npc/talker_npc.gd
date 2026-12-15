@@ -30,6 +30,7 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	area = Interactable.new()
 	add_child(area)
 	area.setup(id, display_name, Vector3(0.9, 1.9, 0.9), Vector3(0, 0.95, 0))
+	area.scan_kind = "person"
 	area.dialogue_path = str(d.get("dialogue", ""))
 	area.speaker_node = self
 	area.prompt_fn = func() -> String: return "Talk to " + display_name

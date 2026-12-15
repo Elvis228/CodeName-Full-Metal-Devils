@@ -50,6 +50,22 @@ well below 3 GB, workspace < 15 GB. Local commits only; push only with El's appr
 Next scope decisions belong to El: the character pipeline, a GPU benchmark run, and the art-lock verdict. Do not add
 content before those.
 
+## Gameplay pass (El's feedback after playing v0.1)
+El asked for these in session; they change mechanics inside the same slice, not its scope (no new spaces).
+
+| Item | Result |
+| --- | --- |
+| Mouse look on a real PC | Fixed: look reads raw motion in `_input`; HUD never takes the mouse. Route `mouse_look` |
+| Momentum movement, run-jump carry | `player/locomotion.gd`: accel/bleed, coyote time, jump buffer, sprint-jump boost. Route `movement` |
+| Slide | Sprint + crouch; slide-jump; Power slide skill. Route `slide` |
+| Parkour + mobility tree | Mantle, clamber, vault, climb/hang, running wall grab, wall run, wall jump/kick, roll, dash; `data/mobility_tree.json`, points from contract stages, spent on the Tab screen. Routes `parkour`, `wallrun`, `deck_ui` |
+| Scan as an implant effect | Depth-reading pulse + rim highlights + HUD brackets, no arm raise; firmware tiers Mk I–III. Route `scan_tiers` |
+| Cyberdeck + local-domain hacks | Deck in hand (X), jack in at WaveOS ports: Y-03 yard controller (floodlight, PA lure, CCTV note), A-01 (spoofed session → hacked front entry), R-07; trace → security search. Routes `deck_hack`, `hack_trace` |
+| DAEMONs + IC | BLINDSPOT / VERTIGO / HUSH vs guard cyberware, IC PERSIST / OVERCLOCK / GHOST / LONGSHOT, buffer, trace-back unless GHOST, civilians off-limits. Route `daemons`; lore D-10..D-13 |
+
+Not done in this pass: parkour affordances placed in Vela Street itself (the course is a test course above the
+street), animation for the parkour moves (camera-only feel), and any balance pass with a human player.
+
 ## Roadmap after v0.1
 
 ### v0.2 — Visual uplift (Godot, same slice)

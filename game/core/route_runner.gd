@@ -11,9 +11,15 @@ var h: Node
 var gr: Node
 var cases: Array = []
 var _cur: Dictionary = {}
+var _gp: RefCounted
+var _dk: RefCounted
 
 const ROUTES := ["social", "stealth", "digital", "late_switch", "late_switch_physical", "alarm_recover", "caught_reset",
-	"save_load", "scale_data", "audio", "restart"]
+	"save_load", "scale_data", "audio", "mouse_look", "movement", "slide", "parkour", "wallrun",
+	"scan_tiers", "deck_hack", "hack_trace", "daemons", "deck_ui", "restart"]
+## Gameplay-pass routes (movement, parkour, scan, deck, DAEMONs) live in core/gameplay_routes.gd.
+const GameplayRoutes := preload("res://core/gameplay_routes.gd")
+const DeckRoutes := preload("res://core/deck_routes.gd")
 ## "restart" presses the completion screen's real Restart button, which reloads the whole scene and frees this
 ## harness. It always runs last: it leaves a probe on the WorldState autoload, and the harness of the reloaded scene
 ## calls finish_restart() to check the fresh game and write the results.
@@ -32,10 +38,18 @@ func run(harness: Node, route: String) -> int:
 		await _settle()
 		_cur = {"name": r, "checks": [], "log": [], "ok": true, "t0": Time.get_ticks_msec()}
 		cases.append(_cur)
-		if not has_method("_r_" + r):
+		if _gp == null:
+			_gp = GameplayRoutes.new(self)
+			_dk = DeckRoutes.new(self)
+		var target: Object = null
+		for m: Object in [self, _gp, _dk]:
+			if m.has_method("_r_" + r):
+				target = m
+				break
+		if target == null:
 			_check(false, "unknown route %s" % r)
 			continue
-		await call("_r_" + r)
+		await target.call("_r_" + r)
 		if WorldState.has_meta(RESTART_PROBE):
 			return -1  # the scene is reloading; the next harness finishes the suite
 		_cur["ms"] = Time.get_ticks_msec() - int(_cur["t0"])
@@ -578,6 +592,44 @@ func _r_audio() -> void:
 	_check(ad.bed_level["domain"] < 0.2, "jack-out: drone fades (%.2f)" % ad.bed_level["domain"])
 
 
+## Mouse look through the real input path: a motion event pushed into the viewport at the screen centre (where a
+## captured cursor sits) must pass the HUD and reach the player. Headless runs cannot capture a cursor, so the
+## player's capture check is forced; everything else is the shipped path.
+func _r_mouse_look() -> void:
+	var p := _p()
+	gr.ui.set_hud_visible(true)
+	p.input_enabled = true
+	p.force_mouse_look = true
+	await _settle(2)
+	var vp := gr.get_viewport()
+	# No visible HUD control at the screen centre may stop mouse events (that is where a captured cursor sits).
+	var centre := vp.get_visible_rect().get_center()
+	var blockers: Array = []
+	for c in gr.ui.find_children("*", "Control", true, false):
+		var ctl := c as Control
+		if ctl.is_visible_in_tree() and ctl.mouse_filter == Control.MOUSE_FILTER_STOP and ctl.get_global_rect().has_point(centre):
+			blockers.append(str(ctl.get_path()).get_file())
+	_check(blockers.is_empty(), "no HUD control at the screen centre swallows mouse events %s" % str(blockers))
+	var yaw0 := p.rotation.y
+	var pitch0 := p.head.rotation.x
+	var ev := InputEventMouseMotion.new()
+	ev.position = (gr.ui.get("crosshair") as Control).get_global_rect().get_center()  # exactly where the cursor is held
+	ev.relative = Vector2(120, -40)
+	vp.push_input(ev, true)
+	await _settle(2)
+	_check(absf(p.rotation.y - yaw0) > 0.05, "motion at the screen centre turns the view (yaw %.3f -> %.3f)" % [yaw0, p.rotation.y])
+	_check(p.head.rotation.x > pitch0 + 0.02, "moving the mouse up pitches the view up (%.3f -> %.3f)" % [pitch0, p.head.rotation.x])
+	var yaw1 := p.rotation.y
+	ev = InputEventMouseMotion.new()
+	ev.position = Vector2(60, 60)  # over the objective panel in the top-left corner
+	ev.relative = Vector2(-80, 0)
+	vp.push_input(ev, true)
+	await _settle(2)
+	_check(absf(p.rotation.y - yaw1) > 0.03, "motion over a HUD panel still turns the view (yaw %.3f -> %.3f)" % [yaw1, p.rotation.y])
+	p.force_mouse_look = false
+	p.input_enabled = false
+
+
 ## Restart: finish a contract for real, then press the completion screen's own "Restart mission" button.
 func _r_restart() -> void:
 	await _r_social()
@@ -724,7 +776,7 @@ func stress(harness: Node) -> int:
 		await _settle(2)
 	_check(scans == 1, "scan cooldown enforced under spam (%d accepted)" % scans)
 	await _wait(AugmentModel.SCAN_DURATION + 0.5)
-	_check(_p().get("_scan_labels").is_empty(), "scan labels cleared after the scan window")
+	_check(not _p().scan.active and _p().scan.contacts.is_empty() and _p().scan.get("_overlaid").is_empty(), "scan contacts and highlights cleared after the scan window")
 	h.reset_state()
 	await _settle(20)
 	var nodes2 := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)

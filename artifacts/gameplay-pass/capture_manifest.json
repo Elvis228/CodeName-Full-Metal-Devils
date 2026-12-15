@@ -1,0 +1,341 @@
+{
+  "build_id": "gameplay-pass",
+  "captures": [
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          66.6,
+          1.74,
+          0.4
+        ],
+        "rotation_deg": [
+          -6.365,
+          -120.466,
+          0.0
+        ]
+      },
+      "capture_id": "08_augmentation",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.2127,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1593
+      },
+      "domain": "physical",
+      "file": "screenshots/08_augmentation.png",
+      "height": 1080,
+      "hud": true,
+      "note": "optic scan pulse (firmware Mk I: devices in line of sight); forearm shown via show-arm",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "scan",
+      "sha256": "3bf5525682d6758e77253bde350f02cd52730a2fd208fddb7fe44951e6e675de",
+      "utc": "2026-12-15T18:44:13",
+      "wall_ms": 70833,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          61.0,
+          1.621,
+          -2.6
+        ],
+        "rotation_deg": [
+          -2.323,
+          -112.782,
+          0.0
+        ]
+      },
+      "capture_id": "18_scan_mk3",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1911,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1277
+      },
+      "domain": "physical",
+      "file": "screenshots/18_scan_mk3.png",
+      "height": 1080,
+      "hud": true,
+      "note": "optic scan, firmware Mk III: people and devices through walls, guard detail, network links",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "optics3",
+      "sha256": "81b8bbbbe64184bbd743067991e91fbbc725a7262407060084aeb46f45baf1c9",
+      "utc": "2026-12-15T18:44:56",
+      "wall_ms": 43126,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          61.2,
+          1.663,
+          -3.8
+        ],
+        "rotation_deg": [
+          -5.56,
+          -122.217,
+          0.0
+        ]
+      },
+      "capture_id": "19_yard_lit",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1607,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1054
+      },
+      "domain": "physical",
+      "file": "screenshots/19_yard_lit.png",
+      "height": 1080,
+      "hud": false,
+      "note": "yard with the floodlight on (reference for 20)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "82d4dd72b18e4e26df14f001a9f8936ebbabb07fa66fff317997527f0cbe2f69",
+      "utc": "2026-12-15T18:45:41",
+      "wall_ms": 43853,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          61.2,
+          1.663,
+          -3.8
+        ],
+        "rotation_deg": [
+          -5.56,
+          -122.217,
+          0.0
+        ]
+      },
+      "capture_id": "20_yard_dark",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1062,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0725
+      },
+      "domain": "physical",
+      "file": "screenshots/20_yard_dark.png",
+      "height": 1080,
+      "hud": false,
+      "note": "Y-03 hacked: yard floodlight off (guard sight x0.6 at blue hour)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "flood_off",
+      "sha256": "361b788494e216a859ff005ac5c93d27a7e2a5a494ad26ca8ebe1c0235534630",
+      "utc": "2026-12-15T18:46:23",
+      "wall_ms": 41122,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          62.8,
+          1.74,
+          -4.75
+        ],
+        "rotation_deg": [
+          -8.896,
+          0.0,
+          0.0
+        ]
+      },
+      "capture_id": "21_hack_view",
+      "checks": {
+        "black_fraction": 0.0209,
+        "mean_luma": 0.1271,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.122
+      },
+      "domain": "physical",
+      "file": "screenshots/21_hack_view.png",
+      "height": 1080,
+      "hud": true,
+      "note": "cyberdeck jacked into WaveOS Y-03: domain graph, trace, stability, actions",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "0050d9a6d4484ab1cac632c215644d15a31572977bc0fdc13d53787e7865c018",
+      "utc": "2026-12-15T18:46:54",
+      "wall_ms": 31039,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          62.2,
+          1.621,
+          1.4
+        ],
+        "rotation_deg": [
+          -3.141,
+          -92.826,
+          0.0
+        ]
+      },
+      "capture_id": "22_daemon",
+      "checks": {
+        "black_fraction": 0.0176,
+        "mean_luma": 0.1742,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1301
+      },
+      "domain": "physical",
+      "file": "screenshots/22_daemon.png",
+      "height": 1080,
+      "hud": true,
+      "note": "deck in hand, BLINDSPOT uploading into the guard's optics (upload progress held at 62% for the still)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "765d598adaaf8845aa02de92d92ceb9ab073ac09037d56cd339e7e45daf1aa71",
+      "utc": "2026-12-15T18:47:42",
+      "wall_ms": 47554,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          5.0,
+          1.62,
+          0.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -82.03,
+          0.0
+        ]
+      },
+      "capture_id": "23_deck_screen",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1417,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1222
+      },
+      "domain": "physical",
+      "file": "screenshots/23_deck_screen.png",
+      "height": 1080,
+      "hud": true,
+      "note": "Tab cyberdeck screen, DECK tab: DAEMONs and IC slots",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "5ebfecaaa5427fafe943dfc5b3d7622d6345f1792003d5ad5a664ce18def55d7",
+      "utc": "2026-12-15T18:48:27",
+      "wall_ms": 43749,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          5.0,
+          1.62,
+          0.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -82.03,
+          0.0
+        ]
+      },
+      "capture_id": "24_mobility",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1339,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1125
+      },
+      "domain": "physical",
+      "file": "screenshots/24_mobility.png",
+      "height": 1080,
+      "hud": true,
+      "note": "Tab cyberdeck screen, MOBILITY tab (one skill learned)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "7089501fb4419c369a34294e28ef309aedc261a0272ebf1e2cb964bbd9fab6bb",
+      "utc": "2026-12-15T18:49:14",
+      "wall_ms": 46572,
+      "wetness": 1.0,
+      "width": 1920
+    }
+  ],
+  "created_utc": "2026-12-15T18:43:01",
+  "note": "Real Forward+ renders read back from the viewport after frame_post_draw. On a GPU-less host the Vulkan device is Mesa lavapipe (CPU); frame times from such a host are not performance evidence.",
+  "profile": "quality",
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "api_version": "1.4.318",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_threads": 4,
+    "display_server": "X11",
+    "driver": "vulkan",
+    "godot": "4.7.2-stable (official)",
+    "msaa_3d": 0,
+    "os": "Linux",
+    "profile": "quality",
+    "rendering_method": "forward_plus",
+    "scaling_3d_scale": 1.0,
+    "vendor": "Unknown",
+    "window": [
+      1920,
+      1080
+    ]
+  },
+  "seed": 2207,
+  "settle_frames": 24
+}

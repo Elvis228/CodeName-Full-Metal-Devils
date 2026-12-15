@@ -16,6 +16,7 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	var area := Interactable.new()
 	add_child(area)
 	area.setup(id, label, Vector3(0.5, 0.4, 0.5), Vector3(0, 0.1, 0))
+	area.scan_kind = "evidence"
 	area.prompt_fn = func() -> String: return "Read " + label
 	area.actions_fn = func() -> Array: return [{"id": "read", "label": "Read", "enabled": true}]
 	area.perform_fn = func(_a: String, _actor: Node) -> Dictionary:

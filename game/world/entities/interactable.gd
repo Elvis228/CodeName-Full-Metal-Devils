@@ -19,6 +19,9 @@ var perform_fn: Callable                  # (action_id, actor) -> Dictionary {ok
 var dialogue_path: String = ""            # NPCs: opens the dialogue UI instead
 var speaker_node: Node3D = null
 var scan_fn: Callable                     # () -> String (optic scan overlay); defaults to display_name
+var scan_detail_fn: Callable              # () -> String (tier-3 optics detail line); optional
+var scan_kind: String = "device"          # optic overlay class: device | person | evidence
+var net_node: String = ""                 # network node behind this interactable (terminals: deck jack-in)
 var anchor: Vector3 = Vector3(0, 0.6, 0)  # where the scan label floats (local)
 
 
@@ -41,6 +44,10 @@ func setup(id: String, name_: String, size: Vector3, offset: Vector3 = Vector3.Z
 
 func scan_text() -> String:
 	return scan_fn.call() if scan_fn.is_valid() else display_name
+
+
+func scan_detail() -> String:
+	return scan_detail_fn.call() if scan_detail_fn.is_valid() else ""
 
 
 func scan_anchor() -> Vector3:

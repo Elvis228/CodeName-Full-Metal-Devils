@@ -11,6 +11,7 @@ is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-
 | 3 Physical loop | DONE | Routes social, stealth, alarm_recover, caught_reset, save_load and restart pass headless |
 | 4 Digital layer | DONE | Routes digital, late_switch and late_switch_physical pass headless; captures 11, 12, 15 |
 | 5 Hardening + release | DONE, with blocked gates | Clean import, stress run, benchmark tooling, Linux/Windows export, exported Linux build route-tested |
+| Gameplay pass (El's feedback) | DONE in source, not yet played by El | Mouse look, momentum, slide, parkour + mobility tree, scan pulse + optic firmware, cyberdeck hacks, DAEMONs + IC. `docs/PLAN.md` "Gameplay pass"; evidence `artifacts/gameplay-pass/` |
 
 ## Gates at a glance
 - **Functional:** PASS. All 11 headless route playthroughs (including Restart from the completion screen) and the stress run pass, in source and in the exported
@@ -34,6 +35,22 @@ is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-
 - The toolchain lives in `.tools/` (git-ignored); restore it with `tools/bootstrap.sh`.
 - The repository is PUBLIC: commit locally only, and ask El before any push.
 - The original lore drafts were not supplied, so canon comes from the digest only (lore/decisions.md D-01).
+
+## Gameplay pass — where it stands
+- `tools/validate.sh gameplay-pass`: **PASS** in source, headless. Asset check, 39/39 unit tests (11 new for deck,
+  hacks, overrides/lights, mobility), all 21 routes and the stress run. New routes: `mouse_look`, `movement`, `slide`,
+  `parkour`, `wallrun`, `scan_tiers`, `deck_hack`, `hack_trace`, `daemons`, `deck_ui`. Results in
+  `artifacts/gameplay-pass/tests/`.
+- Not re-run for this pass: the export, the exported-build route run and the benchmark (the v0.1 results stand for
+  v0.1 only).
+- Captures 08 and 18–24 (scan pulse Mk I/Mk III, yard lit/dark, hack view, DAEMON upload, deck screen, mobility)
+  are real Forward+ renders on lavapipe; FPS from this host is not representative.
+- The 22_daemon still holds the upload at 62% so the ring shows; everything else in it is live state.
+- NOT_RUN: a human playing the new movement and parkour (feel and balance are untested by a person), and the
+  Windows build of this pass.
+- Parkour is fully exercised on a test course above the street; Vela Street itself has no parkour-specific
+  geometry yet (stalls, barrels, crates, facades and the walkway work with the moves). Adding routes over
+  rooftops would expand the level, so it waits for El.
 
 ## Next actions (for El, or the next agent)
 1. Run `tools/benchmark.sh <id>` and `tools/capture.sh <id>` on a GPU PC (Windows or Linux), and record the 60 FPS

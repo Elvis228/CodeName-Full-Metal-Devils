@@ -24,6 +24,7 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	area = Interactable.new()
 	add_child(area)
 	area.setup(id, "Maglock isolator", Vector3(0.7, 0.9, 0.6), Vector3(0, 0.4, 0.3))
+	area.net_node = node_id
 	area.prompt_fn = func() -> String:
 		return "Isolate annex maglock circuit" if WorldState.state.network.breaker_closed(node_id) else "Restore annex maglock circuit"
 	area.actions_fn = func() -> Array: return [{"id": "toggle", "label": area.get_prompt(), "enabled": true}]

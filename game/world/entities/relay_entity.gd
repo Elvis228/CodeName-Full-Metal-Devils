@@ -38,6 +38,7 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	area = Interactable.new()
 	add_child(area)
 	area.setup(id, "Relay VELA-07", Vector3(1.0, 2.1, 1.2), Vector3(0, 1.05, 0.5))
+	area.net_node = node_id
 	area.uses_panel = true
 	area.prompt_fn = func() -> String: return "Open relay VELA-07 cabinet"
 	area.actions_fn = _actions

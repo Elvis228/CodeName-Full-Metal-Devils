@@ -14,6 +14,7 @@ var head_bob: bool = true
 var head_bob_amount: float = 0.35     # restrained by default
 var motion_blur: bool = false         # not implemented as an effect; kept off (no forced blur)
 var camera_shake: bool = false
+var speed_fov: bool = true            # subtle FOV widening with speed (slides, run-jumps, burst)
 var invert_y: bool = false
 var rain: bool = true
 var light_preset: String = "blue_hour" # "blue_hour" | "daylight"
@@ -26,6 +27,7 @@ const ACTIONS := {
 	"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 	"run": [KEY_SHIFT], "crouch": [KEY_CTRL, KEY_C], "jump": [KEY_SPACE],
 	"interact": [KEY_E], "scan": [KEY_F], "burst": [KEY_Q],
+	"deck": [KEY_X], "daemon": [KEY_R], "daemon_next": [KEY_T],
 	"journal": [KEY_TAB], "pause": [KEY_ESCAPE],
 	"toggle_rain": [KEY_F6], "toggle_light": [KEY_F7],
 	"dev_screenshot": [KEY_F12], "dev_perf": [KEY_F3],
@@ -97,6 +99,7 @@ func load_settings() -> void:
 	head_bob = bool(cfg.get_value("video", "head_bob", head_bob))
 	motion_blur = bool(cfg.get_value("video", "motion_blur", motion_blur))
 	camera_shake = bool(cfg.get_value("video", "camera_shake", camera_shake))
+	speed_fov = bool(cfg.get_value("video", "speed_fov", speed_fov))
 	master_volume_db = clampf(float(cfg.get_value("audio", "master_volume_db", master_volume_db)), -60.0, 6.0)
 	subtitles = bool(cfg.get_value("ui", "subtitles", subtitles))
 	rain = bool(cfg.get_value("video", "rain", rain))
@@ -117,6 +120,7 @@ func save_settings() -> void:
 	cfg.set_value("video", "head_bob", head_bob)
 	cfg.set_value("video", "motion_blur", motion_blur)
 	cfg.set_value("video", "camera_shake", camera_shake)
+	cfg.set_value("video", "speed_fov", speed_fov)
 	cfg.set_value("audio", "master_volume_db", master_volume_db)
 	cfg.set_value("ui", "subtitles", subtitles)
 	cfg.set_value("video", "rain", rain)

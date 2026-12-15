@@ -57,6 +57,7 @@ func _ready() -> void:
 	add_child(audio)
 	audio.setup(self)
 	WorldState.state_changed.connect(_on_state_changed)
+	WorldState.world_event.connect(_on_world_event)
 	if Settings.has_arg("capture-suite") or Settings.has_arg("benchmark") or Settings.has_arg("autoplay") or Settings.has_arg("stress"):
 		harness = Harness.new()
 		harness.name = "DevHarness"
@@ -90,6 +91,36 @@ func open_dialogue(area: Interactable) -> void:
 func open_panel(area: Interactable) -> void:
 	if ui != null:
 		ui.call("open_panel", area)
+
+
+## Cyberdeck jack-in at a WaveOS port: the hack view when there is a UI, otherwise a bare session (tests).
+func open_hack(term_id: String) -> bool:
+	if ui != null:
+		return bool(ui.call("open_hack", term_id))
+	return WorldState.state.hack_begin(term_id).ok
+
+
+func close_hack() -> void:
+	if ui != null:
+		ui.call("close_hack")
+	else:
+		WorldState.state.hack_end()
+
+
+## World reactions to local-domain actions: a PA page lures security to investigate; a full trace on a
+## secured domain sends them to search the terminal the session came from.
+func _on_world_event(kind: String, data: Dictionary) -> void:
+	match kind:
+		"lure":
+			for g in get_tree().get_nodes_in_group("guards"):
+				g.call("investigate", data.get("pos", Vector3.ZERO), float(data.get("seconds", 8.0)))
+		"trace":
+			var pos := player.global_position
+			var term := street.entities.get_node_or_null(str(data.get("terminal", "")).replace(".", "_")) as Node3D
+			if term != null:
+				pos = term.global_position + term.global_transform.basis.z * 1.2
+			for g in get_tree().get_nodes_in_group("guards"):
+				g.call("search_at", Vector3(pos.x, 0.12, pos.z))
 
 
 func set_player_input(enabled: bool) -> void:
@@ -174,6 +205,8 @@ func enter_domain() -> void:
 	if transitioning or s.current_domain != "physical":
 		return
 	transitioning = true
+	close_hack()
+	player.set_deck_out(false)
 	s.return_pose = player.pose_dict()
 	SaveService.save_game("checkpoint")
 	if ui != null:
@@ -222,6 +255,8 @@ func on_player_caught(_guard: Node) -> void:
 	if _caught_busy:
 		return
 	_caught_busy = true
+	close_hack()
+	player.set_deck_out(false)
 	player.input_enabled = false
 	if ui != null:
 		await ui.call("fade_out", 0.4, "Caught by annex security — escorted out")

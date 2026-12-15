@@ -7,10 +7,26 @@
     "relay.vela_07": {"type": "relay", "label": "Community relay VELA-07", "fed_by": "pwr.annex_main", "fault": "lane_b_private", "restored": false},
     "lock.annex_front": {"type": "lock", "label": "Annex front door maglock", "fed_by": "brk.maglock", "requires_scope": "annex.service"},
     "lock.annex_side": {"type": "lock", "label": "Annex side service door maglock", "fed_by": "brk.maglock", "requires_scope": "annex.service"},
-    "term.annex_front": {"type": "terminal", "label": "WaveOS access panel A-01", "links": ["lock.annex_front", "relay.vela_07"]},
-    "term.annex_console": {"type": "terminal", "label": "WaveOS relay console R-07", "links": ["relay.vela_07"]},
+    "term.annex_front": {"type": "terminal", "label": "WaveOS access panel A-01", "links": ["lock.annex_front", "relay.vela_07"], "domain": {"name": "A-01 local domain", "secured": true, "actions": [
+      {"id": "a01.read_log", "node": "lock.annex_front", "kind": "info", "label": "Read the door's access log", "trace": 10, "stability": 4, "effects": [{"add_note": "note.access_log"}], "once": true, "message": "Access log: one service session today — the contractor's scoped token, 07:42."},
+      {"id": "a01.spoof", "node": "lock.annex_front", "kind": "control", "label": "Spoof a service session — release the maglock", "trace": 45, "stability": 15, "if": {"not_lock_overridden": "lock.annex_front"}, "effects": [{"override_lock": "lock.annex_front", "value": true}], "message": "Spoofed session accepted. Front maglock released — it will not log a token."},
+      {"id": "a01.relock", "node": "lock.annex_front", "kind": "control", "label": "Drop the spoofed session — re-engage the maglock", "trace": 5, "stability": 3, "if": {"lock_overridden": "lock.annex_front"}, "effects": [{"override_lock": "lock.annex_front", "value": false}], "message": "Session dropped. Front maglock re-engaged."},
+      {"id": "a01.diag", "node": "relay.vela_07", "kind": "info", "label": "Pull VELA-07 diagnostics through the panel's link", "trace": 15, "stability": 5, "effects": [{"inspect_relay": true}], "message": "VELA-07: routing lane B left PRIVATE after a maintenance window."}
+    ]}},
+    "term.annex_console": {"type": "terminal", "label": "WaveOS relay console R-07", "links": ["relay.vela_07"], "domain": {"name": "R-07 local domain", "secured": true, "actions": [
+      {"id": "r07.diag", "node": "relay.vela_07", "kind": "info", "label": "Read the relay's fault table", "trace": 5, "stability": 3, "effects": [{"inspect_relay": true}], "message": "Fault table: lane B PRIVATE since MW-2207-14. A revert needs the charter table — at the cabinet or in the Civic Exchange."}
+    ]}},
     "term.cafe_dive": {"type": "terminal", "label": "Bluenight public dive booth", "links": ["domain.civic_exchange"]},
-    "domain.civic_exchange": {"type": "domain", "label": "Civic Exchange public domain", "depends_on": "relay.vela_07"}
+    "domain.civic_exchange": {"type": "domain", "label": "Civic Exchange public domain", "depends_on": "relay.vela_07"},
+    "light.yard_flood": {"type": "light", "label": "Yard floodlight", "fed_by": "pwr.annex_main", "on": true},
+    "spk.yard_pa": {"type": "speaker", "label": "Yard PA horn"},
+    "cam.yard_cctv": {"type": "camera", "label": "Yard CCTV"},
+    "term.yard_ctrl": {"type": "terminal", "label": "WaveOS yard controller Y-03", "links": ["light.yard_flood", "spk.yard_pa", "cam.yard_cctv"], "domain": {"name": "Y-03 local domain", "secured": false, "actions": [
+      {"id": "y03.flood_off", "node": "light.yard_flood", "kind": "control", "label": "Kill the yard floodlight", "trace": 20, "stability": 6, "if": {"light_on": "light.yard_flood"}, "effects": [{"set_light": "light.yard_flood", "value": false}], "message": "Floodlight off. The yard is dark — security sees less of it."},
+      {"id": "y03.flood_on", "node": "light.yard_flood", "kind": "control", "label": "Restore the yard floodlight", "trace": 5, "stability": 2, "if": {"light_off": "light.yard_flood"}, "effects": [{"set_light": "light.yard_flood", "value": true}], "message": "Floodlight back on."},
+      {"id": "y03.page", "node": "spk.yard_pa", "kind": "control", "label": "Page security: 'Delivery at the gate'", "trace": 25, "stability": 6, "effects": [{"lure": [65.2, 0.12, 0.5], "seconds": 10.0}], "message": "PA: \"Security to the gate — delivery.\" The guard heads over to look."},
+      {"id": "y03.patrol", "node": "cam.yard_cctv", "kind": "info", "label": "Scrub the CCTV buffer for the patrol pattern", "trace": 15, "stability": 5, "effects": [{"add_note": "note.patrol_pattern"}], "once": true, "message": "CCTV: one guard, a loop of the yard every half minute or so, pausing by the barrels and the crates."}
+    ]}}
   },
   "tokens": {
     "tok.contractor_scoped": {"label": "Scoped service token (contractor, 1 shift)", "scopes": ["annex.service", "relay.inspect"]}

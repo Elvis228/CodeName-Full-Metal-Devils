@@ -3,5 +3,7 @@
   "note.change_ticket": {"title": "Change ticket MW-2207-14", "text": "Pieter Mabaso: lane B was isolated for a firmware flash. Reverting it depends on someone signing the ticket off."},
   "note.lane_b_private": {"title": "USHER-7's account", "text": "Inside the Civic Exchange: lane B was set PRIVATE. Public traffic 'drowns at the threshold'."},
   "note.maintenance_override": {"title": "Maglock isolator", "text": "Walkway utility box: a labelled isolator cuts power to the annex maglock circuit. Maglocks are fail-safe — they release when unpowered. The relay feed is separate."},
-  "note.charter": {"title": "Charter of the Civic Exchange", "text": "Lane A carries the public. Lane B carries the public. Lane C carries the service."}
+  "note.charter": {"title": "Charter of the Civic Exchange", "text": "Lane A carries the public. Lane B carries the public. Lane C carries the service."},
+  "note.access_log": {"title": "A-01 access log", "text": "Front maglock: one service session today, opened with the contractor's scoped token at 07:42. Nobody has signed the change ticket off."},
+  "note.patrol_pattern": {"title": "Yard patrol pattern", "text": "Y-03 CCTV: one annex guard loops the yard roughly every half minute, pausing by the barrels (south) and the crates (north). The floodlight covers the gate side."}
 }

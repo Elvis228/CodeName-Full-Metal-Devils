@@ -6,6 +6,8 @@
     {"id": "door.annex_side", "type": "door", "lock": "lock.annex_side", "via": "side", "pos": [76.41, 0.12, 5.85], "rot": 0, "open_deg": 95},
     {"id": "term.annex_front", "type": "terminal", "node": "term.annex_front", "mode": "access", "lock": "lock.annex_front", "pos": [70.0, 1.0, 3.25], "rot": -90},
     {"id": "term.annex_console", "type": "terminal", "node": "term.annex_console", "mode": "relay", "pos": [81.7, 1.0, 3.0], "rot": -90},
+    {"id": "term.yard_ctrl", "type": "terminal", "node": "term.yard_ctrl", "mode": "control", "pos": [62.8, 1.0, -5.9], "rot": 0},
+    {"id": "light.yard_flood", "type": "floodlight", "node": "light.yard_flood", "pos": [69.75, 3.95, 0.0], "aim": [65.5, 0.0, 0.0], "energy": 7.0, "range": 14.0, "angle": 55.0, "shadow": true},
     {"id": "relay.vela_07", "type": "relay", "node": "relay.vela_07", "pos": [79.8, 0.12, 0.0], "rot": -90},
     {"id": "brk.maglock", "type": "breaker", "node": "brk.maglock", "pos": [61.0, 4.32, 6.0], "rot": 180},
     {"id": "booth.cafe_dive", "type": "dive_booth", "node": "term.cafe_dive", "pos": [18.3, 0.12, -13.8], "rot": 0},

@@ -15,8 +15,9 @@ lore/source_private/
 *.swp
 __pycache__/
 *.pyc
-# Evidence: only release build ids are tracked; scratch/iteration runs (lab*, rt*, st*, bench*, latest) stay local
+# Evidence: only release build ids (and the gameplay-pass evidence El asked for) are tracked; scratch/iteration runs (lab*, rt*, st*, bench*, latest) stay local
 artifacts/*
 !artifacts/v0.1/
+!artifacts/gameplay-pass/
 artifacts/**/video/
 artifacts/**/saves/

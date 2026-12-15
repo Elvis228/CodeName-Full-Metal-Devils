@@ -96,22 +96,25 @@ On a GPU PC, set `NOEN_USE_LAVAPIPE=0` so the wrappers never select the CPU rend
 
 | Key | Action |
 | --- | --- |
-| W A S D / arrows | Move |
+| W A S D / arrows | Move (momentum: speed builds and bleeds off, it does not snap) |
 | Mouse | Look |
-| Shift | Run |
-| Ctrl or C | Crouch (quieter, lower profile) |
-| Space | Jump |
-| E | Interact / talk / use |
-| F | Kiku-pattern optic scan: labels nearby devices, interactables and guards (has a cooldown) |
-| Q | Movement burst (costs HEAM stress) |
-| 1–4 | Dialogue choices |
-| Tab | Journal: objective, ways in, route record, notes, credits, standing and tokens |
+| Shift | Sprint (forward). Sprint speed carries into jumps |
+| Ctrl or C | Crouch (quieter, lower profile). While sprinting: **slide** (keeps momentum, fits under low gaps; jump out of it to carry the speed) |
+| Space | Jump. At a ledge or obstacle: mantle, clamber, and with mobility skills speed vault, climb/hang, running wall grab, wall run, wall jump |
+| E | Interact / talk / use. With the deck in hand at a WaveOS port: **jack in** to its local domain |
+| F | Optic scan: a pulse sweeps out and highlights points of interest. What it shows depends on the ocular firmware (Mk I devices in sight; Mk II people and through walls; Mk III details and network links) |
+| Q | Kinetic burst (costs HEAM stress). In mid-air with Kinetic dash: a dash |
+| X | Cyberdeck in hand / stowed |
+| R | Upload the selected DAEMON into the cyberware of the guard under the reticle (deck in hand) |
+| T | Next DAEMON |
+| 1–4 | Dialogue, panel and hack-view choices |
+| Tab | Cyberdeck screen: JOURNAL, DECK (DAEMONs, IC slots, buffer), MOBILITY (spend skill points), OPTICS (firmware) |
 | Esc | Pause: resume, save, load, settings, controls, restart, quit |
 | F6 / F7 | Toggle rain / toggle lighting preset |
 | F3 / F12 | Performance overlay / screenshot (dev builds or `--dev` only) |
 
 The pause menu has options for mouse sensitivity, field of view, master volume, head bob (on, restrained by default),
-invert Y, subtitles/notifications, performance profile (SSR/SSIL off), rain and lighting preset. They are saved
+speed FOV (a slight widening at speed, on by default), invert Y, subtitles/notifications, performance profile (SSR/SSIL off), rain and lighting preset. They are saved
 to `user://settings.cfg`; evidence runs ignore that file. The game has
 no camera shake or motion blur.
 

@@ -17,6 +17,8 @@ const HEAM_MAX := 100.0
 const HEAM_DECAY_PER_S := 12.0
 const HEAM_DECAY_DELAY := 1.5
 const STABILITY_MAX := 100.0
+const STABILITY_REGEN := 4.0        # per s, outside any domain, after a pause (local-domain hacks spend it too)
+const STABILITY_REGEN_DELAY := 6.0
 
 var scan_cooldown: float = 0.0
 var scan_active: float = 0.0
@@ -24,13 +26,15 @@ var heam: float = 0.0
 var burst_left: float = 0.0
 var since_burst: float = 999.0
 var stability: float = STABILITY_MAX
+var since_stability: float = 0.0
 
 
-func try_scan() -> Dictionary:
+## Cooldown and duration come from the ocular firmware tier (DeckModel.optics); the defaults are the v0.1 values.
+func try_scan(cooldown: float = SCAN_COOLDOWN, duration: float = SCAN_DURATION) -> Dictionary:
 	if scan_cooldown > 0.0:
 		return {"ok": false, "reason": "cooldown", "remaining": scan_cooldown}
-	scan_cooldown = SCAN_COOLDOWN
-	scan_active = SCAN_DURATION
+	scan_cooldown = cooldown
+	scan_active = duration
 	changed.emit()
 	return {"ok": true, "reason": "scanning"}
 
@@ -62,6 +66,7 @@ func speed_multiplier() -> float:
 ## Returns false when stability is exhausted (caller ejects the diver).
 func spend_stability(amount: float) -> bool:
 	stability = maxf(0.0, stability - amount)
+	since_stability = 0.0
 	changed.emit()
 	return stability > 0.0
 
@@ -75,7 +80,12 @@ func reset_stability() -> void:
 	changed.emit()
 
 
-func tick(dt: float) -> void:
+## `regen`: the caller allows stability to recover (physical world, no local-domain session open).
+func tick(dt: float, regen: bool = false) -> void:
+	since_stability += dt
+	if regen and stability < STABILITY_MAX and since_stability > STABILITY_REGEN_DELAY:
+		stability = minf(STABILITY_MAX, stability + STABILITY_REGEN * dt)
+		changed.emit()
 	var was := [scan_cooldown > 0.0, scan_active > 0.0, burst_left > 0.0, heam > 0.0]
 	scan_cooldown = maxf(0.0, scan_cooldown - dt)
 	scan_active = maxf(0.0, scan_active - dt)
@@ -104,4 +114,5 @@ func apply_dict(d: Dictionary) -> void:
 	stability = clampf(float(d.get("stability", STABILITY_MAX)), 0.0, STABILITY_MAX)
 	scan_active = 0.0
 	burst_left = 0.0
+	since_stability = 0.0
 	changed.emit()

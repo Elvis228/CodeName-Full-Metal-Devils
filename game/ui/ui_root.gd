@@ -9,6 +9,9 @@ const C_RED := Color(0.95, 0.32, 0.25)
 const C_TEXT := Color(0.9, 0.92, 0.94)
 const C_DIM := Color(0.62, 0.68, 0.72)
 const C_BG := Color(0.03, 0.05, 0.07, 0.82)
+const HackViewScript := preload("res://ui/hack_view.gd")
+const DeckScreenScript := preload("res://ui/deck_screen.gd")
+const ScanHudScript := preload("res://ui/scan_hud.gd")
 
 var gr: Node
 var theme_: Theme
@@ -41,8 +44,13 @@ var panel_title: Label
 var panel_info: Label
 var panel_actions: VBoxContainer
 var panel_area: Interactable
-var journal: PanelContainer
-var journal_text: RichTextLabel
+var deck_screen: PanelContainer
+var hack_view: PanelContainer
+var scan_hud: Control
+var deck_panel: PanelContainer
+var deck_title: Label
+var deck_line: Label
+var deck_bar: ProgressBar
 var pause: PanelContainer
 var pause_body: VBoxContainer
 var fade: ColorRect
@@ -50,7 +58,7 @@ var fade_label: Label
 var intro: PanelContainer
 var complete: PanelContainer
 var complete_text: RichTextLabel
-var modal: String = ""  # "", dialogue, panel, journal, pause, intro, complete
+var modal: String = ""  # "", dialogue, panel, deck, hack, pause, intro, complete
 var perf: Label
 var perf_on: bool = false
 
@@ -65,7 +73,7 @@ func _ready() -> void:
 	_build_hud()
 	_build_dialogue()
 	_build_panel()
-	_build_journal()
+	_build_deck_ui()
 	_build_pause()
 	_build_intro()
 	_build_complete()
@@ -76,6 +84,8 @@ func _ready() -> void:
 
 func bind(root: Node) -> void:
 	gr = root
+	scan_hud.set("gr", root)
+	gr.player.deck_toggled.connect(func(_o: bool) -> void: _refresh_prompt())
 	gr.player.target_changed.connect(func(_t: Interactable) -> void: _refresh_prompt())
 	_refresh()
 
@@ -147,6 +157,7 @@ func _build_hud() -> void:
 	crosshair.set_anchors_preset(Control.PRESET_CENTER)
 	crosshair.custom_minimum_size = Vector2(6, 6)
 	crosshair.position = Vector2(-3, -3)
+	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE  # a captured cursor sits here; never swallow mouse look
 	crosshair.draw.connect(func() -> void:
 		crosshair.draw_circle(Vector2(3, 3), 2.6, Color(1, 1, 1, 0.75))
 		crosshair.draw_arc(Vector2(3, 3), 3.4, 0, TAU, 16, Color(0, 0, 0, 0.35), 1.0))
@@ -166,6 +177,7 @@ func _build_hud() -> void:
 	obj.position = Vector2(36, 32)
 	obj.custom_minimum_size = Vector2(560, 0)
 	obj.add_theme_stylebox_override("panel", _sb(Color(0.02, 0.04, 0.05, 0.62), Color(0, 0, 0, 0), 0, 3, 16))
+	obj.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(obj)
 	var ov := VBoxContainer.new()
 	ov.add_theme_constant_override("separation", 6)
@@ -192,6 +204,7 @@ func _build_hud() -> void:
 	aug.position = Vector2(36, -150)
 	aug.custom_minimum_size = Vector2(330, 0)
 	aug.add_theme_stylebox_override("panel", _sb(Color(0.02, 0.04, 0.05, 0.55), Color(0, 0, 0, 0), 0, 3, 14))
+	aug.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(aug)
 	var av := VBoxContainer.new()
 	av.add_theme_constant_override("separation", 5)
@@ -276,7 +289,9 @@ func _refresh_prompt() -> void:
 	if prompt == null or gr == null:
 		return
 	var t: Interactable = gr.player.target
-	prompt.text = ("[E]  " + t.get_prompt()) if t != null and modal == "" else ""
+	var jack: String = gr.player.jack_in_prompt()
+	prompt.text = ("[E]  " + (jack if jack != "" else t.get_prompt())) if t != null and modal == "" else ""
+	prompt.add_theme_color_override("font_color", Color(1.0, 0.55, 0.6) if jack != "" else C_TEXT)
 
 
 func _process(_dt: float) -> void:
@@ -287,12 +302,14 @@ func _process(_dt: float) -> void:
 	heam_bar.value = a.heam
 	var hc := C_TEAL.lerp(C_RED, clampf((a.heam - 40.0) / 60.0, 0, 1))
 	(heam_bar.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = hc
+	var tier := "Mk " + "I".repeat(s.deck.optics_tier)
 	if a.scanning():
-		scan_label.text = "[F] SCAN ACTIVE  %.1fs" % a.scan_active
+		scan_label.text = "[F] SCAN %s ACTIVE  %.1fs" % [tier, a.scan_active]
 	elif a.scan_cooldown > 0.0:
-		scan_label.text = "[F] scan %.0fs   [Q] burst" % a.scan_cooldown
+		scan_label.text = "[F] scan %.0fs   [Q] burst   [X] deck" % a.scan_cooldown
 	else:
-		scan_label.text = "[F] scan ready   [Q] burst"
+		scan_label.text = "[F] scan %s ready   [Q] burst   [X] deck" % tier
+	_update_deck_panel()
 	var diving := s.current_domain != "physical"
 	stab_box.visible = diving
 	stab_bar.value = a.stability
@@ -542,20 +559,73 @@ func close_panel() -> void:
 	_refresh()
 
 
-# ----------------------------------------------------------------------------------- journal
-func _build_journal() -> void:
-	journal = PanelContainer.new()
-	journal.theme = theme_
-	journal.set_anchors_preset(Control.PRESET_CENTER)
-	journal.position = Vector2(-560, -380)
-	journal.custom_minimum_size = Vector2(1120, 760)
-	journal.visible = false
-	add_child(journal)
-	journal_text = RichTextLabel.new()
-	journal_text.bbcode_enabled = true
-	journal_text.fit_content = false
-	journal_text.custom_minimum_size = Vector2(1080, 720)
-	journal.add_child(journal_text)
+# ------------------------------------------------------------------- cyberdeck: screen, hack view, HUD
+func _build_deck_ui() -> void:
+	deck_screen = DeckScreenScript.new()
+	add_child(deck_screen)
+	deck_screen.call("build", self, theme_, font_b, font_m)
+	hack_view = HackViewScript.new()
+	add_child(hack_view)
+	hack_view.call("build", self, theme_, font_b, font_m)
+	scan_hud = ScanHudScript.new()
+	hud.add_child(scan_hud)
+	hud.move_child(scan_hud, 0)
+	scan_hud.call("setup", gr if gr != null else null, font_m)
+	# Deck panel (bottom-right) while the cyberdeck is in hand.
+	deck_panel = PanelContainer.new()
+	deck_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	deck_panel.position = Vector2(-560, -150)
+	deck_panel.custom_minimum_size = Vector2(520, 0)
+	deck_panel.add_theme_stylebox_override("panel", _sb(Color(0.04, 0.02, 0.04, 0.62), Color(1.0, 0.36, 0.42, 0.5), 1, 3, 14))
+	deck_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck_panel.visible = false
+	hud.add_child(deck_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 5)
+	deck_panel.add_child(v)
+	deck_title = _label(v, "", 14, Color(1.0, 0.55, 0.6), font_b)
+	deck_line = _label(v, "", 16, C_TEXT, font_m)
+	deck_bar = ProgressBar.new()
+	deck_bar.custom_minimum_size = Vector2(400, 8)
+	deck_bar.show_percentage = false
+	v.add_child(deck_bar)
+	_label(v, "[R] upload  [T] next DAEMON  [E] jack in at a port  [X] stow", 13, C_DIM, font_m)
+
+
+func _update_deck_panel() -> void:
+	var p: Player = gr.player
+	deck_panel.visible = p.deck_out and modal == ""
+	if not deck_panel.visible:
+		return
+	var d := WorldState.state.deck
+	var st := d.stats(d.selected)
+	deck_title.text = "CYBERDECK · %s" % str(d.deck.get("name", "")).to_upper()
+	var ics: Array = (st.ic as Array).map(func(x: String) -> String: return d.ic_name(x))
+	deck_line.text = "▸ %s  %s · %.0fs · %d cyc%s\nbuffer %.1f / %d" % [st.name, st.target, st.duration, st.cost,
+		("  IC " + ", ".join(ics)) if not ics.is_empty() else "", d.buffer, int(d.buffer_max())]
+	deck_bar.max_value = d.buffer_max()
+	deck_bar.value = d.buffer
+
+
+func open_hack(term_id: String) -> bool:
+	if modal != "":
+		return false
+	if not hack_view.call("open", term_id):
+		return false
+	modal = "hack"
+	gr.set_player_input(false)
+	return true
+
+
+func close_hack() -> void:
+	if modal != "hack":
+		if not WorldState.state.hack.is_empty():
+			WorldState.state.hack_end()
+		return
+	hack_view.call("close")
+	modal = ""
+	gr.set_player_input(true)
+	_refresh()
 
 
 func _journal_bb() -> String:
@@ -584,15 +654,18 @@ func _journal_bb() -> String:
 	return t
 
 
-func toggle_journal() -> void:
-	if modal == "journal":
-		journal.visible = false
+## Tab: the cyberdeck screen (journal, deck loadout, mobility tree, optics). `tab` -1 keeps the last tab.
+func toggle_journal(tab: int = -1) -> void:
+	if modal == "deck":
+		deck_screen.visible = false
 		modal = ""
 		gr.set_player_input(true)
 	elif modal == "":
-		journal_text.text = _journal_bb()
-		journal.visible = true
-		modal = "journal"
+		if tab >= 0:
+			deck_screen.set("tab", tab)
+		deck_screen.call("render")
+		deck_screen.visible = true
+		modal = "deck"
 		gr.set_player_input(false)
 
 
@@ -647,6 +720,7 @@ func _settings_menu() -> void:
 	_slider("Field of view (vertical)", 55.0, 85.0, 1.0, Settings.fov, func(v: float) -> void: Settings.set_option("fov", v))
 	_slider("Master volume (dB)", -40.0, 6.0, 1.0, Settings.master_volume_db, func(v: float) -> void: Settings.set_option("master_volume_db", v))
 	_toggle("Head bob", Settings.head_bob, func(v: bool) -> void: Settings.set_option("head_bob", v))
+	_toggle("Speed FOV (wider view at speed)", Settings.speed_fov, func(v: bool) -> void: Settings.set_option("speed_fov", v))
 	_toggle("Invert Y", Settings.invert_y, func(v: bool) -> void: Settings.set_option("invert_y", v))
 	_toggle("Subtitles / notifications", Settings.subtitles, func(v: bool) -> void: Settings.set_option("subtitles", v))
 	_toggle("Performance profile (SSR/SSIL off)", Settings.quality == "performance",
@@ -703,7 +777,11 @@ func _controls_menu() -> void:
 		"WASD / arrows      move", "Shift              run", "Ctrl / C           crouch (quieter, harder to see)",
 		"Space              jump", "Mouse              look", "E                  interact / continue",
 		"1–4                dialogue & panel choices", "F                  optic scan (highlights devices, people)",
-		"Q                  kinetic burst (HEAM-limited)", "Tab                journal", "Esc                pause",
+		"Q                  kinetic burst (HEAM-limited)",
+		"Sprint + Ctrl      slide · Space at a ledge: mantle / vault / climb (mobility tree)",
+		"X                  cyberdeck in hand (E at a WaveOS port: jack in)",
+		"R / T              upload DAEMON at the guard you aim at / next DAEMON",
+		"Tab                cyberdeck: journal, deck, mobility, optics", "Esc                pause",
 		"F6 / F7            rain / daylight preset"] + (["F3 / F12           perf overlay / screenshot (dev)"] if Settings.dev_keys() else [])), 18, C_TEXT, font_m)
 	t.custom_minimum_size = Vector2(700, 0)
 	var b := Button.new()
@@ -744,7 +822,7 @@ func _build_intro() -> void:
 	var body := _label(v, "Community relay VELA-07 has dropped Vela Street's public lanes — the clinic queue, the rent ledger, the public board — for two days. Naledi Sithole, the Noen Guild liaison, is waiting at the Bluenight Cafe.\n\nThere is more than one way in: a scoped credential, a quiet maintenance override, or a dive into the Civic Exchange. Nobody dies here; getting caught costs you your cover, not your life.", 21, C_TEXT)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.custom_minimum_size = Vector2(990, 0)
-	_label(v, "WASD move · Shift run · Ctrl crouch · E interact · F scan · Q burst · Tab journal · Esc pause", 17, C_DIM, font_m)
+	_label(v, "WASD move · Shift run · Ctrl crouch/slide · Space jump/vault/climb · E interact · F scan · Q burst\nX cyberdeck · R DAEMON · T next DAEMON · Tab deck & journal · Esc pause", 17, C_DIM, font_m)
 	var b := Button.new()
 	b.text = "Begin  [E]"
 	b.pressed.connect(close_intro)
@@ -892,9 +970,23 @@ func _input(event: InputEvent) -> void:
 			if event.is_action_pressed("pause") or event.is_action_pressed("interact"):
 				close_panel()
 				get_viewport().set_input_as_handled()
-		"journal":
+		"deck":
 			if event.is_action_pressed("journal") or event.is_action_pressed("pause"):
 				toggle_journal()
+				get_viewport().set_input_as_handled()
+			elif event.is_action_pressed("move_left") or event.is_action_pressed("move_right"):
+				deck_screen.call("set_tab", int(deck_screen.get("tab")) + (1 if event.is_action_pressed("move_right") else -1))
+				get_viewport().set_input_as_handled()
+		"hack":
+			for i in 4:
+				if event.is_action_pressed("dialogue_%d" % (i + 1)):
+					var ids: Array = hack_view.call("action_ids")
+					if i < ids.size() and ids[i].enabled:
+						hack_view.call("do_action", str(ids[i].id))
+					get_viewport().set_input_as_handled()
+					return
+			if event.is_action_pressed("pause") or event.is_action_pressed("interact"):
+				close_hack()
 				get_viewport().set_input_as_handled()
 		"pause":
 			if event.is_action_pressed("pause"):

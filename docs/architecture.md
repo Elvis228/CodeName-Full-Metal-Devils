@@ -60,13 +60,24 @@ GDScript under `game/`.
 | `world/material_library.gd` | Named materials: a triplanar world-space shader for architecture so texel density stays constant, plus emissive signs and screens (emission colour black, so the texture drives the light) |
 | `world/lighting_rig.gd` | WorldEnvironment presets (`blue_hour`, `daylight`, `domain`), sun, AgX tonemap, SSR/SSAO/SSIL, volumetric fog and GPU rain. A camera-following heightfield collision keeps rain out of interiors |
 | `world/entities/*` | `Interactable` component (`performed(action_id, result)` signal) plus one script per entity type |
-| `player/player.gd` | Compact first-person controller: walk, run, crouch, jump, a 0.35 m step-up (`core/step_up.gd`), interaction ray, scan and burst |
-| `npc/guard.gd` | FSM PATROL → SUSPICIOUS → ALERT → SEARCH → RETURN; vision cone + range + line of sight (fences on layer 16 are see-through); crouching shortens view range |
+| `player/player.gd` | First-person controller: turns keyboard, autopilot or test input (`sim`) into a `Locomotion.Intent` each physics tick; mouse look in `_input`; interaction ray; camera feel (landing dip, lean, speed FOV); cyberdeck in hand (jack-in prompt, DAEMON aim cone and upload); scan and burst |
+| `player/locomotion.gd` | Movement and parkour state machine (GROUND, AIR, SLIDE, MANTLE, VAULT, HANG, CLIMB_UP, WALL_CLIMB, WALL_RUN, ROLL). Probes only hit world layer 1, so see-through fences are never climbable. Skills gate moves through `WorldState.state.mobility` |
+| `player/mobility_model.gd` | Mobility tree (`data/mobility_tree.json`): innate moves, skills with costs and prerequisites, points paid once per contract stage |
+| `player/deck_model.gd` | Cyberdeck (`data/deck.json`): DAEMONs, IC slotted per DAEMON and their stat modifiers, buffer, ocular firmware tiers |
+| `player/optic_scan.gd` | Scan pulse: gathers contacts by firmware tier (line of sight, people, x-ray, details, network links), reveals them as the wavefront passes, rim-highlights their meshes; `scan_pulse.gdshader` reconstructs world position from depth |
+| `ui/deck_screen.gd`, `ui/hack_view.gd`, `ui/scan_hud.gd` | Tab screen (journal, deck, mobility, optics), local-domain hack view, screen-space scan brackets and DAEMON reticle |
+| `npc/guard.gd` | FSM PATROL → SUSPICIOUS → ALERT → SEARCH → RETURN, plus INVESTIGATE (PA lure, DAEMON trace-back); vision cone + range + line of sight (fences on layer 16 are see-through); crouching and a dark yard shorten view range; DAEMON effects: blind (no sight), stagger (stands, dazed), jam (cannot raise the alarm) |
 | `npc/civilian.gd`, `npc/talker_npc.gd` | Ambient walkers on the runtime navmesh, and dialogue NPCs |
 | `core/audio_director.gd` | Crossfades the ambient beds (street/interior rain, cafe, annex, domain), plays footsteps by surface and maps UI and interaction sounds. An alarm loop plays at alarm level ≥ 2 |
 
 Navigation uses a NavigationServer3D runtime bake from the `nav_source` colliders (cell 0.25 m / 0.1 m). Collision
 layers are: world 1, player 2, npc 4, interact 8, see-through 16.
+
+### Local domains (cyberdeck)
+A terminal node in `data/network.json` may carry a `domain`: name, `secured`, and actions with `trace`, `stability`,
+an optional `if` condition and `effects` (`set_light`, `override_lock`, `add_note`, `inspect_relay`, `lure`). Sessions
+live in `GameState.hack_*`; actions spend stability and add trace; at 100 trace WaveOS drops the session and a
+secured domain raises a search at that terminal (`world_event("trace")`). A new hackable device needs only data.
 
 ## Deep Sea domain
 

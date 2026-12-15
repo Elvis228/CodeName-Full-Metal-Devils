@@ -14,6 +14,7 @@ const TYPES := {
 	"npc": preload("res://npc/talker_npc.gd"),
 	"guard": preload("res://npc/guard.gd"),
 	"civilian": preload("res://npc/civilian.gd"),
+	"floodlight": preload("res://world/entities/floodlight_entity.gd"),
 }
 
 

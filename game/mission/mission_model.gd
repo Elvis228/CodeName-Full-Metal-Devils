@@ -91,7 +91,7 @@ func route_summary() -> Array[String]:
 	if route_flags["authorized"]:
 		out.append("AUTHORISED — entered with a scoped service token")
 	if route_flags["stealth_entry"]:
-		out.append("UNNOTICED — entered via the isolated maglock circuit" if unnoticed() else "QUIET ENTRY — maglock circuit isolated, but security noticed")
+		out.append("UNNOTICED — in without a token (isolated circuit or spoofed session)" if unnoticed() else "QUIET ENTRY — in without a token, but security noticed")
 	if route_flags["digital"]:
 		out.append("DIVER — relay restored from the Civic Exchange interface")
 	if route_flags["physical_restore"]:

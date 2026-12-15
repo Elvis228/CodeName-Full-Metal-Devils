@@ -1,6 +1,9 @@
 extends Node3D
-## WaveOS terminal (fictional). Modes: "access" (door panel; token presentation) and "relay" (console;
-## diagnostics/log). Shows device identity, permission state, linked relay state and action feedback.
+## WaveOS terminal (fictional). Modes: "access" (door panel; token presentation), "relay" (console;
+## diagnostics/log) and "control" (yard controller: floodlight, PA horn, CCTV). Shows device identity, permission
+## state, linked device state and action feedback. Terminals with a local domain advertise a deck port: with the
+## cyberdeck in hand the player jacks in (ui/hack_view.gd, GameState.hack_*).
+
 
 var id: String = ""
 var node_id: String = ""
@@ -38,7 +41,13 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	add_child(area)
 	area.setup(id, WorldState.state.network.label(node_id), Vector3(0.8, 1.0, 0.9), Vector3(0, 0.45, 0.45))
 	area.uses_panel = true
+	area.net_node = node_id
 	area.prompt_fn = func() -> String: return "Use " + WorldState.state.network.label(node_id)
+	area.scan_detail_fn = func() -> String:
+		var dom := WorldState.state.network.domain_of(node_id)
+		if dom.is_empty():
+			return "no domain port"
+		return "%s · %s · deck port open" % [dom.get("name", "local domain"), "SECURED" if dom.get("secured", false) else "open"]
 	area.actions_fn = _actions
 	area.info_fn = info_lines
 	area.perform_fn = _perform
@@ -46,6 +55,8 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 		var n := WorldState.state.network
 		if mode == "access":
 			return "WaveOS A-01 · scope annex.service · lock %s" % ("ENGAGED" if n.is_locked(lock_id) else "released")
+		if mode == "control":
+			return "WaveOS Y-03 · yard controller · flood %s" % ("ON" if n.light_on("light.yard_flood") else "OFF")
 		return "WaveOS R-07 · relay console"
 	WorldState.state_changed.connect(_refresh)
 	_refresh()
@@ -59,6 +70,8 @@ func _lock_text() -> String:
 		return "RELEASED · circuit isolated (fail-safe)"
 	if n.is_authorized(lock_id):
 		return "RELEASED · authorised service access"
+	if n.is_overridden(lock_id):
+		return "RELEASED · service session (unlogged)"
 	return "ENGAGED"
 
 
@@ -84,9 +97,17 @@ func info_lines() -> Array:
 		elif s.network.best_token_for(lock_id, s.tokens) != "":
 			cred = "token available — not yet presented"
 		lines.append("CREDENTIAL  %s" % cred)
-	lines.append("RELAY    VELA-07 %s" % _relay_text())
-	var p := s.puzzle
-	lines.append("LANES    A %s · B %s · C %s" % [p.lane_name(0), p.lane_name(1), p.lane_name(2)])
+	if mode == "control":
+		lines.append("FLOOD    %s" % ("ON · yard lit" if s.network.light_on("light.yard_flood") else "OFF"))
+		lines.append("PA HORN  idle")
+		lines.append("CCTV     recording · local loop to annex")
+	else:
+		lines.append("RELAY    VELA-07 %s" % _relay_text())
+		var p := s.puzzle
+		lines.append("LANES    A %s · B %s · C %s" % [p.lane_name(0), p.lane_name(1), p.lane_name(2)])
+	var dom := s.network.domain_of(node_id)
+	if not dom.is_empty():
+		lines.append("PORT     %s · %s — hold your deck [X] to jack in" % [dom.get("name", "local domain"), "secured" if dom.get("secured", false) else "open"])
 	if mode == "relay":
 		lines.append("DOMAIN   Civic Exchange %s" % s.network.domain_state(GameState.DOMAIN_ID).to_upper())
 		lines.append("LOG      MW-2207-14 lane B isolated for firmware flash")
@@ -111,6 +132,9 @@ func _actions() -> Array:
 			if s.network.token_scopes(t).has("relay.inspect"):
 				can_query = true
 		out.append({"id": "query", "label": "Query relay VELA-07 diagnostics", "enabled": can_query, "reason": "Permission denied — relay.inspect scope required"})
+	elif mode == "control":
+		out.append({"id": "status", "label": "Read device status", "enabled": true})
+		out.append({"id": "maint", "label": "Maintenance login", "enabled": false, "reason": "No yard.maint credential"})
 	else:
 		out.append({"id": "diagnose", "label": "Run relay diagnostics", "enabled": true})
 	return out
@@ -126,6 +150,8 @@ func _perform(a: String, _actor: Node) -> Dictionary:
 				r = {"ok": true, "message": "Credential accepted — front maglock released for service."}
 			else:
 				r = {"ok": false, "message": "Credential refused (%s)." % res.reason}
+		"status":
+			r = {"ok": true, "message": "Y-03: floodlight %s · PA idle · CCTV recording." % ("ON" if s.network.light_on("light.yard_flood") else "OFF")}
 		"query", "diagnose":
 			var i := s.inspect_relay()
 			r = {"ok": true, "message": "VELA-07: " + str(i.summary)}
@@ -139,9 +165,11 @@ func _refresh() -> void:
 	var accent := TEAL
 	if s.network.alarm_level > 0:
 		accent = RED
+	elif mode == "control":
+		accent = TEAL if s.network.light_on("light.yard_flood") else AMBER
 	elif s.network.relay_state(GameState.RELAY_ID) != "online" or (mode == "access" and s.network.is_locked(lock_id)):
 		accent = AMBER
-	var title := "WaveOS · %s" % ("ACCESS A-01" if mode == "access" else "RELAY CONSOLE R-07")
+	var title := "WaveOS · %s" % {"access": "ACCESS A-01", "control": "YARD CONTROL Y-03"}.get(mode, "RELAY CONSOLE R-07")
 	var lines := info_lines().slice(2)
 	screen.set_content(title, lines, "fictional local network · offline", accent)
 	spill.light_color = accent.lerp(Color.WHITE, 0.3)

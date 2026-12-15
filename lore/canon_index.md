@@ -21,6 +21,7 @@ this prototype, noncanonical) · CONFLICT (none recorded yet).
 | Kiku optics | PROVISIONAL | "Kiku-pattern optic scan", licensed civilian variant |
 | WaveOS | CANON name / PROVISIONAL UI | Annex and cafe terminals |
 | Deep Sea, Divers, cyberdeck, Personalised Construct, OT stability, DAEMONs | CANON / PROVISIONAL mechanics | Digital route |
+| Intrusion Commands (IC, said "ICE") modifying DAEMONs | CANON term (El, gameplay pass) / modules INVENTED_TEST | Cyberdeck loadout (D-11) |
 | Public domain inspired by pre-Dark-Decade Sandton/Pretoria | CANON concept / INVENTED_TEST layout | "Civic Exchange" red-brick domain |
 | Naledi Sithole, Pieter Mabaso, USHER-7, The Quiet Signal | INVENTED_TEST | Prototype NPCs and incident |
 | Service Annex 7, relay VELA-07, WaveOS A-01 / R-07, scoped contractor token | INVENTED_TEST | Mission location, shared relay component, terminals, social-route credential |

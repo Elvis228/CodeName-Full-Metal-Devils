@@ -35,6 +35,7 @@ func _ready() -> void:
 	_north_side()
 	_cafe()
 	_annex()
+	_spawn_entities(["floodlight"], [])  # light fixtures keep their place in the shadow budget
 	_walkway()
 	_west_end()
 	_dressing()
@@ -42,7 +43,7 @@ func _ready() -> void:
 	_probes()
 	_markers()
 	_zones()
-	_spawn_entities()
+	_spawn_entities([], ["floodlight"])
 	_navmesh()
 	build_ms = Time.get_ticks_msec() - t0
 	print("VelaStreet built in %d ms: %s" % [build_ms, k.stats])
@@ -233,9 +234,7 @@ func _annex() -> void:
 	k.sign("annex", Vector2(2.2, 0.82), Vector3(69.82, 3.0, 2.0), -90, 0.0)
 	k.place("pipe_bundle", Vector3(70.0, 3.9, 0.0), -90, {"M_pipe": "metal_yellow"})
 	k.place("ac_unit", Vector3(69.98, 3.2, -5.0), -90)
-	# Floodlight over the yard
-	k.box(Vector3(69.75, 3.95, 0.0), Vector3(0.3, 0.2, 0.5), "metal_dark", false)
-	k.spot(Vector3(69.6, 3.9, 0.0), Vector3(65.5, 0.0, 0.0), Color(0.85, 0.92, 1.0), 7.0, 14.0, 55.0, true)
+	# Floodlight over the yard: a networked entity (light.yard_flood, data/levels/vela_street.json).
 	# Bulkhead lamp over the front door / WaveOS A-01 (keeps the social-route approach readable).
 	var bulk := k.box(Vector3(69.82, 2.62, 2.0), Vector3(0.12, 0.14, 0.32), "window_lit", false)
 	bulk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -626,9 +625,12 @@ func _zones() -> void:
 
 
 # ---------------------------------------------------------------------------- data-driven entities
-func _spawn_entities() -> void:
+func _spawn_entities(only: Array, skip: Array) -> void:
 	var data := GameState.load_json(ENTITIES_PATH)
 	for e: Dictionary in data.get("entities", []):
+		var t := str(e.get("type", ""))
+		if (not only.is_empty() and not only.has(t)) or skip.has(t):
+			continue
 		var n := EntityFactory.spawn(e, k)
 		if n != null:
 			entities.add_child(n)

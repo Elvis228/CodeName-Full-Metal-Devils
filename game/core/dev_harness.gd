@@ -86,7 +86,14 @@ func reset_state() -> void:
 	for g in get_tree().get_nodes_in_group("guards"):
 		g.call("reset_to_patrol")
 	p.input_enabled = false
-	p.crouching = false
+	p.update_crouch(false, 0.0)
+	p.reset_motion()
+	p.set_deck_out(false)
+	p.scan.stop()
+	if gr.ui != null:
+		gr.ui.close_hack()
+		if gr.ui.modal == "deck":
+			gr.ui.toggle_journal()
 	Settings.user_args.erase("show-arm")
 	if gr.ui != null:
 		for c in gr.ui.notes_box.get_children():
@@ -156,7 +163,7 @@ func _shots() -> Array:
 		{"id": "07_character", "preset": "blue_hour", "rain": true, "cam": [Vector3(22.15, 1.62, -10.75), Vector3(22.4, 1.45, -12.5)], "hud": false,
 			"note": "Naledi Sithole (segmented proxy character, fidelity BLOCKED per ADR-002)"},
 		{"id": "08_augmentation", "preset": "blue_hour", "rain": true, "cam": [Vector3(66.6, 1.74, 0.4), Vector3(70.0, 1.3, 2.4)], "hud": true,
-			"setup": "scan", "note": "optic scan active, augmented forearm raised"},
+			"setup": "scan", "post": "scan", "note": "optic scan pulse (firmware Mk I: devices in line of sight); forearm shown via show-arm"},
 		{"id": "09_annex", "preset": "blue_hour", "rain": true, "cam": M.call("annex_interior"), "hud": false},
 		{"id": "10_terminal", "preset": "blue_hour", "rain": true, "cam": M.call("terminal"), "hud": false},
 		{"id": "11_deep_sea", "preset": "domain", "rain": false, "cam": [], "hud": false, "setup": "dive"},
@@ -171,6 +178,21 @@ func _shots() -> Array:
 		{"id": "16_debug_perf", "preset": "blue_hour", "rain": true, "cam": M.call("spawn"), "hud": true, "setup": "perf"},
 		{"id": "17_material_lab", "preset": "daylight", "rain": false, "cam": [Vector3(-400, 1.55, 4.6), Vector3(-400, 0.95, 0.0)], "hud": false,
 			"setup": "lab", "note": "triplanar material calibration row (neutral daylight, dry)"},
+		# Gameplay pass (cyberdeck, DAEMONs, optic firmware).
+		{"id": "18_scan_mk3", "preset": "blue_hour", "rain": true, "cam": [Vector3(61.0, 1.74, -2.6), Vector3(71.0, 1.3, 1.6)], "hud": true,
+			"setup": "optics3", "post": "scan", "note": "optic scan, firmware Mk III: people and devices through walls, guard detail, network links"},
+		{"id": "19_yard_lit", "preset": "blue_hour", "rain": true, "cam": [Vector3(61.2, 1.74, -3.8), Vector3(68.5, 0.9, 0.8)], "hud": false,
+			"note": "yard with the floodlight on (reference for 20)"},
+		{"id": "20_yard_dark", "preset": "blue_hour", "rain": true, "cam": [Vector3(61.2, 1.74, -3.8), Vector3(68.5, 0.9, 0.8)], "hud": false,
+			"setup": "flood_off", "note": "Y-03 hacked: yard floodlight off (guard sight x0.6 at blue hour)"},
+		{"id": "21_hack_view", "preset": "blue_hour", "rain": true, "cam": [Vector3(62.8, 1.7, -4.75), Vector3(62.8, 1.52, -5.9)], "hud": true,
+			"post": "hack", "note": "cyberdeck jacked into WaveOS Y-03: domain graph, trace, stability, actions"},
+		{"id": "22_daemon", "preset": "blue_hour", "rain": true, "cam": [], "hud": true,
+			"post": "daemon", "note": "deck in hand, BLINDSPOT uploading into the guard's optics (upload progress held at 62% for the still)"},
+		{"id": "23_deck_screen", "preset": "blue_hour", "rain": true, "cam": M.call("spawn"), "hud": true,
+			"post": "deck_screen", "note": "Tab cyberdeck screen, DECK tab: DAEMONs and IC slots"},
+		{"id": "24_mobility", "preset": "blue_hour", "rain": true, "cam": M.call("spawn"), "hud": true,
+			"post": "mobility", "note": "Tab cyberdeck screen, MOBILITY tab (one skill learned)"},
 	]
 
 
@@ -203,6 +225,8 @@ func capture_suite() -> void:
 		gr.ui.set_hud_visible(shot.hud)
 		gr.ui.set_perf(shot.get("setup", "") == "perf")
 		await frames(settle)
+		if shot.has("post"):
+			await _post_shot(shot)
 		await RenderingServer.frame_post_draw
 		var img := get_viewport().get_texture().get_image()
 		var settle_ms := Time.get_ticks_msec() - t0
@@ -275,10 +299,7 @@ func _setup_shot(shot: Dictionary) -> void:
 	var s := WorldState.state
 	match str(shot.get("setup", "")):
 		"scan":
-			Settings.user_args["show-arm"] = true
-			gr.player.look_from(shot.cam[0], shot.cam[1])
-			await frames(2)
-			gr.player.do_scan()
+			Settings.user_args["show-arm"] = true  # the scan itself runs in _post_shot
 		"dive":
 			s.mission.accept()
 			await gr.enter_domain()
@@ -310,10 +331,57 @@ func _setup_shot(shot: Dictionary) -> void:
 		"stealth":
 			s.mission.accept()
 			entity("brk.maglock").perform("toggle", gr.player)
+		"optics3":
+			s.deck.set_optics_tier(3)
+		"flood_off":
+			s.network.set_light("light.yard_flood", false)
 		"lab":
 			_build_lab()
 	if shot.cam.is_empty() and WorldState.state.current_domain != "physical":
 		return
+
+
+## Steps that must happen right before the read-back (the scan pulse and an upload run on real time, and a slow
+## software renderer would let them finish during the settle frames).
+func _post_shot(shot: Dictionary) -> void:
+	var p: Player = gr.player
+	var s := WorldState.state
+	match str(shot.post):
+		"scan":
+			s.augments.scan_cooldown = 0.0
+			p.do_scan()
+			await frames(1)
+			p.scan.t = maxf(p.scan.t, 0.42)  # wavefront ~13 m out: near contacts lit, the ring still visible
+			await frames(1)
+		"hack":
+			p.set_deck_out(true)
+			await frames(2)
+			gr.open_hack("term.yard_ctrl")  # the harness keeps player input off, so no reticle target
+			gr.ui.hack_view.call("do_action", "y03.flood_off")
+			gr.ui.hack_view.call("do_action", "y03.patrol")
+			await frames(2)
+		"daemon":
+			var g: Node3D = get_tree().get_nodes_in_group("guards")[0]
+			g.global_position = Vector3(67.6, 0.12, 0.2)
+			p.look_from(Vector3(62.2, 1.74, 1.4), g.global_position + Vector3(0, 1.3, 0))
+			p.set_deck_out(true)
+			await frames(8)
+			p.look_from(Vector3(62.2, 1.74, 1.4), g.global_position + Vector3(0, 1.3, 0))
+			await frames(1)
+			p.deploy_daemon()
+			if not p.upload.is_empty():
+				p.upload.need = 100.0
+				p.upload.t = 62.0
+			await frames(2)
+		"deck_screen":
+			s.deck.slot_ic("blindspot", "ic.persist")
+			s.deck.slot_ic("hush", "ic.ghost")
+			gr.ui.toggle_journal(1)
+			await frames(2)
+		"mobility":
+			s.mobility.unlock("climb")
+			gr.ui.toggle_journal(2)
+			await frames(2)
 
 
 func _build_lab() -> void:

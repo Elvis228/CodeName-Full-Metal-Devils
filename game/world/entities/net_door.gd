@@ -36,6 +36,7 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 	area = Interactable.new()
 	add_child(area)
 	area.setup(id, "Service door", Vector3(1.3, 2.2, 0.7), Vector3(0.6, 1.1, 0.0))
+	area.net_node = lock_id
 	area.prompt_fn = _prompt
 	area.actions_fn = _actions
 	area.perform_fn = _perform
@@ -48,6 +49,8 @@ func setup(d: Dictionary, k: KitBuilder) -> void:
 			st = "RELEASED (no power)"
 		elif n.is_authorized(lock_id):
 			st = "RELEASED (authorised)"
+		elif n.is_overridden(lock_id):
+			st = "RELEASED (spoofed session)"
 		return "%s · maglock %s" % [n.label(lock_id), st]
 	WorldState.state_changed.connect(_refresh)
 	_refresh()
@@ -96,7 +99,7 @@ func _refresh() -> void:
 	var m := "led_red"
 	if not n.is_powered(lock_id):
 		m = "led_amber"
-	elif n.is_authorized(lock_id):
+	elif n.is_authorized(lock_id) or n.is_overridden(lock_id):
 		m = "led_green"
 	led.material_override = MaterialLibrary.get_mat(m)
 	if locked() and is_open:

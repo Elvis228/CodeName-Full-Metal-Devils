@@ -15,6 +15,7 @@ var token_defs: Dictionary = {}
 var faults: Dictionary = {}
 var alarm_level: int = ALARM_NONE
 var _authorized_locks: Dictionary = {}  # lock id -> token id used
+var _overrides: Dictionary = {}         # lock id -> true: released by a spoofed session (local-domain hack)
 
 
 func _init(data: Dictionary = {}) -> void:
@@ -27,6 +28,7 @@ func load_data(data: Dictionary) -> void:
 	token_defs = (data.get("tokens", {}) as Dictionary).duplicate(true)
 	faults = (data.get("faults", {}) as Dictionary).duplicate(true)
 	_authorized_locks.clear()
+	_overrides.clear()
 	alarm_level = ALARM_NONE
 
 
@@ -45,6 +47,9 @@ func validate() -> Array[String]:
 				errors.append("%s: link to unknown node %s" % [id, link])
 		if n.get("type") == "relay" and n.has("fault") and not faults.has(n["fault"]):
 			errors.append("%s: unknown fault %s" % [id, n["fault"]])
+		for a: Dictionary in (n.get("domain", {}) as Dictionary).get("actions", []):
+			if not nodes.has(str(a.get("node", ""))):
+				errors.append("%s: domain action %s targets unknown node %s" % [id, a.get("id", "?"), a.get("node", "")])
 	return errors
 
 
@@ -101,13 +106,48 @@ func _emit_downstream(id: String) -> void:
 
 # --- Access ------------------------------------------------------------------------------------
 
-## Maglocks are fail-safe: an unpowered lock is released.
+## Maglocks are fail-safe: an unpowered lock is released. A spoofed session (hack) also releases it, but it is
+## not an authorisation: nobody presented a token, so security does not treat the holder as cleared.
 func is_locked(lock_id: String) -> bool:
 	if node_type(lock_id) != "lock":
 		return false
 	if not is_powered(lock_id):
 		return false
-	return not _authorized_locks.has(lock_id)
+	return not _authorized_locks.has(lock_id) and not _overrides.has(lock_id)
+
+
+func is_overridden(lock_id: String) -> bool:
+	return _overrides.has(lock_id)
+
+
+func override_lock(lock_id: String, released: bool) -> bool:
+	if node_type(lock_id) != "lock" or _overrides.has(lock_id) == released:
+		return false
+	if released:
+		_overrides[lock_id] = true
+	else:
+		_overrides.erase(lock_id)
+	node_changed.emit(lock_id)
+	return true
+
+
+# --- Devices (lights) ---------------------------------------------------------------------------
+
+func light_on(id: String) -> bool:
+	return node_type(id) == "light" and bool(nodes[id].get("on", false)) and is_powered(id)
+
+
+func set_light(id: String, on: bool) -> bool:
+	if node_type(id) != "light" or bool(nodes[id].get("on", false)) == on:
+		return false
+	nodes[id]["on"] = on
+	node_changed.emit(id)
+	return true
+
+
+## Local domain of a terminal ({} when the terminal has no domain port).
+func domain_of(term_id: String) -> Dictionary:
+	return nodes.get(term_id, {}).get("domain", {})
 
 
 func is_authorized(lock_id: String) -> bool:
@@ -224,7 +264,7 @@ func to_dict() -> Dictionary:
 				s[key] = n[key]
 		if not s.is_empty():
 			states[id] = s
-	return {"states": states, "authorized": _authorized_locks.duplicate(), "alarm": alarm_level}
+	return {"states": states, "authorized": _authorized_locks.duplicate(), "overrides": _overrides.keys(), "alarm": alarm_level}
 
 
 ## Applies saved runtime state on top of the static definition. Unknown ids are ignored (forward-compatible).
@@ -239,6 +279,10 @@ func apply_dict(d: Dictionary) -> void:
 	for lock_id: String in auth:
 		if nodes.has(lock_id):
 			_authorized_locks[lock_id] = auth[lock_id]
+	_overrides.clear()
+	for lock_id: Variant in d.get("overrides", []):
+		if node_type(str(lock_id)) == "lock":
+			_overrides[str(lock_id)] = true
 	alarm_level = int(d.get("alarm", 0))
 	for id: String in nodes:
 		node_changed.emit(id)
