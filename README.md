@@ -125,9 +125,9 @@ Every wrapper writes into `artifacts/<build_id>/`.
 | Command | What it does | Output |
 | --- | --- | --- |
 | `tools/test.sh artifacts/<id>/tests` | Runs the headless unit tests for the pure models | `test_results.json`, `test_results.junit.xml`, `test_log.txt` |
-| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 11 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
+| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 21 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
 | `python3 tools/validate_assets.py [--write]` | Checks the asset manifest, hashes, licences and references; `--write` rebuilds `assets_manifest.json` | console, `--report <json>` |
-| `tools/capture.sh <id> [all\|01,02,…]` | Renders the 17 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
+| `tools/capture.sh <id> [all\|01,02,…]` | Renders the 24 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
 | `tools/benchmark.sh <id> [seconds] [tag]` | Fixed route (street → cafe → annex → Deep Sea) in a real window, timed by wall clock. Three runs: one cold, two warm (`BENCH_RUNS`, `BENCH_COLD`, `BENCH_PROFILE`); see `docs/performance.md` | `benchmarks/<tag>_runN_frames.csv`, `<tag>_runN_summary.json`, `<tag>_runs.json` |
 | `tools/export.sh <id>` | Fetches and verifies the export templates, then exports Linux and Windows | `builds/NOEN_v0.1_*`, `artifacts/<id>/build_hashes.sha256` |
 | `tools/smoke_export.sh <id>` | Runs the route suite inside the exported Linux binary, then launches it plainly and takes a screenshot | `logs/export_linux_routes.log`, `launch/launch_plain_t60.png` |
@@ -140,8 +140,31 @@ The route tests can also be run on their own:
 godot --headless --fixed-fps 60 --path game -- --autoplay=all --artifact-dir="$PWD/artifacts/dev"
 ```
 
-`--autoplay` takes `all` or a single route: `social`, `stealth`, `digital`, `late_switch`, `late_switch_physical`,
-`alarm_recover`, `caught_reset`, `save_load`, `scale_data` or `audio`.
+`--autoplay` takes `all`, one route, or a comma-separated list. Every route also passes on its own:
+
+- Mission and systems: `social`, `stealth`, `digital`, `late_switch`, `late_switch_physical`, `alarm_recover`,
+  `caught_reset`, `save_load`, `scale_data`, `audio`, `restart`.
+- Gameplay pass: `mouse_look`, `movement`, `slide`, `parkour`, `wallrun`, `scan_tiers`, `deck_hack`, `hack_trace`,
+  `daemons`, `deck_ui`.
+
+`++` works in place of `--` before the user arguments; use it from PowerShell, which treats a bare `--` as its own
+token.
+
+### Testing on Windows (PowerShell)
+
+From the repository root, with `$godot` set to the full path of `Godot_v4.x-stable_win64_console.exe`:
+
+```powershell
+& $godot --headless --path game --import
+& $godot --headless --path game --script res://tests/run_tests.gd ++ --artifact-dir="$PWD\artifacts\win\tests"
+& $godot --headless --fixed-fps 60 --path game ++ --autoplay=all --artifact-dir="$PWD\artifacts\win"
+& $godot --headless --fixed-fps 60 --path game ++ --stress --artifact-dir="$PWD\artifacts\win"
+& $godot --path game --resolution 1920x1080 ++ --capture-suite=08,18,19,20,21,22,23,24 --artifact-dir="$PWD\artifacts\win" --seed=2207
+& $godot --path game
+```
+
+The lines are: import, unit tests, routes, stress run, the gameplay-pass screenshots in a real window, then play.
+`artifacts/win/` is your local output; it is not committed (only the listed evidence folders are).
 
 Godot runs with its working directory in `game/`, so give it absolute paths. A headless pass proves logic, not visuals. Only `capture.sh` and `benchmark.sh` count as rendered evidence, and only a
 benchmark on target hardware says anything about frame rate.

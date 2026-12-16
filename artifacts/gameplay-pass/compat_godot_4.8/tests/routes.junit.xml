@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="routes" tests="21" failures="0">
+  <testcase classname="routes" name="social" time="1.43"></testcase>
+  <testcase classname="routes" name="stealth" time="5.88"></testcase>
+  <testcase classname="routes" name="digital" time="4.11"></testcase>
+  <testcase classname="routes" name="late_switch" time="1.10"></testcase>
+  <testcase classname="routes" name="late_switch_physical" time="0.95"></testcase>
+  <testcase classname="routes" name="alarm_recover" time="2.51"></testcase>
+  <testcase classname="routes" name="caught_reset" time="0.53"></testcase>
+  <testcase classname="routes" name="save_load" time="1.00"></testcase>
+  <testcase classname="routes" name="scale_data" time="0.01"></testcase>
+  <testcase classname="routes" name="audio" time="1.78"></testcase>
+  <testcase classname="routes" name="mouse_look" time="0.01"></testcase>
+  <testcase classname="routes" name="movement" time="2.01"></testcase>
+  <testcase classname="routes" name="slide" time="2.29"></testcase>
+  <testcase classname="routes" name="parkour" time="3.25"></testcase>
+  <testcase classname="routes" name="wallrun" time="2.72"></testcase>
+  <testcase classname="routes" name="scan_tiers" time="2.02"></testcase>
+  <testcase classname="routes" name="deck_hack" time="3.28"></testcase>
+  <testcase classname="routes" name="hack_trace" time="0.06"></testcase>
+  <testcase classname="routes" name="daemons" time="4.66"></testcase>
+  <testcase classname="routes" name="deck_ui" time="0.38"></testcase>
+  <testcase classname="routes" name="restart" time="2.63"></testcase>
+</testsuite>

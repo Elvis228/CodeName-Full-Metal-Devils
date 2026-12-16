@@ -41,6 +41,10 @@ is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-
   hacks, overrides/lights, mobility), all 21 routes and the stress run. New routes: `mouse_look`, `movement`, `slide`,
   `parkour`, `wallrun`, `scan_tiers`, `deck_hack`, `hack_trace`, `daemons`, `deck_ui`. Results in
   `artifacts/gameplay-pass/tests/`.
+- Every route also passes on its own in a fresh process (`hack_trace` used to rely on where an earlier route left
+  the guard; it now places the guard out of sight and checks that first).
+- Godot 4.8-stable (El's version): import, 39/39 unit tests, 21/21 routes, stress and renders 18 and 22 all pass on
+  the official Linux build in a scratch copy. See `artifacts/gameplay-pass/compat_godot_4.8/README.md`.
 - Not re-run for this pass: the export, the exported-build route run and the benchmark (the v0.1 results stand for
   v0.1 only).
 - Captures 08 and 18–24 (scan pulse Mk I/Mk III, yard lit/dark, hack view, DAEMON upload, deck screen, mobility)

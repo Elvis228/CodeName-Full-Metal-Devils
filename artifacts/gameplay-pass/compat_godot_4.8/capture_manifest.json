@@ -1,0 +1,107 @@
+{
+  "build_id": "g48",
+  "captures": [
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          61.0,
+          1.621,
+          -2.6
+        ],
+        "rotation_deg": [
+          -2.323,
+          -112.782,
+          0.0
+        ]
+      },
+      "capture_id": "18_scan_mk3",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1922,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1287
+      },
+      "domain": "physical",
+      "file": "screenshots/18_scan_mk3.png",
+      "height": 1080,
+      "hud": true,
+      "note": "optic scan, firmware Mk III: people and devices through walls, guard detail, network links",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "optics3",
+      "sha256": "bb88d291a0e67c4643becb31d66d7341b7e53054c5f346239b481fe3520e1c90",
+      "utc": "2026-12-16T03:01:27",
+      "wall_ms": 56910,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          62.2,
+          1.621,
+          1.4
+        ],
+        "rotation_deg": [
+          -3.141,
+          -92.826,
+          0.0
+        ]
+      },
+      "capture_id": "22_daemon",
+      "checks": {
+        "black_fraction": 0.0131,
+        "mean_luma": 0.1774,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1285
+      },
+      "domain": "physical",
+      "file": "screenshots/22_daemon.png",
+      "height": 1080,
+      "hud": true,
+      "note": "deck in hand, BLINDSPOT uploading into the guard's optics (upload progress held at 62% for the still)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "246b5fb499f3bdeb36a5651d1b2ff2e221f30e1c3e3138280c2ec88d7a8f432c",
+      "utc": "2026-12-16T03:02:22",
+      "wall_ms": 53858,
+      "wetness": 1.0,
+      "width": 1920
+    }
+  ],
+  "created_utc": "2026-12-16T03:00:30",
+  "note": "Real Forward+ renders read back from the viewport after frame_post_draw. On a GPU-less host the Vulkan device is Mesa lavapipe (CPU); frame times from such a host are not performance evidence.",
+  "profile": "quality",
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "api_version": "1.4.318",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_threads": 4,
+    "display_server": "X11",
+    "driver": "vulkan",
+    "godot": "4.8-stable (official)",
+    "msaa_3d": 0,
+    "os": "Linux",
+    "profile": "quality",
+    "rendering_method": "forward_plus",
+    "scaling_3d_scale": 1.0,
+    "vendor": "Unknown",
+    "window": [
+      1920,
+      1080
+    ]
+  },
+  "seed": 2207,
+  "settle_frames": 24
+}

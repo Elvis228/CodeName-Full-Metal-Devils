@@ -235,7 +235,16 @@ func _r_hack_trace() -> void:
 	var p := _p()
 	S().mission.accept()
 	S().augments.stability = 100.0
+	# Precondition, set explicitly so the route passes alone or in any order: the guard is at the far end of
+	# its patrol, facing away and pausing, so the trace (not a sighting) is what sends security to the door.
+	var g := _guard()
+	g.call("reset_to_patrol")
+	g.global_position = Vector3(68.9, 0.12, -4.8)
+	g.rotation.y = PI
+	g.set("_wait", 30.0)
+	g.reset_physics_interpolation()
 	await _stand(Vector3(68.9, 0.12, 3.25), Vector3(70.0, 1.5, 3.25))
+	_check(not g.call("_can_see", p) and g.call("state_name") == "patrolling", "guard out of sight before the hack (%s)" % g.call("state_name"))
 	p.set_deck_out(true)
 	await _frames(2)
 	_check(p.try_jack_in(), "jacked into A-01")
@@ -249,8 +258,8 @@ func _r_hack_trace() -> void:
 	_check(r.ok and r.traced, "trace filled on the second spoof")
 	_check(S().hack.is_empty() and gr.ui.modal == "", "WaveOS dropped the session (hack view closed)")
 	_check(S().network.alarm_level == 1, "security searching (alarm level %d)" % S().network.alarm_level)
-	_check(_guard().call("state_name") == "searching", "guard searches (%s)" % _guard().call("state_name"))
-	_check(_guard().last_known.distance_to(Vector3(68.8, 0.12, 3.25)) < 1.5, "search centred on the A-01 door (%s)" % str(_guard().last_known.snapped(Vector3.ONE * 0.1)))
+	_check(g.call("state_name") == "searching", "guard searches (%s)" % g.call("state_name"))
+	_check(g.last_known.distance_to(Vector3(68.8, 0.12, 3.25)) < 1.5, "search centred on the A-01 door (%s)" % str(g.last_known.snapped(Vector3.ONE * 0.1)))
 	_check(S().mission.route_flags.alarm_triggered, "the run is no longer unnoticed")
 	# The spoof that completed before the drop still stands; the hack is remembered across a save.
 	_check(S().network.is_overridden("lock.annex_front"), "spoofed release stands after the drop")

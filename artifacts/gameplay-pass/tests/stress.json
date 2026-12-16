@@ -62,13 +62,13 @@
       "nodes_start": 2212.0,
       "objects_end": 5535.0,
       "objects_start": 5440.0,
-      "static_mem_mb": 334.83747959137
+      "static_mem_mb": 334.842671394348
     },
-    "ms": 7858,
+    "ms": 7728,
     "name": "stress",
     "ok": true,
-    "t0": 1897
+    "t0": 1740
   },
   "suite": "stress",
-  "utc": "2026-12-15T18:33:16"
+  "utc": "2026-12-16T03:03:31"
 }

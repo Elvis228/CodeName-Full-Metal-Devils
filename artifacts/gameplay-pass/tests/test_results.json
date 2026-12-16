@@ -2,7 +2,7 @@
 	"engine": "4.7.2-stable (official)",
 	"failed": 0,
 	"headless": true,
-	"ms": 76,
+	"ms": 73,
 	"passed": 39,
 	"results": [
 		{
@@ -24,7 +24,7 @@
 		{
 			"checks": 5,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_scan_cooldown",
 			"status": "passed",
 			"suite": "test_augments_puzzle"
@@ -32,7 +32,7 @@
 		{
 			"checks": 4,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_stability_and_ejection",
 			"status": "passed",
 			"suite": "test_augments_puzzle"
@@ -48,7 +48,7 @@
 		{
 			"checks": 9,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_buffer_spend_and_regen",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -56,7 +56,7 @@
 		{
 			"checks": 5,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_deck_data_validates",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -72,7 +72,7 @@
 		{
 			"checks": 10,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_hack_session_rules",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -112,7 +112,7 @@
 		{
 			"checks": 9,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_secured_trace_raises_search",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -120,7 +120,7 @@
 		{
 			"checks": 2,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_stability_gates_actions",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -128,7 +128,7 @@
 		{
 			"checks": 1,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_stage_awards_points",
 			"status": "passed",
 			"suite": "test_deck_mobility"
@@ -152,7 +152,7 @@
 		{
 			"checks": 8,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_dialogue_files_valid",
 			"status": "passed",
 			"suite": "test_dialogue_save"
@@ -160,7 +160,7 @@
 		{
 			"checks": 7,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_liaison_conversation_accepts_contract",
 			"status": "passed",
 			"suite": "test_dialogue_save"
@@ -168,7 +168,7 @@
 		{
 			"checks": 4,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_liaison_reacts_to_alarm_and_restoration",
 			"status": "passed",
 			"suite": "test_dialogue_save"
@@ -184,7 +184,7 @@
 		{
 			"checks": 10,
 			"failures": [],
-			"ms": 1,
+			"ms": 2,
 			"name": "test_save_roundtrip",
 			"status": "passed",
 			"suite": "test_dialogue_save"
@@ -208,7 +208,7 @@
 		{
 			"checks": 4,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_objective_text_per_stage",
 			"status": "passed",
 			"suite": "test_mission"
@@ -248,7 +248,7 @@
 		{
 			"checks": 11,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_social_route_converges",
 			"status": "passed",
 			"suite": "test_mission"
@@ -256,7 +256,7 @@
 		{
 			"checks": 5,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_stealth_route_unnoticed",
 			"status": "passed",
 			"suite": "test_mission"
@@ -272,7 +272,7 @@
 		{
 			"checks": 2,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_alarm_levels",
 			"status": "passed",
 			"suite": "test_network"
@@ -280,7 +280,7 @@
 		{
 			"checks": 1,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_network_data_validates",
 			"status": "passed",
 			"suite": "test_network"
@@ -288,7 +288,7 @@
 		{
 			"checks": 10,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_power_propagation_and_fail_safe_locks",
 			"status": "passed",
 			"suite": "test_network"
@@ -296,7 +296,7 @@
 		{
 			"checks": 2,
 			"failures": [],
-			"ms": 0,
+			"ms": 1,
 			"name": "test_power_source_off_cuts_everything",
 			"status": "passed",
 			"suite": "test_network"
@@ -312,7 +312,7 @@
 		{
 			"checks": 7,
 			"failures": [],
-			"ms": 1,
+			"ms": 0,
 			"name": "test_token_scopes",
 			"status": "passed",
 			"suite": "test_network"

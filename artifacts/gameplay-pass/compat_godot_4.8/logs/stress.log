@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+VelaStreet built in 1115 ms: { "glb": 383, "boxes": 191, "colliders": 116, "lights": 47, "shadow_lights": 6 }
+STRESS PASS (13 checks, 7428 ms) {"dive_cycles":10,"nodes_end":2213.0,"nodes_start":2212.0,"objects_end":5573.0,"objects_start":5478.0,"static_mem_mb":366.543112754822}
+DevHarness done, exit 0
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
