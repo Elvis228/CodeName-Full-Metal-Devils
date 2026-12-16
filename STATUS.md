@@ -3,6 +3,28 @@
 Resume from here after any interruption, and update it after every checkpoint. Build id: **v0.1**. The evidence
 is in `artifacts/v0.1/`; `artifacts/v0.1/reviews/release_summary.md` is the one-page result.
 
+## Visual overhaul v1 · Windows GPU pass
+
+- Branch `codex/visual-overhaul-v1` starts from `144a811`, the current playable Claude branch tip. The remote `main` remains at the initial commit.
+- The pass adds recessed shop displays, deeper facade modules, street drainage, market stall and cafe details, annex service infrastructure, WaveOS housing details and a clothing pass for the liaison proxy.
+- The local evidence index at `artifacts/visual_overhaul_v1/README.md` covers the 27-camera baseline and improved sets rendered by Godot 4.7.2 Forward+ on a GTX 1660 SUPER, 13 matched-camera comparisons, Windows benchmarks and the dependency and licence manifest.
+- `tools/validate.sh visual_overhaul_v1` **PASS** with 179 assets, 39 unit tests, 21 routes and the 13-check stress run. A scratch regeneration matched all nine revised GLBs by hash or geometry.
+- The 1080p quality benchmark averaged 65.70–69.23 FPS after the overhaul, up from 63.20–63.37 FPS. The overall frame-delivery gate **failed** because p95 was 21.52–22.17 ms against the 20 ms limit. The fog grid changed from 96 × 96 to a width of 80 and 64 depth slices after matched GPU captures. Peak draw calls increased, with street render-pass profiling the next performance task. Results are in `artifacts/visual_overhaul_v1/performance.md`.
+- The character render is still a rigid proxy. The production character and owner art approval gates are open. This pass uses the existing canon digest.
+
+## Vela Street render-pass optimization · Windows GPU pass
+
+- Static opaque facade surfaces are batched per building, with separate glazing and a shadow mesh per building. Blue hour uses a 12 m near directional split, a second split out to 72 m, and filtered sun shadows without contact-hardening. Daylight, the Civic Exchange, and local practical light settings retain their original shadow modes.
+- Mean street/cafe shadow draws fell by **51%** and peak total draws fell by **36%**. Mean visible draws in the street/cafe segment moved from 429 to 439. All 27 optimized 1080p captures passed framebuffer checks, and 13 matched camera pairs were reviewed. Local evidence is in `artifacts/vela_render_pass/`.
+- `tools/validate.sh vela_render_pass` **PASS** with 179 assets, 39 unit tests, 21 routes and 13 stress checks.
+- The two matched 1080p quality runs recorded p95 of 19.87 and 20.64 ms after optimization, compared with 22.13 and 22.07 ms before. A separate 75-second confirmation reached 19.61 ms overall and 21.14 ms in the street/cafe segment. The whole route reached 20 ms in two of three final runs, and the profiled street/cafe segment remained above 20 ms in all three.
+
+## Street and cafe follow-up · Windows GPU pass
+
+- The cafe threshold accounted for the slowest profiled frames. Screen-space reflections, indirect lighting and shadow evaluation on opaque surfaces contributed to the cost. At blue hour, the static cafe interior skips blocked direct sun, the pendants use filtered atlas shadows, and sun filtering and screen-space effects use lower sample counts. The matched 1080p captures retain the facade modules, wet surfaces and practical lighting.
+- On the GTX 1660 SUPER, isolated street/cafe p95 went from 21.28 and 21.48 ms to **19.38 and 19.09 ms**. The matching 75-second whole route reached **19.87 ms** for street/cafe and **19.59 ms** overall. One isolated run had a 217.44 ms late hitch.
+- All 27 final framebuffer checks passed and 15 before/after camera pairs were reviewed. `tools/validate.sh street_cafe_pass` **PASS** with 179 assets, 39 unit tests, 21 routes and 13 stress checks. Local captures, benchmarks and validation results are in `artifacts/street_cafe_pass/`.
+
 | Stage | State | Evidence |
 | --- | --- | --- |
 | 0 Preflight | DONE | `docs/preflight.md`, `docs/PLAN.md`, ADR-001..005, `third_party/dependencies.lock.json`, `lore/*` |

@@ -18,6 +18,8 @@ var _rain_target: float = 1.0
 var _wet: float = 1.0
 var _rain: float = 1.0
 
+const CAFE_INTERIOR_LAYER := 1 << 1  # Static surfaces enclosed by the cafe shell.
+
 const PRESETS := {
 	"blue_hour": {
 		"sky_top": Color(0.05, 0.1, 0.24), "sky_horizon": Color(0.46, 0.44, 0.55), "ground_bottom": Color(0.03, 0.035, 0.05),
@@ -191,6 +193,21 @@ func camera_cut() -> void:
 	env.volumetric_fog_temporal_reprojection_enabled = true
 
 
+func _apply_light_filters(blue_hour: bool) -> void:
+	var directional_quality := int(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))
+	var ssil := "rendering/environment/ssil/"
+	var blur_passes := int(ProjectSettings.get_setting(ssil + "blur_passes"))
+	if blue_hour:
+		# Preserve the dusk sun's filter radius and the indirect-light contribution.
+		directional_quality = mini(directional_quality, RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+		blur_passes = mini(blur_passes, 2)
+	RenderingServer.directional_soft_shadow_filter_set_quality(directional_quality as RenderingServer.ShadowQuality)
+	RenderingServer.environment_set_ssil_quality(
+		ProjectSettings.get_setting(ssil + "quality"), ProjectSettings.get_setting(ssil + "half_size"),
+		ProjectSettings.get_setting(ssil + "adaptive_target"), blur_passes,
+		ProjectSettings.get_setting(ssil + "fadeout_from"), ProjectSettings.get_setting(ssil + "fadeout_to"))
+
+
 func apply_preset(name_: String, with_rain: bool = true, instant: bool = true) -> void:
 	if not PRESETS.has(name_):
 		push_warning("LightingRig: unknown preset %s" % name_)
@@ -207,6 +224,18 @@ func apply_preset(name_: String, with_rain: bool = true, instant: bool = true) -
 	sun.light_energy = p.sun_energy
 	sun.rotation_degrees = p.sun_rot
 	sun.light_volumetric_fog_energy = 1.0 if name_ == "daylight" else 0.6
+	# At blue hour the practicals provide the soft local shadows. Keep the sun's 12 m
+	# near split, use one far cascade, and filter both without a contact-hardening search.
+	var blue_hour := name_ == "blue_hour"
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if blue_hour else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 72.0 if blue_hour else 120.0
+	sun.directional_shadow_split_1 = 12.0 / sun.directional_shadow_max_distance
+	sun.light_angular_distance = 0.0 if blue_hour else 0.6
+	# At blue hour the sun faces the cafe's closed rear and roof. Skip direct sun on
+	# the static interior receivers while keeping them in every light's caster mask.
+	sun.light_cull_mask = 0xFFFFFFFF ^ CAFE_INTERIOR_LAYER if blue_hour else 0xFFFFFFFF
+	env.ssr_max_steps = 32 if blue_hour else 48
+	_apply_light_filters(blue_hour)
 	env.ambient_light_color = p.ambient
 	env.ambient_light_energy = p.ambient_energy
 	env.ambient_light_sky_contribution = 0.55

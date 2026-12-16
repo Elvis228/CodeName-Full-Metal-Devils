@@ -479,6 +479,14 @@ def signage():
          plate_wear=False)
 
 
+def runoff_sign():
+    sign("runoff", 512, 288, (154, 134, 85, 255), (34, 29, 21, 255),
+         [("ACID RUNOFF", "Inter-SemiBold.otf", 52, 36, "c"),
+          ("KEEP GUTTER CLEAR", "JetBrainsMono-Bold.ttf", 28, 125, "c"),
+          ("SERVICE ANNEX 7", "JetBrainsMono-Regular.ttf", 24, 208, "c")],
+         border=(10, (37, 32, 24, 255)))
+
+
 def main():
     asphalt()
     pavement()
@@ -503,6 +511,7 @@ def main():
     civic_stone()
     grime_mask()
     signage()
+    runoff_sign()
     with open(os.path.join(ROOT, "assets/source/textures/textures_manifest.json"), "w") as f:
         json.dump(dict(sorted(MANIFEST.items())), f, indent=1)
     print("textures:", len(MANIFEST))

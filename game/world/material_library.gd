@@ -25,6 +25,7 @@ const TRI := {
 	"rust_steel": ["rust_steel", 1.0, Color(1, 1, 1), {}],
 	"brick_red": ["brick_red", 2.0, Color(1, 1, 1), {}],
 	"brick_dark": ["brick_dark", 2.0, Color(1, 1, 1), {}],
+	"cafe_dado": ["concrete_teal", 2.0, Color(0.61, 0.74, 0.71), {"wet_response": 0.0}],
 	"wood_stained": ["wood_stained", 1.0, Color(1, 1, 1), {"wet_response": 0.0}],
 	"wood_dark": ["wood_stained", 1.0, Color(0.55, 0.5, 0.48), {"wet_response": 0.0}],
 	"crate_wood": ["wood_stained", 0.8, Color(1.6, 1.45, 1.2), {"roughness_add": 0.3}],
@@ -146,6 +147,9 @@ static func get_mat(name: String) -> Material:
 		sm.set_shader_parameter("orm_tex", tex(d[0] + "_orm.jpg"))
 		sm.set_shader_parameter("tile_m", d[1])
 		sm.set_shader_parameter("tint", d[2])
+		if name in ["concrete_slate", "concrete_rust", "concrete_teal", "concrete_ochre"]:
+			sm.set_shader_parameter("grime_tex", tex("grime_mask.png"))
+			sm.set_shader_parameter("weathering", 0.85)
 		for k: String in d[3]:
 			sm.set_shader_parameter(k, d[3][k])
 		m = sm
@@ -205,6 +209,7 @@ static func ground(kind: String) -> Material:
 	sm.set_shader_parameter("puddle_tex", tex("puddle_mask.png"))
 	sm.set_shader_parameter("tile_m", 4.0 if kind == "asphalt" else 2.0)
 	sm.set_shader_parameter("puddle_amount", 1.0 if kind == "asphalt" else 0.55)
+	sm.set_shader_parameter("street_gutter", 1.0 if kind == "asphalt" else 0.0)
 	_ground[kind] = sm
 	return sm
 

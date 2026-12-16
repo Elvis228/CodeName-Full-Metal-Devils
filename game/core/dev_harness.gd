@@ -1,7 +1,8 @@
 extends Node
 ## Dev harness (only created when user args ask for it):
-##   --capture-suite[=01,02,...]  render the 17 evidence captures through the real renderer
+##   --capture-suite[=01,02,...]  render the evidence cameras through the real renderer
 ##   --benchmark                  fixed camera route, raw frame-time CSV + summary JSON
+##   --benchmark-segment=street_cafe runs only the street/cafe leg at its usual speed
 ##   --autoplay=<route>           drive a mission route through the real level (see route_runner.gd)
 ## Common: --artifact-dir=<dir> --build-id=<id> --seed=<n> --profile=<quality|performance> --frames=<settle>
 ## Captures read the real viewport after RenderingServer.frame_post_draw and reject black/uniform frames.
@@ -20,6 +21,8 @@ var _recording: bool = false
 var _seg_name: String = ""
 var _seg_of_frame: PackedStringArray = PackedStringArray()
 var _counters: Array = []
+var _render_viewport := RID()
+var _render_counters: Array[PackedFloat64Array] = []
 
 
 func _ready() -> void:
@@ -71,6 +74,20 @@ func _process(_dt: float) -> void:
 		_counters.append([int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))])
+		if _render_viewport.is_valid():
+			var sample := PackedFloat64Array()
+			for pass_type in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
+					RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_CANVAS]:
+				sample.append(RenderingServer.viewport_get_render_info(_render_viewport, pass_type,
+					RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME))
+				sample.append(RenderingServer.viewport_get_render_info(_render_viewport, pass_type,
+					RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME))
+			sample.append(RenderingServer.viewport_get_measured_render_time_cpu(_render_viewport))
+			sample.append(RenderingServer.viewport_get_measured_render_time_gpu(_render_viewport))
+			var camera_position := get_viewport().get_camera_3d().global_position
+			sample.append(camera_position.x)
+			sample.append(camera_position.z)
+			_render_counters.append(sample)
 	_last_us = now
 
 
@@ -193,6 +210,15 @@ func _shots() -> Array:
 			"post": "deck_screen", "note": "Tab cyberdeck screen, DECK tab: DAEMONs and IC slots"},
 		{"id": "24_mobility", "preset": "blue_hour", "rain": true, "cam": M.call("spawn"), "hud": true,
 			"post": "mobility", "note": "Tab cyberdeck screen, MOBILITY tab (one skill learned)"},
+		{"id": "25_liaison_costume", "preset": "daylight", "rain": false,
+			"cam": [Vector3(21.5, 1.64, -11.56), Vector3(22.4, 1.44, -12.5)], "hud": false,
+			"note": "Naledi's headwrap and apron on the existing character proxy"},
+		{"id": "26_street_drainage", "preset": "blue_hour", "rain": true,
+			"cam": [Vector3(11.1, 0.65, -2.2), Vector3(8.9, 0.12, -3.78)], "hud": false,
+			"note": "Wet asphalt and service gutter at curb height"},
+		{"id": "27_annex_services", "preset": "blue_hour", "rain": true,
+			"cam": [Vector3(72.1, 1.72, -0.90), Vector3(80.0, 2.70, 0.15)], "hud": false,
+			"note": "Annex overhead services and relay work area"},
 	]
 
 
@@ -447,6 +473,7 @@ func _build_lab() -> void:
 func benchmark() -> void:
 	var startup_ms := Time.get_ticks_msec()  # engine start → harness run (level build, nav bake, first frames)
 	var dur := float(Settings.arg("benchmark-seconds", "75"))
+	var street_only := str(Settings.arg("benchmark-segment", "")) == "street_cafe"
 	var preset := str(Settings.arg("light", "blue_hour"))
 	var e := 1.74  # 1.62 m eye + 0.12 m pavement/floor
 	var segs: Array[Dictionary] = [
@@ -458,9 +485,14 @@ func benchmark() -> void:
 		{"name": "domain", "share": 0.28, "space": "domain", "pts": [Vector3(0, 1.62, 11.5), Vector3(0, 1.62, 3.0),
 			Vector3(-4, 1.62, 0.0), Vector3(4, 1.62, -2.0), Vector3(0, 1.62, 6.0)]},
 	]
+	if street_only:
+		segs.resize(1)
 	gr.rig.apply_preset(preset, preset == "blue_hour")
 	gr.ui.set_hud_visible(true)
 	reset_state()
+	if Settings.has_arg("render-counters"):
+		_render_viewport = get_viewport().get_viewport_rid()
+		RenderingServer.viewport_set_measure_render_time(_render_viewport, true)
 	await frames(30)  # warm-up (shader compilation, probes), not recorded
 	var transitions: Dictionary = {}
 	_frame_times.clear()
@@ -478,10 +510,11 @@ func benchmark() -> void:
 		_recording = true
 		await _fly(pts, dur * float(sg.share))
 		_recording = false
-	var t1 := Time.get_ticks_usec()
-	await gr.return_to_physical()
-	transitions["return_physical_ms"] = snappedf((Time.get_ticks_usec() - t1) / 1000.0, 0.1)
-	transitions["note"] = "Includes the deliberate UI fades (enter 0.6 s out + 0.8 s in; return 0.5 s + 0.8 s)."
+	if not street_only:
+		var t1 := Time.get_ticks_usec()
+		await gr.return_to_physical()
+		transitions["return_physical_ms"] = snappedf((Time.get_ticks_usec() - t1) / 1000.0, 0.1)
+		transitions["note"] = "Includes the deliberate UI fades (enter 0.6 s out + 0.8 s in; return 0.5 s + 0.8 s)."
 	var dir := out_dir.path_join("benchmarks")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var tag := str(Settings.arg("bench-tag", "street_route"))
@@ -491,6 +524,15 @@ func benchmark() -> void:
 		var c: Array = _counters[i]
 		csv.store_line("%d,%s,%.4f,%d,%d,%d" % [i, _seg_of_frame[i], _frame_times[i] * 1000.0, c[0], c[1], c[2]])
 	csv.close()
+	if _render_viewport.is_valid():
+		RenderingServer.viewport_set_measure_render_time(_render_viewport, false)
+		var render_csv := FileAccess.open(dir.path_join(tag + "_render_passes.csv"), FileAccess.WRITE)
+		render_csv.store_line("frame,segment,visible_draws,visible_primitives,shadow_draws,shadow_primitives,canvas_draws,canvas_primitives,viewport_cpu_ms,viewport_gpu_ms,camera_x,camera_z")
+		for i in _render_counters.size():
+			var values := _render_counters[i]
+			render_csv.store_line("%d,%s,%d,%d,%d,%d,%d,%d,%.4f,%.4f,%.3f,%.3f" % [i, _seg_of_frame[i], values[0], values[1],
+				values[2], values[3], values[4], values[5], values[6], values[7], values[8], values[9]])
+		render_csv.close()
 	var summary := summarize(_frame_times)
 	summary["segments"] = {}
 	for sg: Dictionary in segs:
@@ -506,7 +548,7 @@ func benchmark() -> void:
 		pr = maxi(pr, c[1])
 	summary["tag"] = tag
 	summary["run_kind"] = str(Settings.arg("bench-run-kind", "unspecified"))
-	summary["duration_s"] = dur
+	summary["duration_s"] = dur * float(segs[0].share) if street_only else dur
 	summary["startup_to_route_ms"] = startup_ms
 	summary["transitions"] = transitions
 	summary["peak_draw_calls"] = dc

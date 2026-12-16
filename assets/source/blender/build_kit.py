@@ -12,10 +12,13 @@ import json
 import math
 import hashlib
 
+import bpy
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit_lib import Part, reset_scene, export, tri_count, empty  # noqa: E402
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+ROOT = ARGS[0] if ARGS else os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = os.path.join(ROOT, "game/assets/runtime/models")
 ASSETS = {}
 
@@ -45,8 +48,10 @@ def facade_shop():
     p.boxmm((-1.7, D, 0.12), (-1.62, 1.6, 2.74), "M_inner")
     p.boxmm((1.62, D, 0.12), (1.7, 1.6, 2.74), "M_inner")
     p.boxmm((-1.62, 0.0, 2.7), (1.62, 1.6, 2.76), "M_inner")
-    p.boxmm((-1.35, 0.75, 0.12), (1.35, 1.1, 1.02), "M_trim", 0.012)
-    p.boxmm((-1.4, 0.72, 1.02), (1.4, 1.13, 1.06), "M_wood", 0.006)
+    p.boxmm((-1.48, 0.025, 0.12), (1.48, 0.56, 1.02), "M_trim", 0.012)
+    p.boxmm((-1.55, -0.015, 1.02), (1.55, 0.60, 1.065), "M_wood", 0.009)
+    for x in (-1.04, 0.0, 1.04):
+        p.box((0.96, 0.025, 0.68), (x, 0.019, 0.57), "M_clad", 0.007)
     p.boxmm((-1.5, 1.3, 1.3), (1.5, 1.55, 1.34), "M_wood", 0.004)
     p.boxmm((-1.5, 1.3, 1.85), (1.5, 1.55, 1.89), "M_wood", 0.004)
     p.finish()
@@ -61,8 +66,13 @@ def facade_window():
     p.boxmm((-0.78, 0, 0), (0.78, D, 0.95), "M_wall", 0.01)
     p.boxmm((-0.78, 0, 2.38), (0.78, D, 3.2), "M_wall", 0.01)
     p.boxmm((-2.02, -0.05, 0.0), (2.02, 0.02, 0.14), "M_trim", 0.008)
-    p.boxmm((-0.92, -0.1, 0.86), (0.92, 0.12, 0.95), "M_trim", 0.012)
-    p.boxmm((-0.86, -0.05, 2.38), (0.86, 0.06, 2.48), "M_trim", 0.01)
+    # Precast reveal, projecting sill and thermal break around a recessed frame.
+    p.boxmm((-1.00, -0.18, 0.83), (1.00, 0.12, 0.95), "M_trim", 0.012)
+    p.boxmm((-0.99, -0.13, 2.38), (0.99, 0.06, 2.52), "M_trim", 0.012)
+    for side in (-1, 1):
+        p.box((0.16, 0.22, 1.43), (side * 0.86, -0.03, 1.665), "M_trim", 0.012)
+        p.box((0.055, 0.06, 1.33), (side * 0.72, -0.06, 1.665), "M_frame", 0.004)
+    p.box((1.84, 0.024, 0.028), (0, -0.15, 0.827), "M_frame", 0.004)
     for x0, x1 in ((-0.78, -0.72), (0.72, 0.78), (-0.03, 0.03)):
         p.boxmm((x0, 0.1, 0.95), (x1, 0.2, 2.38), "M_frame")
     p.boxmm((-0.78, 0.1, 0.95), (0.78, 0.2, 1.01), "M_frame")
@@ -108,6 +118,56 @@ def facade_plain():
         p.box((0.44, 0.03, 0.012), (0.6, -0.065, 2.29 + k * 0.045), "M_metal")
     p.box((0.42, 0.18, 0.55), (1.3, -0.09, 1.3), "M_metal", 0.015)
     p.pipe([(1.3, -0.09, 1.57), (1.3, -0.09, 3.2)], 0.018, "M_cable", 6)
+    p.finish()
+
+
+@asset
+def service_louver():
+    """Recessed mechanical bay, 4 x 3.2 m, with baffled ventilation and access panels."""
+    p = Part("service_louver")
+    p.box((4.0, 0.28, 3.2), (0, 0.14, 1.6), "M_wall", 0.012)
+    p.box((4.0, 0.21, 0.16), (0, -0.04, 0.08), "M_trim", 0.012)
+    p.box((2.65, 0.20, 1.72), (-0.31, -0.06, 1.74), "M_frame", 0.018)
+    for x in (-0.95, 0.33):
+        p.box((1.20, 0.026, 1.50), (x, -0.168, 1.74), "M_bezel", 0.006)
+        for row in range(10):
+            p.box((1.14, 0.105, 0.055), (x, -0.21, 1.10 + row * 0.14), "M_housing", 0.004, 1,
+                  rot=(24, 0, 0))
+    p.box((0.48, 0.13, 1.30), (1.48, -0.065, 1.48), "M_clad", 0.013)
+    for z in (1.04, 1.92):
+        p.box((0.12, 0.035, 0.06), (1.62, -0.14, z), "M_frame", 0.005)
+    p.box((3.48, 0.25, 0.11), (0.1, -0.09, 2.67), "M_trim", 0.01)
+    p.finish()
+
+
+@asset
+def storm_grate():
+    """Flush 0.92 x 0.30 m gutter inlet, with a shallow dark recess and cast ribs."""
+    p = Part("storm_grate")
+    p.box((0.96, 0.32, 0.012), (0, 0, 0), "M_bezel")
+    for y in (-0.145, 0.145):
+        p.box((0.96, 0.031, 0.022), (0, y, 0.012), "M_metal", 0.003)
+    for x in (-0.465, 0.465):
+        p.box((0.030, 0.26, 0.022), (x, 0, 0.012), "M_metal", 0.003)
+    for i in range(14):
+        p.box((0.026, 0.266, 0.016), ((i - 6.5) * 0.063, 0, 0.011), "M_metal", 0.003, 1)
+    p.finish()
+
+
+@asset
+def cable_tray():
+    """Three-metre suspended ladder tray with continuous cables and ceiling brackets."""
+    p = Part("cable_tray")
+    for y in (-0.245, 0.245):
+        p.box((3.0, 0.032, 0.094), (0, y, 0), "M_housing", 0.004)
+        for x in (-1.05, 1.05):
+            p.box((0.023, 0.027, 0.54), (x, y, 0.26), "M_steel")
+            p.box((0.13, 0.09, 0.028), (x, y, 0.526), "M_metal", 0.005)
+    for i in range(10):
+        p.box((0.038, 0.47, 0.034), ((i - 4.5) * 0.30, 0, -0.025), "M_housing", 0.003)
+    for i in range(7):
+        y = (i - 3) * 0.054
+        p.pipe([(-1.5, y, 0.03), (1.5, y, 0.03)], 0.014, "M_door" if i == 2 else "M_cable", 8)
     p.finish()
 
 
@@ -197,13 +257,24 @@ def stall():
         for y in (-0.85, 0.85):
             p.cyl(0.03, 2.4, (x, y, 1.2), "M_metal", 10)
     p.sheet(2.6, 2.1, (0, 0, 2.48), "M_fabric", nx=12, ny=10, rot=(6, 0, 0), sag=0.08, thickness=0.006)
-    p.boxmm((-1.2, -0.95, 0.0), (1.2, -0.45, 0.92), "M_crate", 0.012)
+    p.boxmm((-1.2, -0.89, 0.16), (1.2, -0.45, 0.92), "M_crate", 0.012)
+    for x in (-1.13, -0.38, 0.38, 1.13):
+        p.box((0.06, 0.085, 0.83), (x, -0.89, 0.48), "M_metal", 0.006)
+    for z in (0.21, 0.43, 0.65, 0.87):
+        p.box((2.26, 0.034, 0.186), (0, -0.909, z), "M_wood", 0.006)
     p.boxmm((-1.25, -1.0, 0.92), (1.25, -0.4, 0.97), "M_wood", 0.008)
     for i, x in enumerate((-0.8, -0.25, 0.3, 0.85)):
-        p.boxmm((x - 0.24, -0.92, 0.97), (x + 0.24, -0.52, 1.13), "M_crate", 0.008)
+        p.box((0.48, 0.40, 0.026), (x, -0.72, 0.994), "M_crate", 0.005)
+        for y in (-0.91, -0.53):
+            p.box((0.48, 0.02, 0.093), (x, y, 1.042), "M_crate", 0.005)
+        for side in (-1, 1):
+            p.box((0.02, 0.38, 0.093), (x + side * 0.23, -0.72, 1.042), "M_crate", 0.005)
         for k in range(6):
-            p.sphere(0.045, (x - 0.15 + (k % 3) * 0.15, -0.8 + (k // 3) * 0.15, 1.15), "M_produce_a" if i % 2 else "M_produce_b", 8, 6)
-    p.boxmm((-1.15, 0.55, 0.0), (1.15, 0.85, 1.7), "M_crate", 0.01)
+            p.sphere(0.059, (x - 0.14 + (k % 3) * 0.14, -0.8 + (k // 3) * 0.15, 1.068 + 0.01 * (k % 2)),
+                     "M_produce_a" if i % 2 else "M_produce_b", 10, 7, (1, 0.9, 1.1 if i % 2 else 0.78))
+    p.boxmm((-1.15, 0.81, 0.12), (1.15, 0.85, 1.7), "M_crate", 0.01)
+    for x in (-1.12, 0.0, 1.12):
+        p.box((0.052, 0.34, 1.66), (x, 0.67, 0.88), "M_metal", 0.006)
     for z in (0.6, 1.15):
         p.boxmm((-1.12, 0.5, z), (1.12, 0.85, z + 0.03), "M_wood")
     p.pipe([(0, -0.3, 2.42), (0, -0.3, 2.05)], 0.004, "M_cable", 4)
@@ -362,10 +433,14 @@ def fence_panel():
 @asset
 def terminal_wall():
     """WaveOS wall terminal (hero). 0.56 x 0.84 x 0.14 m. Origin at wall contact, bottom (z=0) = 1.0 m mount.
-    Screen quad (Godot side): centre (0, -0.115, 0.52), size 0.40 x 0.30 m."""
+    Preserve the existing screen mount, interaction volume and wall pivot."""
     p = Part("terminal_wall")
     p.boxmm((-0.28, -0.12, 0.0), (0.28, 0.0, 0.84), "M_housing", 0.018, 3)
     p.boxmm((-0.23, -0.128, 0.355), (0.23, -0.11, 0.685), "M_bezel", 0.008)
+    for x in (-0.247, 0.247):
+        p.box((0.031, 0.045, 0.57), (x, -0.119, 0.40), "M_metal", 0.006)
+        for z in (0.18, 0.63):
+            p.cyl(0.007, 0.007, (x, -0.145, z), "M_steel", 6, rot=(90, 0, 0))
     p.boxmm((-0.27, -0.22, 0.70), (0.27, -0.1, 0.73), "M_housing", 0.01)
     for s in (-1, 1):
         p.boxmm((s * 0.27 - 0.01, -0.22, 0.6), (s * 0.27 + 0.01, -0.1, 0.73), "M_housing", 0.004)
@@ -374,6 +449,9 @@ def terminal_wall():
             p.box((0.042, 0.016, 0.032), (-0.06 + c * 0.05, -0.128, 0.27 - r * 0.042), "M_rubber", 0.004, 1)
     p.boxmm((0.12, -0.135, 0.13), (0.22, -0.115, 0.3), "M_bezel", 0.006)
     p.boxmm((0.135, -0.14, 0.24), (0.205, -0.134, 0.248), "M_rubber")
+    p.box((0.083, 0.010, 0.038), (0.17, -0.141, 0.27), "M_card", 0.004)
+    p.box((0.075, 0.011, 0.013), (0.17, -0.146, 0.24), "M_steel", 0.002)
+    p.box((0.14, 0.006, 0.025), (0.15, -0.125, 0.765), "M_signplate", 0.002)
     p.box((0.02, 0.008, 0.012), (-0.2, -0.123, 0.31), "M_led_teal")
     p.box((0.02, 0.008, 0.012), (-0.2, -0.123, 0.28), "M_led_amber")
     p.boxmm((-0.29, -0.02, -0.04), (0.29, 0.0, 0.0), "M_metal")
@@ -760,6 +838,38 @@ def arm_fp():
 
 # ============================================================== segmented character proxy
 @asset
+def cafe_apron():
+    """Work apron anchored at the proxy's hips, with curved canvas, bindings and a front pocket."""
+    p = Part("cafe_apron")
+    p.sheet(0.34, 0.62, (0, -0.14, 0.05), "M_apron", nx=10, ny=8, rot=(90, 0, 0),
+            wave=(0.010, 0.19), sag=0.018, thickness=0.006)
+    p.box((0.35, 0.022, 0.043), (0, -0.149, 0.11), "M_binding", 0.009)
+    p.box((0.19, 0.019, 0.13), (0.035, -0.163, -0.006), "M_apron", 0.009, 3)
+    p.box((0.19, 0.017, 0.018), (0.035, -0.177, 0.058), "M_binding", 0.006)
+    p.box((0.33, 0.011, 0.016), (0, -0.143, -0.253), "M_binding", 0.005)
+    for side in (-1, 1):
+        p.pipe([(side * 0.145, -0.146, 0.11), (side * 0.16, -0.08, 0.11),
+                (side * 0.16, 0.045, 0.11), (0, 0.113, 0.105)], 0.009, "M_binding", 8)
+    p.finish()
+
+
+@asset
+def cafe_headwrap():
+    """Folded cloth headwrap on the existing head pivot."""
+    p = Part("cafe_headwrap")
+    p.sphere(0.111, (0, 0.008, 0.17), "M_fabric", 24, 16, (0.97, 1.02, 0.99))
+    for i in range(3):
+        points = []
+        for step in range(13):
+            angle = math.pi * (step / 12)
+            points.append((math.cos(angle) * 0.101, -math.sin(angle) * (0.103 - i * 0.009),
+                           0.154 + i * 0.024 + math.cos(angle) * 0.018))
+        p.pipe(points, 0.009, "M_binding" if i == 0 else "M_fabric", 8)
+    p.sphere(0.041, (0.063, 0.095, 0.193), "M_fabric", 16, 10, (1.0, 0.65, 0.89))
+    p.finish()
+
+
+@asset
 def mannequin():
     """Honest segmented character proxy (no skinning). Parts are separate objects with pivots at joints so
     Godot can animate rigid rotations. Height ~1.74 m. Slots: M_skin, M_top, M_bottom, M_shoes, M_hair."""
@@ -819,7 +929,7 @@ def mannequin():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    names = sys.argv[2:] or list(ASSETS)
+    names = ARGS[1:] or list(ASSETS)
     report = {}
     for name in names:
         reset_scene()
@@ -828,7 +938,7 @@ def main():
         export(path)
         with open(path, "rb") as f:
             digest = hashlib.sha256(f.read()).hexdigest()
-        report[name] = {"tris": tri_count(), "sha256": digest, "bytes": os.path.getsize(path)}
+        report[name] = {"tris": tri_count(), "sha256": digest, "bytes": os.path.getsize(path), "blender": bpy.app.version_string}
         print(f"ASSET {name:22s} tris={report[name]['tris']:6d}")
     man = os.path.join(ROOT, "assets/source/blender/kit_report.json")
     old = json.load(open(man)) if os.path.exists(man) else {}

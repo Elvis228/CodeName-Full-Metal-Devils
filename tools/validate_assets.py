@@ -17,8 +17,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, "game")
 RUNTIME = os.path.join(GAME, "assets", "runtime")
 MANIFEST = os.path.join(ROOT, "assets_manifest.json")
+with open(os.path.join(ROOT, "assets/source/blender/kit_report.json"), encoding="utf-8") as kit_report:
+    KIT_REPORT = json.load(kit_report)
 
 ORIGINAL = "Original work generated for NOEN v0.1 (project-owned; no third-party content)"
+OVERHAUL_MODELS = frozenset({
+    "cable_tray.glb", "cafe_apron.glb", "cafe_headwrap.glb", "facade_shop.glb", "facade_window.glb",
+    "service_louver.glb", "stall.glb", "storm_grate.glb", "terminal_wall.glb",
+})
 SOURCES = {
     "textures": ("assets/source/textures/gen_textures.py", "procedural (numpy/Pillow), deterministic seeds"),
     "models": ("assets/source/blender/build_kit.py (+ kit_lib.py)", "procedural Blender 5.3.1 bpy, background mode"),
@@ -60,6 +66,12 @@ def entry_for(rel):
     elif kind in SOURCES:
         src, how = SOURCES[kind]
         e.update({"source": src, "method": how, "licence": ORIGINAL, "origin": "generated in this workspace"})
+        if fn in OVERHAUL_MODELS or fn == "sign_runoff.png":
+            e["licence"] = "Original work generated for NOEN visual overhaul v1 (project-owned)"
+        if kind == "models":
+            build = KIT_REPORT.get(os.path.splitext(fn)[0], {})
+            if build.get("blender") and build.get("sha256") == e["sha256"]:
+                e["method"] = f"procedural Blender {build['blender']}, background mode"
     else:
         e.update({"source": "", "licence": ""})
     return e
@@ -84,8 +96,8 @@ def reference_checks():
     for _, t in texts:
         for m in re.finditer(r'res://assets/runtime/[A-Za-z0-9_./-]+\.[a-z0-9]+', t):
             refs.add(m.group(0).replace("res://", "game/"))
-        for m in re.finditer(r'(?:\.place\(|\[)"([a-z0-9_]+)", Vector3', t):
-            refs.add("game/assets/runtime/models/%s.glb" % m.group(1))
+        for m in re.finditer(r'\.place\("([a-z0-9_]+)"|\["([a-z0-9_]+)", Vector3', t):
+            refs.add("game/assets/runtime/models/%s.glb" % (m.group(1) or m.group(2)))
         for m in re.finditer(r'KitBuilder\.scene\("([a-z0-9_]+)"\)', t):
             refs.add("game/assets/runtime/models/%s.glb" % m.group(1))
         for m in re.finditer(r'\.sign\("([a-z0-9_]+)"', t):

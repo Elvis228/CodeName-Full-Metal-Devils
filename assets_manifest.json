@@ -484,6 +484,16 @@
    "origin": "generated in this workspace"
   },
   {
+   "path": "game/assets/runtime/models/cable_tray.glb",
+   "kind": "models",
+   "bytes": 65448,
+   "sha256": "9c787b43427ae39111685dbc133bf4384bc2ce14da3bcd692d80ad3a4dea4a87",
+   "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
+   "origin": "generated in this workspace"
+  },
+  {
    "path": "game/assets/runtime/models/cables_span.glb",
    "kind": "models",
    "bytes": 30672,
@@ -491,6 +501,16 @@
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
    "method": "procedural Blender 5.3.1 bpy, background mode",
    "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "origin": "generated in this workspace"
+  },
+  {
+   "path": "game/assets/runtime/models/cafe_apron.glb",
+   "kind": "models",
+   "bytes": 24160,
+   "sha256": "35c1694003313a6c0a2c2a9bc8eb44d8760c177242aabad3f59be4fe9a7b29b9",
+   "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -511,6 +531,16 @@
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
    "method": "procedural Blender 5.3.1 bpy, background mode",
    "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "origin": "generated in this workspace"
+  },
+  {
+   "path": "game/assets/runtime/models/cafe_headwrap.glb",
+   "kind": "models",
+   "bytes": 39916,
+   "sha256": "93dd380bd52b130f8da61c5672d03a25ce12abfb3f4c1d067f9b8d333befcd7f",
+   "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -636,21 +666,21 @@
   {
    "path": "game/assets/runtime/models/facade_shop.glb",
    "kind": "models",
-   "bytes": 55028,
-   "sha256": "6b4174a07440b3c64af39ee760a904b484c782248d7b01c0e8bcde8060391f32",
+   "bytes": 66068,
+   "sha256": "346e50ac489d9df23c170ecc2c9c0fef75e983ce3a7a6adc929626a73261fae6",
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
-   "method": "procedural Blender 5.3.1 bpy, background mode",
-   "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
    "path": "game/assets/runtime/models/facade_window.glb",
    "kind": "models",
-   "bytes": 44036,
-   "sha256": "b11e9b50ce51c4077aef4e76ba4e35874015b36847d52ae4a0a09f939ba1c284",
+   "bytes": 61688,
+   "sha256": "6f734bd93dbce9ba84a7cf9adfd58027ea394b5763b71e07c5c9c1f7ef04ecfa",
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
-   "method": "procedural Blender 5.3.1 bpy, background mode",
-   "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -804,6 +834,16 @@
    "origin": "generated in this workspace"
   },
   {
+   "path": "game/assets/runtime/models/service_louver.glb",
+   "kind": "models",
+   "bytes": 64020,
+   "sha256": "62fc0d1f1d156648d1dc2fa8796b4b0b8acea2183ea997e56ba441fccd5ebda9",
+   "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
+   "origin": "generated in this workspace"
+  },
+  {
    "path": "game/assets/runtime/models/shelf_jars.glb",
    "kind": "models",
    "bytes": 112456,
@@ -826,11 +866,11 @@
   {
    "path": "game/assets/runtime/models/stall.glb",
    "kind": "models",
-   "bytes": 88952,
-   "sha256": "3cd6cf557e2f627a9bc4cba83f2ed04668d27a21f4dfcd18d2f3f6da8a6abcf9",
+   "bytes": 194548,
+   "sha256": "17e657af19fa5d0254955a67e319bb844d7930796d35cd4c670b87aab3d720cb",
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
-   "method": "procedural Blender 5.3.1 bpy, background mode",
-   "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -841,6 +881,16 @@
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
    "method": "procedural Blender 5.3.1 bpy, background mode",
    "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "origin": "generated in this workspace"
+  },
+  {
+   "path": "game/assets/runtime/models/storm_grate.glb",
+   "kind": "models",
+   "bytes": 36452,
+   "sha256": "da108c053b734768fd00230b3088cc1c2e8b120fe3b5c82536670bebd0e757b1",
+   "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -856,11 +906,11 @@
   {
    "path": "game/assets/runtime/models/terminal_wall.glb",
    "kind": "models",
-   "bytes": 52224,
-   "sha256": "764ff02d08f75036f23e26533f7d403395ac537bf6f08e65fd6bfec12374920c",
+   "bytes": 76312,
+   "sha256": "86d00e6c07f63f7c9844336d3fcc1e6418fe26eb4f0547333cacbca510436203",
    "source": "assets/source/blender/build_kit.py (+ kit_lib.py)",
-   "method": "procedural Blender 5.3.1 bpy, background mode",
-   "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "method": "procedural Blender 5.1.1, background mode",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {
@@ -1661,6 +1711,16 @@
    "source": "assets/source/textures/gen_textures.py",
    "method": "procedural (numpy/Pillow), deterministic seeds",
    "licence": "Original work generated for NOEN v0.1 (project-owned; no third-party content)",
+   "origin": "generated in this workspace"
+  },
+  {
+   "path": "game/assets/runtime/textures/sign_runoff.png",
+   "kind": "textures",
+   "bytes": 72152,
+   "sha256": "14c2cd5777d25072860b988f260c39cae2a251688f29e222c3fd02ec5570720c",
+   "source": "assets/source/textures/gen_textures.py",
+   "method": "procedural (numpy/Pillow), deterministic seeds",
+   "licence": "Original work generated for NOEN visual overhaul v1 (project-owned)",
    "origin": "generated in this workspace"
   },
   {

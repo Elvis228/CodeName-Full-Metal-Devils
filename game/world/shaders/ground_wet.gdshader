@@ -14,6 +14,7 @@ uniform vec4 tint : source_color = vec4(1.0);
 uniform float tile_m = 4.0;
 uniform float puddle_tile_m = 9.0;
 uniform float puddle_amount = 1.0;
+uniform float street_gutter = 0.0;
 uniform float normal_strength = 1.0;
 uniform float ripple_scale = 7.5;
 
@@ -31,6 +32,7 @@ float hash12(vec2 p) {
 
 // Expanding ring ripples from jittered cell centres; returns xz slope.
 vec2 ripples(vec2 p, float t) {
+	const float ring_half_width = 3.14 / 14.0;
 	vec2 acc = vec2(0.0);
 	vec2 cell = floor(p);
 	for (int j = -1; j <= 1; j++) {
@@ -40,11 +42,18 @@ vec2 ripples(vec2 p, float t) {
 			vec2 centre = c + vec2(hash12(c + 7.1), hash12(c + 3.7));
 			float phase = fract(t * (0.9 + h * 0.5) + h);
 			vec2 d = p - centre;
-			float r = length(d);
 			float ring = phase * 1.1;
+			float inner = max(ring - ring_half_width, 0.0);
+			float outer = ring + ring_half_width;
+			float distance_squared = dot(d, d);
+			// The smooth envelope is zero outside the annulus.
+			if (distance_squared <= inner * inner || distance_squared >= outer * outer) {
+				continue;
+			}
+			float r = sqrt(distance_squared);
 			float x = (r - ring) * 14.0;
-			float env = (1.0 - phase) * (1.0 - phase) * smoothstep(1.0, 0.0, abs(x) / 3.14);
-			acc += (r > 1e-3 ? d / r : vec2(0.0)) * cos(x) * env;
+			float env = (1.0 - phase) * (1.0 - phase) * (1.0 - smoothstep(0.0, 1.0, abs(x) / 3.14));
+			acc += d / max(r, 1e-3) * cos(x) * env * step(1e-3, r);
 		}
 	}
 	return acc;
@@ -55,19 +64,23 @@ void fragment() {
 	vec3 a = texture(albedo_tex, uv).rgb * tint.rgb;
 	vec3 orm = texture(orm_tex, uv).rgb;
 	vec3 tn = texture(normal_tex, uv).rgb * 2.0 - 1.0;
-	float pm = texture(puddle_tex, vec2(wpos.x, -wpos.z) / puddle_tile_m).r * puddle_amount;
+	float mask = texture(puddle_tex, vec2(wpos.x, -wpos.z) / puddle_tile_m).r;
+	float gutter = smoothstep(3.05, 3.95, abs(wpos.z)) * street_gutter;
+	float pm = mask * puddle_amount * mix(0.63, 1.18, gutter) + gutter * 0.075;
 	float wet = clamp(wetness, 0.0, 1.0);
 	float puddle = smoothstep(0.15, 0.55, pm) * wet;
 	float damp = wet * (0.75 + 0.25 * smoothstep(0.0, 0.3, pm));
 	a *= mix(1.0, 0.55, damp);
 	a = mix(a, a * 0.55 + vec3(0.004, 0.005, 0.006), puddle);
 	float rough = orm.g;
-	rough = mix(rough, rough * 0.45, damp);
-	rough = mix(rough, 0.03, puddle);
+	rough = mix(rough, rough * 0.62, damp);
+	rough = mix(rough, 0.065, puddle);
 	vec3 nw = normalize(vec3(tn.x * normal_strength, 1.0, tn.y * normal_strength));
-	nw = normalize(mix(nw, vec3(0.0, 1.0, 0.0), puddle * 0.97 + damp * 0.25));
-	if (rain_amount > 0.001) {
-		vec2 r = ripples(wpos.xz * ripple_scale, TIME * 1.3) * 0.12 * rain_amount * (0.1 + 0.9 * puddle);
+	nw = normalize(mix(nw, vec3(0.0, 1.0, 0.0), clamp(puddle * 0.92 + damp * 0.18, 0.0, 1.0)));
+	// Fine circular waves are only resolvable in near-camera standing water.
+	float ripple = rain_amount * smoothstep(0.08, 0.38, puddle) * (1.0 - smoothstep(9.0, 22.0, length(VERTEX)));
+	if (ripple > 0.001) {
+		vec2 r = ripples(wpos.xz * ripple_scale, TIME * 1.3) * 0.12 * ripple;
 		nw = normalize(nw + vec3(r.x, 0.0, r.y));
 	}
 	ALBEDO = a;

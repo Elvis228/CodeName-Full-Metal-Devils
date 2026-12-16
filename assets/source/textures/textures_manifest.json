@@ -81,5 +81,6 @@
  "game/assets/runtime/textures/sign_wave_logo.png": "8433d44152a09f96b91d175f9d05488a5d2d0c8462afc3de6295e660f4aa4ab6",
  "game/assets/runtime/textures/wood_stained_albedo.jpg": "68dd506e3b7cbf754935cbe2fcf3f4f9f1f385a39448967ad2170286749ebda5",
  "game/assets/runtime/textures/wood_stained_normal.png": "9bb950a0b32ef2d8768470d720f719dcb971973fe4f2da7d82f2cee95ada45b3",
- "game/assets/runtime/textures/wood_stained_orm.jpg": "ac72288f9d40165cf9db308add7d6a62bc41c1894cf42632c48c7145f1588028"
+ "game/assets/runtime/textures/wood_stained_orm.jpg": "ac72288f9d40165cf9db308add7d6a62bc41c1894cf42632c48c7145f1588028",
+ "game\\assets\\runtime\\textures\\sign_runoff.png": "14c2cd5777d25072860b988f260c39cae2a251688f29e222c3fd02ec5570720c"
 }

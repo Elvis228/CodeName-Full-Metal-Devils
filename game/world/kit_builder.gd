@@ -131,7 +131,7 @@ func box_mm(mn: Vector3, mx: Vector3, mat: String, collide: bool = true, parent:
 ## axis "x": wall runs along X at z=c, thickness t spans [c - t*(side<0?1:0) ...]. For simplicity the wall
 ## occupies [c - t/2, c + t/2]; skin_out faces +normal_sign side.
 ## openings: Array of [start_along, end_along, bottom, top] in world units along the wall axis.
-func wall(axis: String, c: float, a0: float, a1: float, y0: float, y1: float, t: float, mat_out: String, mat_in: String, out_sign: float, openings: Array = []) -> void:
+func wall(axis: String, c: float, a0: float, a1: float, y0: float, y1: float, t: float, mat_out: String, mat_in: String, out_sign: float, openings: Array = [], interior_layers: int = 1) -> void:
 	var cuts: Array = openings.duplicate()
 	cuts.sort_custom(func(p, q): return p[0] < q[0])
 	var segs: Array = []  # [a0, a1, y0, y1]
@@ -156,7 +156,9 @@ func wall(axis: String, c: float, a0: float, a1: float, y0: float, y1: float, t:
 			var m := mat_out if skin == 0 else mat_in
 			var center := Vector3(mid_a, mid_y, c + off) if axis == "x" else Vector3(c + off, mid_y, mid_a)
 			var size := Vector3(la, h, t * 0.5) if axis == "x" else Vector3(t * 0.5, h, la)
-			box(center, size, m, false)
+			var mesh := box(center, size, m, false)
+			if skin != 0:
+				mesh.layers = interior_layers
 		var cc := Vector3(mid_a, mid_y, c) if axis == "x" else Vector3(c, mid_y, mid_a)
 		var cz := Vector3(la, h, t) if axis == "x" else Vector3(t, h, la)
 		collider(cc, cz)

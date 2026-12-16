@@ -34,10 +34,22 @@
   "sha256": "d2dcdd3d3bb713d715b4f7ce1b21775a89c20ef8d3d0dda861f663c5808f495a",
   "bytes": 65356
  },
+ "cable_tray": {
+  "tris": 1972,
+  "sha256": "9c787b43427ae39111685dbc133bf4384bc2ce14da3bcd692d80ad3a4dea4a87",
+  "bytes": 65448,
+  "blender": "5.1.1"
+ },
  "cables_span": {
   "tris": 930,
   "sha256": "b97b4501c717c1cf2d05b0491a86dcf11444767c7d28e81c603d4209cdc0d8b5",
   "bytes": 30672
+ },
+ "cafe_apron": {
+  "tris": 792,
+  "sha256": "35c1694003313a6c0a2c2a9bc8eb44d8760c177242aabad3f59be4fe9a7b29b9",
+  "bytes": 24160,
+  "blender": "5.1.1"
  },
  "cafe_chair": {
   "tris": 972,
@@ -48,6 +60,12 @@
   "tris": 680,
   "sha256": "043b3036c82866e4d91aed919892cfff3f26fe3ed6e9c6ca0bf1b220afc45c55",
   "bytes": 28076
+ },
+ "cafe_headwrap": {
+  "tris": 1620,
+  "sha256": "93dd380bd52b130f8da61c5672d03a25ce12abfb3f4c1d067f9b8d333befcd7f",
+  "bytes": 39916,
+  "blender": "5.1.1"
  },
  "cafe_table": {
   "tris": 496,
@@ -110,14 +128,16 @@
   "bytes": 25448
  },
  "facade_shop": {
-  "tris": 1548,
-  "sha256": "6b4174a07440b3c64af39ee760a904b484c782248d7b01c0e8bcde8060391f32",
-  "bytes": 55028
+  "tris": 1872,
+  "sha256": "346e50ac489d9df23c170ecc2c9c0fef75e983ce3a7a6adc929626a73261fae6",
+  "bytes": 66068,
+  "blender": "5.1.1"
  },
  "facade_window": {
-  "tris": 1088,
-  "sha256": "b11e9b50ce51c4077aef4e76ba4e35874015b36847d52ae4a0a09f939ba1c284",
-  "bytes": 44036
+  "tris": 1628,
+  "sha256": "6f734bd93dbce9ba84a7cf9adfd58027ea394b5763b71e07c5c9c1f7ef04ecfa",
+  "bytes": 61688,
+  "blender": "5.1.1"
  },
  "fence_panel": {
   "tris": 564,
@@ -194,6 +214,12 @@
   "sha256": "5ca1bc28d2df2f4ce3f35dfe14f95ba97cee58af582a4f26ed3ff45a59ce508f",
   "bytes": 9464
  },
+ "service_louver": {
+  "tris": 1852,
+  "sha256": "62fc0d1f1d156648d1dc2fa8796b4b0b8acea2183ea997e56ba441fccd5ebda9",
+  "bytes": 64020,
+  "blender": "5.1.1"
+ },
  "shelf_jars": {
   "tris": 3304,
   "sha256": "a7079d93cb8e5e565f51e9245923e726e9970faef1c918ec6c03fed09d09453c",
@@ -205,14 +231,21 @@
   "bytes": 48060
  },
  "stall": {
-  "tris": 3324,
-  "sha256": "3cd6cf557e2f627a9bc4cba83f2ed04668d27a21f4dfcd18d2f3f6da8a6abcf9",
-  "bytes": 88952
+  "tris": 7200,
+  "sha256": "17e657af19fa5d0254955a67e319bb844d7930796d35cd4c670b87aab3d720cb",
+  "bytes": 194548,
+  "blender": "5.1.1"
  },
  "stool": {
   "tris": 424,
   "sha256": "b5cf05dbe31df683d738ff13471daff6e5cf178b0994cee0a8ee78d615073f25",
   "bytes": 14956
+ },
+ "storm_grate": {
+  "tris": 1060,
+  "sha256": "da108c053b734768fd00230b3088cc1c2e8b120fe3b5c82536670bebd0e757b1",
+  "bytes": 36452,
+  "blender": "5.1.1"
  },
  "streetlamp": {
   "tris": 372,
@@ -220,9 +253,10 @@
   "bytes": 12748
  },
  "terminal_wall": {
-  "tris": 1464,
-  "sha256": "764ff02d08f75036f23e26533f7d403395ac537bf6f08e65fd6bfec12374920c",
-  "bytes": 52224
+  "tris": 2084,
+  "sha256": "86d00e6c07f63f7c9844336d3fcc1e6418fe26eb4f0547333cacbca510436203",
+  "bytes": 76312,
+  "blender": "5.1.1"
  },
  "utility_box": {
   "tris": 376,

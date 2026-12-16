@@ -86,7 +86,7 @@ func _sphere(parent: Node3D, r: float, pos: Vector3, scl: Vector3, mat: String) 
 	return mi
 
 
-func _accessory(acc: String, _k: KitBuilder) -> void:
+func _accessory(acc: String, k: KitBuilder) -> void:
 	var head: Node3D = bones.get("Head")
 	var torso: Node3D = bones.get("Torso")
 	var hips: Node3D = bones.get("Hips")
@@ -95,13 +95,12 @@ func _accessory(acc: String, _k: KitBuilder) -> void:
 			_cyl(head, 0.104, 0.07, Vector3(0, 0.185, 0.0), "cloth_black")
 			_box(head, Vector3(0.17, 0.012, 0.1), Vector3(0, 0.155, 0.12), "cloth_black", Vector3(-8, 0, 0))
 		"headwrap":
-			_sphere(head, 0.1, Vector3(0, 0.19, -0.015), Vector3(1.08, 0.85, 1.12), "cloth_teal")
-			_box(head, Vector3(0.21, 0.04, 0.2), Vector3(0, 0.13, -0.01), "cloth_teal")
+			k.place("cafe_headwrap", Vector3.ZERO, 0.0, {"M_fabric": "cloth_teal", "M_binding": "cloth_olive"}, head)
 		"earrings":
 			for s in [-1.0, 1.0]:
 				_sphere(head, 0.012, Vector3(s * 0.095, 0.07, -0.005), Vector3.ONE, "bronze")
 		"apron":
-			_box(hips, Vector3(0.36, 0.62, 0.015), Vector3(0, 0.05, 0.13), "cloth_apron")
+			k.place("cafe_apron", Vector3.ZERO, 0.0, {"M_apron": "cloth_apron", "M_binding": "cloth_ochre"}, hips)
 		"hivis":
 			_box(torso, Vector3(0.45, 0.44, 0.25), Vector3(0, 0.3, 0.0), "hivis")
 			_box(torso, Vector3(0.452, 0.04, 0.252), Vector3(0, 0.22, 0.0), "chrome")

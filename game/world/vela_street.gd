@@ -9,6 +9,7 @@ signal built
 const SOUTH := -1
 const NORTH := 1
 const ENTITIES_PATH := "res://data/levels/vela_street.json"
+const FacadeBatch := preload("res://world/facade_batch.gd")
 
 var k: KitBuilder
 var markers: Dictionary = {}
@@ -58,6 +59,8 @@ func _ground() -> void:
 	k.box(Vector3(35, -0.04, 5.0), Vector3(118, 0.32, 2.0), "ground:pavement")
 	for s in [-1.0, 1.0]:
 		k.box(Vector3(35, 0.0, s * 4.03), Vector3(118, 0.24, 0.12), "concrete_dark", false)
+	for inlet: Vector2 in [Vector2(8.9, -3.78), Vector2(23.7, -3.78), Vector2(31.4, 3.78), Vector2(49.2, -3.78), Vector2(61.5, 3.78)]:
+		k.place("storm_grate", Vector3(inlet.x, 0.002, inlet.y))
 	# Yard + side passage + interiors
 	k.box(Vector3(73, -0.04, 1.75), Vector3(18, 0.32, 15.5), "ground:pavement")
 	# Distant ground for view areas
@@ -67,6 +70,9 @@ func _ground() -> void:
 # --------------------------------------------------------------------------------------- buildings
 ## Generic street building: modules along the facade line, a mass box behind, parapet and roof clutter.
 func _building(x0: float, x1: float, side: int, floors: int, ground: Array, upper: Array, wall_mat: String, extra: Dictionary = {}) -> void:
+	var facade := Node3D.new()
+	facade.name = "Facade_%d_%d" % [side, int(x0)]
+	k.props.add_child(facade)
 	var z := 6.0 * side if not extra.has("z") else float(extra["z"])
 	var rot := 0.0 if side == SOUTH else 180.0
 	var depth := float(extra.get("depth", 10.0))
@@ -78,28 +84,32 @@ func _building(x0: float, x1: float, side: int, floors: int, ground: Array, uppe
 	var h := 3.6 + 3.2 * (floors - 1)
 	for i in n:
 		var x := x0 + 2.0 + 4.0 * i
-		var xi := x if side == SOUTH else x
 		var g: String = ground[i % ground.size()]
 		if g != "":
 			var gov := ov.duplicate()
 			gov["M_inner"] = "plaster_warm"
 			gov["M_fabric"] = extra.get("fabric", "canvas_red")
 			if g == "facade_plain":
-				k.place(g, Vector3(xi, 0, z), rot, gov, null, Vector3(1, 3.6 / 3.2, 1))
+				k.place(g, Vector3(x, 0, z), rot, gov, facade, Vector3(1, 3.6 / 3.2, 1))
 			else:
-				k.place(g, Vector3(xi, 0, z), rot, gov)
+				k.place(g, Vector3(x, 0, z), rot, gov, facade)
 				if g == "facade_shop":
-					k.omni(Vector3(xi, 2.3, z + side * 0.8), Color(1.0, 0.72, 0.45), 2.2, 6.0)
+					k.omni(Vector3(x, 2.3, z + side * 0.8), Color(1.0, 0.72, 0.45), 2.2, 6.0)
 		for f in range(1, floors):
 			var u: String = upper[(i + f) % upper.size()]
 			var uov := ov.duplicate()
 			uov["M_curtain"] = "window_lit" if k.rng.randf() < 0.35 else ("window_lit_cool" if k.rng.randf() < 0.15 else "window_dark")
-			k.place(u, Vector3(xi, 3.6 + 3.2 * (f - 1), z), rot, uov)
-		k.place("parapet", Vector3(xi, h, z), rot, ov)
-	# Mass behind the facade (hidden front face), roof and side walls.
-	var zc := z + side * (0.28 + depth * 0.5)
-	k.box(Vector3((x0 + x1) * 0.5, h * 0.5, zc), Vector3(x1 - x0, h, depth), wall_mat, false)
-	k.box(Vector3((x0 + x1) * 0.5, h + 0.4, zc), Vector3(x1 - x0 - 0.1, 0.8, depth - 0.1), "concrete_dark", false)
+			k.place(u, Vector3(x, 3.6 + 3.2 * (f - 1), z), rot, uov, facade)
+		k.place("parapet", Vector3(x, h, z), rot, ov, facade)
+	# Keep the backing mass behind the shop shelves and window curtains.
+	var setback := 1.72
+	var mass_depth := depth + 0.28 - setback
+	var zc := z + side * (setback + mass_depth * 0.5)
+	var backing_center := Vector3((x0 + x1) * 0.5, h * 0.5, zc)
+	var backing_size := Vector3(x1 - x0, h, mass_depth)
+	k.box(backing_center, backing_size, wall_mat, false, facade)
+	k.box(Vector3((x0 + x1) * 0.5, h + 0.4, zc), Vector3(x1 - x0 - 0.1, 0.8, mass_depth - 0.1), "concrete_dark", false, facade)
+	FacadeBatch.bake(facade)
 	# Facade collision proxy (player cannot enter shop recesses).
 	k.collider(Vector3((x0 + x1) * 0.5, h * 0.5, z + (-0.15 if side == SOUTH else 0.15)), Vector3(x1 - x0, h, 0.3))
 	# Roof clutter (deterministic)
@@ -114,7 +124,7 @@ func _south_side() -> void:
 	_building(-24, -12, SOUTH, 3, ["facade_shop", "facade_plain"], ["facade_window", "facade_cladding"], "concrete_slate")
 	_building(-12, 0, SOUTH, 4, ["facade_plain", "facade_shop"], ["facade_window"], "concrete_ochre")
 	_building(0, 8, SOUTH, 3, ["facade_shop", "facade_plain"], ["facade_window", "facade_window", "facade_plain"], "concrete_rust", {"roof_items": 3})
-	_building(8, 16, SOUTH, 2, ["facade_shop", "facade_shop"], ["facade_cladding"], "concrete_teal", {"clad": "corrugated_blue", "fabric": "canvas_teal"})
+	_building(8, 16, SOUTH, 2, ["facade_shop", "facade_shop"], ["service_louver", "facade_cladding"], "concrete_teal", {"clad": "corrugated_blue", "fabric": "canvas_teal"})
 	_building(28, 36, SOUTH, 4, ["facade_shop", "facade_shop"], ["facade_window", "facade_plain"], "concrete_ochre", {"roof_items": 3})
 	_building(38, 50, SOUTH, 3, ["facade_shop", "facade_plain", "facade_shop"], ["facade_window", "facade_cladding", "facade_window"], "concrete_slate", {"fabric": "canvas_teal"})
 	_building(50, 62, SOUTH, 5, ["facade_plain", "facade_plain", "facade_shop"], ["facade_window", "facade_window", "facade_plain"], "concrete_rust", {"roof_items": 3})
@@ -136,7 +146,7 @@ func _north_side() -> void:
 	_building(-24, -12, NORTH, 4, ["facade_plain", "facade_shop"], ["facade_window", "facade_plain"], "concrete_rust")
 	_building(-12, 0, NORTH, 3, ["facade_shop", "facade_plain"], ["facade_cladding", "facade_window"], "concrete_teal")
 	_building(0, 12, NORTH, 3, ["facade_shop", "facade_plain", "facade_shop"], ["facade_window", "facade_window", "facade_cladding"], "concrete_teal", {"fabric": "canvas_teal"})
-	_building(12, 24, NORTH, 2, ["facade_shop", "facade_shop", "facade_shop"], ["facade_cladding"], "concrete_slate", {"clad": "corrugated_grey"})
+	_building(12, 24, NORTH, 2, ["facade_shop", "facade_shop", "facade_shop"], ["facade_cladding", "service_louver", "service_louver"], "concrete_slate", {"clad": "corrugated_grey"})
 	_building(24, 36, NORTH, 3, ["facade_plain", "facade_shop", "facade_plain"], ["facade_window", "facade_plain", "facade_window"], "concrete_ochre", {"roof_items": 3})
 	_building(36, 48, NORTH, 3, ["facade_plain", "facade_plain", "facade_shop"], ["facade_window", "facade_cladding"], "concrete_slate")
 	_building(48, 56, NORTH, 4, ["facade_shop", "facade_plain"], ["facade_window", "facade_window", "facade_plain"], "concrete_rust")
@@ -151,69 +161,84 @@ func _north_side() -> void:
 func _cafe() -> void:
 	var z0 := -6.0
 	var zb := -15.0
+	var inside := LightingRig.CAFE_INTERIOR_LAYER
 	# Front wall with two windows and the door; skins: outer slate, inner warm plaster.
 	k.wall("x", z0 - 0.15, 16.0, 28.0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", 1.0,
-		[[16.6, 20.7, 0.7, 2.7], [21.4, 22.6, 0.0, 2.2], [23.3, 27.4, 0.7, 2.7]])
-	k.wall("x", zb - 0.15, 16.0, 28.0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", -1.0)
-	k.wall("z", 16.15, zb - 0.3, z0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", -1.0)
-	k.wall("z", 27.85, zb - 0.3, z0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", 1.0)
+		[[16.6, 20.7, 0.7, 2.7], [21.4, 22.6, 0.0, 2.2], [23.3, 27.4, 0.7, 2.7]], inside)
+	k.wall("x", zb - 0.15, 16.0, 28.0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", -1.0, [], inside)
+	k.wall("z", 16.15, zb - 0.3, z0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", -1.0, [], inside)
+	k.wall("z", 27.85, zb - 0.3, z0, 0.0, 3.6, 0.3, "concrete_slate", "plaster_warm", 1.0, [], inside)
 	k.place("window_frame_wide", Vector3(18.65, 0.7, z0), 0, {"M_frame": "metal_dark", "M_glass": "glass_clear", "M_trim": "concrete_dark"})
 	k.place("window_frame_wide", Vector3(25.35, 0.7, z0), 0, {"M_frame": "metal_dark", "M_glass": "glass_clear", "M_trim": "concrete_dark"})
 	k.place("door_frame", Vector3(22.0, 0, z0), 0, {"M_frame": "wood_dark"})
 	# Floor, ceiling
-	k.box_mm(Vector3(16.3, -0.1, zb), Vector3(27.7, 0.12, z0 - 0.3), "floor_tiles")
-	k.box_mm(Vector3(16.0, 3.4, zb - 0.3), Vector3(28.0, 3.6, z0), "plaster_dim")
+	k.box_mm(Vector3(16.3, -0.1, zb), Vector3(27.7, 0.12, z0 - 0.3), "floor_tiles").layers = inside
+	k.box_mm(Vector3(16.0, 3.4, zb - 0.3), Vector3(28.0, 3.6, z0), "plaster_dim").layers = inside
 	# Upper floors + mass
 	for f in 2:
 		for i in 3:
 			k.place("facade_window", Vector3(18.0 + 4.0 * i, 3.6 + 3.2 * f, z0), 0, {"M_wall": "concrete_slate", "M_curtain": "window_lit" if (i + f) % 2 == 0 else "window_dark"})
 	for i in 3:
 		k.place("parapet", Vector3(18.0 + 4.0 * i, 10.0, z0), 0, {"M_wall": "concrete_slate"})
-	k.box(Vector3(22, 6.8, -10.8), Vector3(12, 6.4, 9.0), "concrete_slate", false)
+	k.box(Vector3(22, 6.8, -11.05), Vector3(12, 6.4, 8.5), "concrete_slate", false)
 	k.place("water_tank", Vector3(19.5, 10.0, -11.0), 0)
 	k.place("ac_unit", Vector3(25.5, 5.2, z0 - 0.0), 0)
 	# Sign + awnings + entrance lamp
 	k.sign("bluenight", Vector2(3.4, 0.85), Vector3(22.0, 3.0, z0 + 0.06), 0, 2.4)
 	k.place("awning", Vector3(18.65, 3.05, z0), 0, {"M_fabric": "canvas_teal"})
 	k.place("awning", Vector3(25.35, 3.05, z0), 0, {"M_fabric": "canvas_teal"})
+	for x in [18.65, 25.35]:
+		k.box(Vector3(x, 0.62, z0 + 0.035), Vector3(4.24, 0.14, 0.16), "civic_stone", false)
+		k.box(Vector3(x, 0.23, z0 + 0.018), Vector3(4.24, 0.31, 0.06), "brick_dark", false)
 	k.sign("notice_clinic", Vector2(0.42, 0.56), Vector3(21.0, 1.5, z0 + 0.02), -3)
 	k.sign("notice_cat", Vector2(0.42, 0.56), Vector3(23.0, 1.45, z0 + 0.02), 2)
 	k.omni(Vector3(22.0, 2.6, z0 + 0.7), Color(1.0, 0.7, 0.42), 1.6, 5.0)
 	# --- Interior dressing
+	var interior := Node3D.new()
+	interior.name = "CafeInterior"
+	k.props.add_child(interior)
 	var warm := Color(1.0, 0.68, 0.4)
-	k.place("cafe_counter", Vector3(23.5, 0.12, -11.2), 0)
+	k.place("cafe_counter", Vector3(23.5, 0.12, -11.2), 0, {}, interior)
 	k.collider(Vector3(23.5, 0.55, -11.55), Vector3(4.1, 1.1, 0.75))
 	k.collider(Vector3(25.2, 0.55, -12.4), Vector3(0.7, 1.1, 2.2))
-	k.place("brewing_station", Vector3(23.2, 0.12, -14.4), 0)
+	k.place("brewing_station", Vector3(23.2, 0.12, -14.4), 0, {}, interior)
 	k.collider(Vector3(23.2, 0.6, -14.7), Vector3(2.4, 1.2, 0.6))
-	k.place("shelf_jars", Vector3(23.2, 1.75, zb), 0)
-	k.sign("menu", Vector2(0.9, 1.35), Vector3(19.9, 1.85, zb + 0.02), 0, 0.5)
+	k.place("shelf_jars", Vector3(23.2, 1.75, zb), 0, {}, interior)
+	k.sign("menu", Vector2(0.9, 1.35), Vector3(19.9, 1.85, zb + 0.02), 0, 0.5, interior)
 	for i in 4:
-		k.place("stool", Vector3(22.0 + 0.8 * i, 0.12, -10.65), 0)
+		k.place("stool", Vector3(22.0 + 0.8 * i, 0.12, -10.65), 0, {}, interior)
 	for i in 3:
 		var bz := -8.3 - 2.3 * i
-		k.place("booth_bench", Vector3(16.3, 0.12, bz), 90)
-		k.place("cafe_table", Vector3(17.55, 0.12, bz), 0)
+		k.place("booth_bench", Vector3(16.3, 0.12, bz), 90, {}, interior)
+		k.place("cafe_table", Vector3(17.55, 0.12, bz), 0, {}, interior)
 		k.collider(Vector3(16.6, 0.5, bz), Vector3(0.6, 1.0, 1.8))
 		k.collider(Vector3(17.55, 0.4, bz), Vector3(0.7, 0.8, 0.7))
 	for p: Vector3 in [Vector3(20.6, 0.12, -8.6), Vector3(20.8, 0.12, -12.6)]:
-		k.place("cafe_table", p, 0)
-		k.place("cafe_chair", p + Vector3(-0.65, 0, 0), 90)
-		k.place("cafe_chair", p + Vector3(0.65, 0, 0), -90)
+		k.place("cafe_table", p, 0, {}, interior)
+		k.place("cafe_chair", p + Vector3(-0.65, 0, 0), 90, {}, interior)
+		k.place("cafe_chair", p + Vector3(0.65, 0, 0), -90, {}, interior)
 		k.collider(p + Vector3(0, 0.4, 0), Vector3(1.9, 0.8, 0.8))
-	k.sign("dive_booth", Vector2(1.3, 0.32), Vector3(18.3, 2.35, -13.77), 0, 1.6)
-	k.place("repair_bench", Vector3(27.1, 0.12, -8.2), -90)
+	k.sign("dive_booth", Vector2(1.3, 0.32), Vector3(18.3, 2.35, -13.77), 0, 1.6, interior)
+	k.place("repair_bench", Vector3(27.1, 0.12, -8.2), -90, {}, interior)
 	k.collider(Vector3(27.3, 0.45, -8.2), Vector3(0.65, 0.9, 1.6))
 	# Back door (kitchen, closed)
-	k.place("door_leaf_steel", Vector3(26.4, 0.12, zb + 0.02), 180, {"M_door": "wood_dark"})
+	k.place("door_leaf_steel", Vector3(26.4, 0.12, zb + 0.02), 180, {"M_door": "wood_dark"}, interior)
 	# Pendant lamps + practical lights
 	for p: Vector3 in [Vector3(22.4, 3.4, -11.0), Vector3(24.2, 3.4, -11.0), Vector3(20.7, 3.4, -8.6), Vector3(20.8, 3.4, -12.6), Vector3(17.6, 3.4, -10.6)]:
-		k.place("pendant_lamp", p, 0, {"M_shade": "enamel_green"})
-	k.omni(Vector3(23.3, 2.45, -11.2), warm, 2.2, 6.5, true, 0.15)
-	k.omni(Vector3(20.7, 2.45, -9.5), warm, 1.6, 6.0, true, 0.15)
+		k.place("pendant_lamp", p, 0, {"M_shade": "enamel_green"}, interior)
+	# Use the atlas filter for these overlapping pools at the cafe threshold.
+	k.omni(Vector3(23.3, 2.45, -11.2), warm, 2.2, 6.5, true, 0.0)
+	k.omni(Vector3(20.7, 2.45, -9.5), warm, 1.6, 6.0, true, 0.0)
 	k.omni(Vector3(17.8, 2.45, -12.0), warm, 1.1, 5.0, false)
 	k.omni(Vector3(23.2, 1.8, -14.3), Color(1.0, 0.75, 0.5), 0.6, 3.0)
 	k.omni(Vector3(18.3, 1.3, -14.0), Color(0.35, 0.85, 0.8), 0.5, 2.5)
+	# Low painted wall lining and a timber rail behind the seating.
+	k.box(Vector3(22.0, 0.63, -15.00), Vector3(11.4, 1.0, 0.036), "cafe_dado", false, interior)
+	k.box(Vector3(22.0, 1.13, -14.97), Vector3(11.4, 0.06, 0.057), "wood_dark", false, interior)
+	k.box(Vector3(16.31, 0.63, -10.59), Vector3(0.035, 1.0, 8.56), "cafe_dado", false, interior)
+	k.box(Vector3(16.34, 1.13, -10.59), Vector3(0.057, 0.06, 8.56), "wood_dark", false, interior)
+	for mesh: MeshInstance3D in interior.find_children("*", "MeshInstance3D", true, false):
+		mesh.layers = inside
 
 
 # ----------------------------------------------------------------------------------------- annex
@@ -234,6 +259,10 @@ func _annex() -> void:
 	k.sign("annex", Vector2(2.2, 0.82), Vector3(69.82, 3.0, 2.0), -90, 0.0)
 	k.place("pipe_bundle", Vector3(70.0, 3.9, 0.0), -90, {"M_pipe": "metal_yellow"})
 	k.place("ac_unit", Vector3(69.98, 3.2, -5.0), -90)
+	k.box(Vector3(69.89, 4.33, 0.0), Vector3(0.23, 0.27, 12.0), "housing_grey", false)
+	k.box(Vector3(69.98, 0.57, 4.95), Vector3(0.067, 1.14, 2.1), "brick_dark", false)
+	k.box(Vector3(69.95, 1.15, 4.95), Vector3(0.11, 0.07, 2.1), "concrete_dark", false)
+	k.sign("runoff", Vector2(0.56, 0.31), Vector3(69.954, 1.42, 4.75), -90)
 	# Floodlight over the yard: a networked entity (light.yard_flood, data/levels/vela_street.json).
 	# Bulkhead lamp over the front door / WaveOS A-01 (keeps the social-route approach readable).
 	var bulk := k.box(Vector3(69.82, 2.62, 2.0), Vector3(0.12, 0.14, 0.32), "window_lit", false)
@@ -254,7 +283,12 @@ func _annex() -> void:
 	k.collider(Vector3(72.4, 1.1, 4.7), Vector3(2.8, 2.2, 1.8))
 	k.place("barrel", Vector3(71.6, 0.16, 4.3))
 	k.place("gas_bottle", Vector3(72.6, 0.91, 4.4))
-	k.box_mm(Vector3(70.5, 3.8, -0.3), Vector3(81.5, 3.85, 0.3), "metal_dark", false)
+	for x in [71.5, 74.5, 77.5, 80.5]:
+		k.place("cable_tray", Vector3(x, 3.82, 0.0))
+	for z in [-4.9, -2.45, 0.0, 2.45, 4.9]:
+		k.box(Vector3(81.66, 2.35, z), Vector3(0.12, 4.0, 0.12), "concrete_slate", false)
+	for x in [72.3, 75.2, 78.1, 80.9]:
+		k.box(Vector3(x, 4.18, 0.0), Vector3(0.19, 0.20, 11.35), "concrete_dark", false)
 	for x in [72.5, 76.0, 79.5]:
 		k.box(Vector3(x, 4.1, -2.5), Vector3(1.3, 0.06, 0.12), "led_off", false)
 		var tube := k.box(Vector3(x, 4.06, -2.5), Vector3(1.2, 0.03, 0.06), "window_lit_cool", false)
@@ -262,9 +296,9 @@ func _annex() -> void:
 		k.box(Vector3(x, 4.1, 2.5), Vector3(1.3, 0.06, 0.12), "led_off", false)
 		var tube2 := k.box(Vector3(x, 4.06, 2.5), Vector3(1.2, 0.03, 0.06), "window_lit_cool", false)
 		tube2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	k.omni(Vector3(76.0, 3.2, 0.0), Color(0.95, 0.94, 0.9), 2.6, 10.0, true, 0.3)
-	k.omni(Vector3(72.5, 3.4, -2.5), Color(0.9, 0.93, 0.98), 1.2, 6.5)
-	k.omni(Vector3(79.5, 3.4, 2.5), Color(0.9, 0.93, 0.98), 1.0, 6.0)
+	k.omni(Vector3(76.0, 3.92, -2.5), Color(0.94, 0.94, 0.89), 2.35, 8.8, true, 0.23)
+	k.omni(Vector3(72.5, 3.89, 2.5), Color(0.86, 0.91, 0.98), 1.35, 6.5)
+	k.omni(Vector3(79.5, 3.89, 2.5), Color(0.91, 0.94, 1.0), 1.6, 7.0)
 	k.omni(Vector3(79.0, 1.4, 0.0), Color(0.3, 0.9, 0.5), 0.35, 2.5)
 	_annex_dressing()
 	# Hazard floor stripes around the cabinet
