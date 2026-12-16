@@ -131,7 +131,8 @@ func _draw_daemon(p: Player, cam: Camera3D) -> void:
 			# The label sits under the upload ring (radius s * 1.25), so the ring never crosses it.
 			var lp := sp + Vector2(-s, s * 1.25 + 22.0)
 			if p.upload.is_empty():
-				_text(lp, "%s · [R] upload" % name, 15, C_DAEMON)
+				var nxt := d.daemons[posmod(d.daemons.find(d.selected) + 1, d.daemons.size())] if d.daemons.size() > 1 else ""
+				_text(lp, "%s · [R] upload%s" % [name, ("   [T] → " + d.daemon_name(nxt)) if nxt != "" else ""], 15, C_DAEMON)
 			else:
 				var f := clampf(float(p.upload.t) / maxf(float(p.upload.need), 0.01), 0.0, 1.0)
 				draw_arc(sp, s * 1.25, -PI * 0.5, -PI * 0.5 + TAU * f, 48, C_DAEMON, 3.0, true)

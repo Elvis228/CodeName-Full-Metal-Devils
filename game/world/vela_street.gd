@@ -121,15 +121,18 @@ func _south_side() -> void:
 	_building(62, 70, SOUTH, 2, ["facade_plain", "facade_plain"], ["facade_cladding"], "concrete_slate", {"clad": "corrugated_grey"})
 	# Alley gap x36..38: blocked a few metres in, dressed.
 	k.box_mm(Vector3(36, 0, -16.5), Vector3(38, 6, -16.2), "concrete_dark")
-	k.place("fence_panel", Vector3(36.0, 0, -9.0), 90, {})
-	k.collider_see(Vector3(37, 1.1, -9.0), Vector3(2.0, 2.2, 0.2))
+	k.place("fence_panel", Vector3(36.0, 0, -9.0), 0, {}, null, Vector3(0.8, 1, 1))  # across the 2 m alley (was along its wall)
+	k.collider_bound(Vector3(37, 1.25, -9.0), Vector3(2.0, 2.5, 0.2), true)  # boundary: razor wire, never climbed
+	k.razor_wire(Vector3(36.0, 2.3, -9.0), Vector3(38.0, 2.3, -9.0))
 	k.place("barrel", Vector3(36.6, 0, -8.0))
 	k.place("crate", Vector3(37.4, 0, -7.4), 20)
 	k.place("crate", Vector3(37.3, 0.32, -7.5), 35)
+	for c: Array in [["barrel", Vector3(36.6, 0, -8.0), 0.0], ["crate", Vector3(37.4, 0, -7.4), 20.0], ["crate", Vector3(37.3, 0.32, -7.5), 35.0]]:
+		_prop_collider(c[0], c[1], c[2])
 	k.box_mm(Vector3(36, 0, -16.5), Vector3(36.05, 9, -6.0), "concrete_dark", false)
 	k.box_mm(Vector3(37.95, 0, -16.5), Vector3(38, 9, -6.0), "concrete_dark", false)
-	k.collider(Vector3(36.0, 2, -11), Vector3(0.1, 4, 10))
-	k.collider(Vector3(38.0, 2, -11), Vector3(0.1, 4, 10))
+	k.collider_bound(Vector3(36.0, 4.5, -11), Vector3(0.1, 9, 10))
+	k.collider_bound(Vector3(38.0, 4.5, -11), Vector3(0.1, 9, 10))
 
 
 func _north_side() -> void:
@@ -227,6 +230,10 @@ func _annex() -> void:
 	k.box_mm(Vector3(70.3, -0.1, -5.7), Vector3(81.7, 0.12, 5.7), "epoxy_floor")
 	k.box_mm(Vector3(70.0, h - 0.15, -6.0), Vector3(82.0, h, 6.0), "concrete_dark")
 	k.box_mm(Vector3(69.8, h, -6.2), Vector3(82.2, h + 0.5, 6.2), "concrete_dark", false)
+	# The roof is a boundary (beyond it is off the map): solid, never an edge, razor wire on the open sides.
+	k.collider_bound(Vector3(76.0, h + 0.25, 0.0), Vector3(12.4, 0.5, 12.4))
+	k.razor_wire(Vector3(69.95, h + 0.5, -6.1), Vector3(69.95, h + 0.5, 6.1), 0.16)
+	k.razor_wire(Vector3(69.9, h + 0.5, 6.05), Vector3(82.1, h + 0.5, 6.05), 0.16)
 	k.place("roller_door", Vector3(70.0, 0.0, -2.1), -90, {"M_shutter": "shutter", "M_trim": "metal_dark"})
 	k.collider(Vector3(70.0, 1.75, -2.1), Vector3(0.3, 3.5, 5.0))
 	k.place("door_frame", Vector3(70.0, 0.0, 2.0), -90, {"M_frame": "metal_yellow"})
@@ -287,7 +294,9 @@ func _annex() -> void:
 	k.place("fence_panel", Vector3(64.1, 0.12, 1.5), -170, {}, null, Vector3(0.8, 1, 1))
 	k.sign("annex", Vector2(1.2, 0.45), Vector3(63.92, 1.6, -2.0), -90)
 	# Side passage east closure
-	k.box_mm(Vector3(81.7, 0, 6.0), Vector3(82.0, 4.0, 9.5), "concrete_slate")
+	k.box_mm(Vector3(81.7, 0, 6.0), Vector3(82.0, 4.0, 9.5), "concrete_slate", false)
+	k.collider_bound(Vector3(81.85, 2.2, 7.75), Vector3(0.3, 4.4, 3.5))
+	k.razor_wire(Vector3(81.85, 4.0, 6.0), Vector3(81.85, 4.0, 9.5))
 	# Yard clutter (cover for stealth play)
 	k.place("barrel", Vector3(66.0, 0.12, -4.8))
 	k.place("barrel", Vector3(66.7, 0.12, -5.2))
@@ -353,23 +362,25 @@ func _walkway() -> void:
 	k.place("stairs_steel", Vector3(36.0, 0.12, 5.3), -90, {"M_grate": "metal_dark", "M_rail": "metal_yellow"})
 	var ramp_len := sqrt(5.4 * 5.4 + 3.6 * 3.6)
 	k.collider(Vector3(38.7, 1.8 + 0.12 - 0.1, 5.3), Vector3(ramp_len, 0.2, 1.2), Vector3(0, 0, rad_to_deg(atan2(3.6, 5.4))))
-	k.collider_see(Vector3(38.7, 2.4, 4.6), Vector3(5.6, 4.8, 0.1))
+	# Handrail on the street side, following the slope at the visible rail height (1.0 m over the treads).
+	k.collider_see(Vector3(38.7, 1.94 + 0.5, 4.64), Vector3(ramp_len, 0.832, 0.08), Vector3(0, 0, rad_to_deg(atan2(3.6, 5.4))))
 	for i in 6:
 		var x := 43.4 + 4.0 * i
 		k.place("walkway_4m", Vector3(x, 3.72, 4.6), 180, {"M_grate": "metal_dark", "M_rail": "metal_yellow"})
 	k.collider(Vector3(53.4, 3.67, 5.3), Vector3(24.0, 0.1, 1.4))
-	k.collider_see(Vector3(53.4, 4.4, 4.6), Vector3(24.0, 1.4, 0.08))
+	k.collider_see(Vector3(53.4, 3.72 + 0.525, 4.6), Vector3(24.0, 1.05, 0.08))  # rail, 1.05 m like the visible one
 	# Landing x 65.4..68.5 spanning z 4.6..8.4 (over the fence), then stair down eastward into the passage
 	k.box_mm(Vector3(65.4, 3.62, 4.6), Vector3(68.5, 3.72, 8.4), "metal_dark")
 	for p: Vector3 in [Vector3(65.5, 1.8, 4.7), Vector3(68.4, 1.8, 4.7), Vector3(68.4, 1.8, 7.1)]:
 		k.box(p, Vector3(0.12, 3.6, 0.12), "metal_dark", false)
-	k.box(Vector3(66.95, 4.25, 4.62), Vector3(3.1, 0.05, 0.05), "metal_yellow", false)
-	k.box(Vector3(68.48, 4.25, 5.85), Vector3(0.05, 0.05, 2.5), "metal_yellow", false)
-	k.collider_see(Vector3(66.95, 4.4, 4.6), Vector3(3.1, 1.4, 0.08))
-	k.collider_see(Vector3(68.5, 4.4, 5.85), Vector3(0.08, 1.4, 2.5))
+	for ry: float in [4.77, 4.27]:  # top rail and knee rail, as on the walkway segments
+		k.box(Vector3(66.95, ry, 4.62), Vector3(3.1, 0.05, 0.05), "metal_yellow", false)
+		k.box(Vector3(68.48, ry, 5.85), Vector3(0.05, 0.05, 2.5), "metal_yellow", false)
+	k.collider_see(Vector3(66.95, 3.72 + 0.525, 4.6), Vector3(3.1, 1.05, 0.08))
+	k.collider_see(Vector3(68.5, 3.72 + 0.525, 5.85), Vector3(0.08, 1.05, 2.5))
 	k.place("stairs_steel", Vector3(73.9, 0.12, 7.8), 90, {"M_grate": "metal_dark", "M_rail": "metal_yellow"})
 	k.collider(Vector3(71.2, 1.8 + 0.12 - 0.1, 7.8), Vector3(ramp_len, 0.2, 1.2), Vector3(0, 0, -rad_to_deg(atan2(3.6, 5.4))))
-	k.collider_see(Vector3(71.2, 2.4, 7.15), Vector3(5.6, 4.8, 0.08))
+	k.collider_see(Vector3(71.2, 1.94 + 0.5, 7.15), Vector3(ramp_len, 0.832, 0.08), Vector3(0, 0, -rad_to_deg(atan2(3.6, 5.4))))
 	# Utility box with the maglock isolator on the facade at the walkway (x 61, z 6)
 	k.omni(Vector3(60.0, 5.6, 5.2), Color(1.0, 0.75, 0.45), 0.8, 5.0)
 	k.box(Vector3(60.0, 5.9, 5.85), Vector3(0.35, 0.12, 0.2), "bulb_warm", false)
@@ -378,9 +389,11 @@ func _walkway() -> void:
 func _west_end() -> void:
 	for z in [-3.0, 0.0, 3.0]:
 		k.place("jersey_barrier", Vector3(0.6, 0.0, z), 90 + k.rng.randf_range(-6, 6), {"M_concrete": "concrete_raw"})
-	k.collider(Vector3(0.4, 1.5, 0), Vector3(0.6, 3.0, 12.0))
-	k.place("fence_panel", Vector3(0.2, 0.12, -6.0), -90, {}, null, Vector3(0.8, 1, 1))
-	k.place("fence_panel", Vector3(0.2, 0.12, 4.0), -90, {}, null, Vector3(0.8, 1, 1))
+	# Street closed: barriers, a site fence across the full width and razor wire on top. A level boundary.
+	k.collider_bound(Vector3(0.4, 1.5, 0), Vector3(0.6, 3.0, 12.0))
+	for i in 5:
+		k.place("fence_panel", Vector3(0.2, 0.12, -6.0 + 2.4 * i), -90, {}, null, Vector3(0.96, 1, 1))
+	k.razor_wire(Vector3(0.2, 2.42, -6.0), Vector3(0.2, 2.42, 6.0))
 	var post := k.box(Vector3(1.0, 0.75, 1.5), Vector3(0.08, 1.5, 0.08), "metal_dark", false)
 	k.sign("closed", Vector2(1.2, 0.4), Vector3(1.05, 1.3, 1.5), 90)
 	post.name = "ClosedSignPost"
@@ -435,7 +448,21 @@ func _dressing() -> void:
 		["crate", Vector3(57.2, 0.12, -5.2), 40], ["gas_bottle", Vector3(56.6, 0.12, -5.5), 0]]
 	for c: Array in clutter:
 		k.place(c[0], c[1], c[2])
-		k.collider(c[1] + Vector3(0, 0.4, 0), Vector3(0.6, 0.8, 0.6))
+		_prop_collider(c[0], c[1], c[2])
+
+
+## Collision box that matches a small prop's model (sizes from assets/source/blender/build_kit.py), so the edge
+## you can climb onto is the edge you can see. Unknown props get no collider.
+const PROP_BOXES := {
+	"crate": Vector3(0.6, 0.32, 0.4), "barrel": Vector3(0.58, 0.88, 0.58), "gas_bottle": Vector3(0.3, 0.92, 0.3),
+	"plastic_chair": Vector3(0.44, 0.46, 0.44), "plastic_table": Vector3(0.8, 0.735, 0.8)}
+
+
+func _prop_collider(asset: String, base: Vector3, rot_y: float) -> void:
+	if not PROP_BOXES.has(asset):
+		return
+	var s: Vector3 = PROP_BOXES[asset]
+	k.collider(base + Vector3(0, s.y * 0.5, 0), s, Vector3(0, rot_y, 0))
 
 
 # -------------------------------------------------------------------------------------- skyline

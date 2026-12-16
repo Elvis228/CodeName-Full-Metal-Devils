@@ -50,6 +50,7 @@ var scan_hud: Control
 var deck_panel: PanelContainer
 var deck_title: Label
 var deck_line: Label
+var deck_list: RichTextLabel
 var deck_bar: ProgressBar
 var pause: PanelContainer
 var pause_body: VBoxContainer
@@ -574,8 +575,13 @@ func _build_deck_ui() -> void:
 	# Deck panel (bottom-right) while the cyberdeck is in hand.
 	deck_panel = PanelContainer.new()
 	deck_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	deck_panel.position = Vector2(-560, -150)
-	deck_panel.custom_minimum_size = Vector2(520, 0)
+	deck_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	deck_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN  # more DAEMONs: the panel grows up, not off-screen
+	deck_panel.offset_right = -40
+	deck_panel.offset_bottom = -40
+	deck_panel.offset_left = -600
+	deck_panel.offset_top = -60
+	deck_panel.custom_minimum_size = Vector2(560, 0)
 	deck_panel.add_theme_stylebox_override("panel", _sb(Color(0.04, 0.02, 0.04, 0.62), Color(1.0, 0.36, 0.42, 0.5), 1, 3, 14))
 	deck_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	deck_panel.visible = false
@@ -584,12 +590,23 @@ func _build_deck_ui() -> void:
 	v.add_theme_constant_override("separation", 5)
 	deck_panel.add_child(v)
 	deck_title = _label(v, "", 14, Color(1.0, 0.55, 0.6), font_b)
-	deck_line = _label(v, "", 16, C_TEXT, font_m)
+	# Every loaded DAEMON, numbered, the selected one highlighted: nothing on the deck is hidden behind a key.
+	deck_list = RichTextLabel.new()
+	deck_list.bbcode_enabled = true
+	deck_list.fit_content = true
+	deck_list.scroll_active = false
+	deck_list.autowrap_mode = TextServer.AUTOWRAP_OFF
+	deck_list.custom_minimum_size = Vector2(530, 0)
+	deck_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck_list.add_theme_font_override("normal_font", font_m)
+	deck_list.add_theme_font_size_override("normal_font_size", 15)
+	v.add_child(deck_list)
+	deck_line = _label(v, "", 14, C_TEXT, font_m)
 	deck_bar = ProgressBar.new()
 	deck_bar.custom_minimum_size = Vector2(400, 8)
 	deck_bar.show_percentage = false
 	v.add_child(deck_bar)
-	_label(v, "[R] upload  [T] next DAEMON  [E] jack in at a port  [X] stow", 13, C_DIM, font_m)
+	_label(v, "[R] upload  [T] / wheel / 1-%d choose  [E] jack in  [X] stow" % maxi(1, WorldState.state.deck.daemons.size()), 13, C_DIM, font_m)
 
 
 func _update_deck_panel() -> void:
@@ -598,11 +615,20 @@ func _update_deck_panel() -> void:
 	if not deck_panel.visible:
 		return
 	var d := WorldState.state.deck
-	var st := d.stats(d.selected)
-	deck_title.text = "CYBERDECK · %s" % str(d.deck.get("name", "")).to_upper()
-	var ics: Array = (st.ic as Array).map(func(x: String) -> String: return d.ic_name(x))
-	deck_line.text = "▸ %s  %s · %.0fs · %d cyc%s\nbuffer %.1f / %d" % [st.name, st.target, st.duration, st.cost,
-		("  IC " + ", ".join(ics)) if not ics.is_empty() else "", d.buffer, int(d.buffer_max())]
+	deck_title.text = "CYBERDECK · %s · %d DAEMONS LOADED" % [str(d.deck.get("name", "")).to_upper(), d.daemons.size()]
+	var rows: Array[String] = []
+	for i in d.daemons.size():
+		var id: String = d.daemons[i]
+		var st := d.stats(id)
+		var ics: Array = (st.ic as Array).map(func(x: String) -> String: return d.ic_name(x))
+		var row := "%d %s %-10s %-11s %d cyc · %2.0fs%s" % [i + 1, "▸" if id == d.selected else " ", st.name, st.target, st.cost, st.duration,
+			("  IC " + ", ".join(ics)) if not ics.is_empty() else ""]
+		var col := "#ff8c98" if id == d.selected else ("#7d868c" if d.buffer + 0.0001 < float(st.cost) else "#d8dee2")
+		if d.buffer + 0.0001 < float(st.cost):
+			row += "  low buffer"
+		rows.append("[color=%s]%s[/color]" % [col, row])
+	deck_list.text = "\n".join(rows)
+	deck_line.text = "buffer %.1f / %d" % [d.buffer, int(d.buffer_max())]
 	deck_bar.max_value = d.buffer_max()
 	deck_bar.value = d.buffer
 
@@ -778,9 +804,12 @@ func _controls_menu() -> void:
 		"Space              jump", "Mouse              look", "E                  interact / continue",
 		"1–4                dialogue & panel choices", "F                  optic scan (highlights devices, people)",
 		"Q                  kinetic burst (HEAM-limited)",
-		"Sprint + Ctrl      slide · Space at a ledge: mantle / vault / climb (mobility tree)",
+		"Sprint + Ctrl      slide",
+		"Space at an edge   mantle, catch and hang, or go over a rail / fence / low wall",
+		"Hanging            A/D shimmy · W or Space climb up/over · S or Ctrl drop",
 		"X                  cyberdeck in hand (E at a WaveOS port: jack in)",
-		"R / T              upload DAEMON at the guard you aim at / next DAEMON",
+		"R                  upload the selected DAEMON at the guard you aim at",
+		"T / wheel / 1–4    with the deck out: choose a DAEMON (all loaded ones are listed)",
 		"Tab                cyberdeck: journal, deck, mobility, optics", "Esc                pause",
 		"F6 / F7            rain / daylight preset"] + (["F3 / F12           perf overlay / screenshot (dev)"] if Settings.dev_keys() else [])), 18, C_TEXT, font_m)
 	t.custom_minimum_size = Vector2(700, 0)
@@ -822,7 +851,7 @@ func _build_intro() -> void:
 	var body := _label(v, "Community relay VELA-07 has dropped Vela Street's public lanes — the clinic queue, the rent ledger, the public board — for two days. Naledi Sithole, the Noen Guild liaison, is waiting at the Bluenight Cafe.\n\nThere is more than one way in: a scoped credential, a quiet maintenance override, or a dive into the Civic Exchange. Nobody dies here; getting caught costs you your cover, not your life.", 21, C_TEXT)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.custom_minimum_size = Vector2(990, 0)
-	_label(v, "WASD move · Shift run · Ctrl crouch/slide · Space jump/vault/climb · E interact · F scan · Q burst\nX cyberdeck · R DAEMON · T next DAEMON · Tab deck & journal · Esc pause", 17, C_DIM, font_m)
+	_label(v, "WASD move · Shift run · Ctrl crouch/slide · Space jump, grab any edge, go over rails · E interact · F scan · Q burst\nX cyberdeck · R upload DAEMON · T / wheel / 1–4 choose DAEMON · Tab deck & journal · Esc pause", 17, C_DIM, font_m)
 	var b := Button.new()
 	b.text = "Begin  [E]"
 	b.pressed.connect(close_intro)

@@ -125,7 +125,7 @@ func _btn(parent: Control, text: String, enabled: bool, cb: Callable, pressed: b
 # ------------------------------------------------------------------------------------------------ DECK
 func _render_deck() -> void:
 	var d := WorldState.state.deck
-	_text("[font_size=26][b]%s[/b][/font_size]\n[color=#9ab]%s[/color]\n\nBuffer [b]%.1f / %d[/b] cycles (refills %.2f/s)   ·   IC slots per DAEMON: %d\nWith the deck in hand ([b]X[/b]): aim at a security guard and hold the reticle on them — [b]R[/b] uploads the selected DAEMON, [b]T[/b] picks the next. At a WaveOS port, [b]E[/b] jacks into its local domain." % [
+	_text("[font_size=26][b]%s[/b][/font_size]\n[color=#9ab]%s[/color]\n\nBuffer [b]%.1f / %d[/b] cycles (refills %.2f/s)   ·   IC slots per DAEMON: %d\nWith the deck in hand ([b]X[/b]): aim at a security guard and hold the reticle on them — [b]R[/b] uploads the selected DAEMON; [b]T[/b], the mouse wheel or [b]1–4[/b] choose which. At a WaveOS port, [b]E[/b] jacks into its local domain." % [
 		d.deck.get("name", "Cyberdeck"), d.deck.get("desc", ""), d.buffer, int(d.buffer_max()), float(d.deck.get("buffer_regen", 0.0)), d.ic_slots()])
 	_text("[b]DAEMONS[/b]  [color=#9ab]non-lethal: they disrupt implants for seconds and never harm the person[/color]")
 	for id: String in d.daemons:

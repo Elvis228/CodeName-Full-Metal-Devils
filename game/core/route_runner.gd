@@ -15,7 +15,7 @@ var _gp: RefCounted
 var _dk: RefCounted
 
 const ROUTES := ["social", "stealth", "digital", "late_switch", "late_switch_physical", "alarm_recover", "caught_reset",
-	"save_load", "scale_data", "audio", "mouse_look", "movement", "slide", "parkour", "wallrun",
+	"save_load", "scale_data", "audio", "mouse_look", "movement", "slide", "parkour", "wallrun", "edges",
 	"scan_tiers", "deck_hack", "hack_trace", "daemons", "deck_ui", "restart"]
 ## Gameplay-pass routes (movement, parkour, scan, deck, DAEMONs) live in core/gameplay_routes.gd.
 const GameplayRoutes := preload("res://core/gameplay_routes.gd")

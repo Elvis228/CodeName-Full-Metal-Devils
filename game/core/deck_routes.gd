@@ -274,6 +274,38 @@ func _r_daemons() -> void:
 	var g := _guard()
 	_check(p.deploy_daemon() == "deck_away", "deck stowed: no DAEMON")
 	p.set_deck_out(true)
+	# Every loaded DAEMON is on screen while the deck is out, and the wheel / number keys choose between them.
+	await _frames(3)
+	var names: Array = d.daemons.map(func(x: String) -> String: return str(d.stats(x).name))
+	var panel: String = (gr.ui.deck_list as RichTextLabel).get_parsed_text()
+	var in_hand: String = p.deck_label.text
+	_check(names.size() == 3 and names.all(func(n: String) -> bool: return panel.contains(n) and in_hand.contains(n)),
+		"deck panel and the deck in hand list all %d DAEMONs %s" % [names.size(), str(names)])
+	d.selected = d.daemons[0]
+	var notes: Array[String] = []
+	var on_note := func(t: String, _k: String) -> void: notes.append(t)
+	WorldState.notify.connect(on_note)
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	p._unhandled_input(wheel)
+	_check(d.selected == d.daemons[1], "mouse wheel down: next DAEMON (%s)" % d.selected)
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	p._unhandled_input(wheel)
+	_check(d.selected == d.daemons[0], "mouse wheel up: previous DAEMON (%s)" % d.selected)
+	var key := InputEventAction.new()
+	key.action = "dialogue_3"
+	key.pressed = true
+	p._unhandled_input(key)
+	await _frames(2)
+	panel = (gr.ui.deck_list as RichTextLabel).get_parsed_text()
+	var sel_line := ""
+	for ln: String in panel.split("\n"):
+		if ln.contains("▸"):
+			sel_line = ln
+	_check(d.selected == d.daemons[2] and sel_line.contains(names[2]), "key 3 picks the third DAEMON, marked in the panel (%s)" % sel_line.strip_edges())
+	WorldState.notify.disconnect(on_note)
+	_check(notes.size() == 3 and notes[2].begins_with("DAEMON 3/3 · " + names[2]), "each choice names the DAEMON on screen (%s)" % (notes[-1] if not notes.is_empty() else "none"))
 	_check(await _wait_for_guard_shot(GATE_OUT), "guard targetable from outside the gate")
 	d.selected = "blindspot"
 	var buf0 := d.buffer
@@ -365,13 +397,14 @@ func _r_deck_ui() -> void:
 	ui.deck_screen.set_tab(2)
 	var m := S().mobility
 	var pts := m.points
-	var b := _row_button(body, "Climb")
-	_check(b != null and not b.disabled, "MOBILITY tab offers Climb (%s)" % (b.text if b != null else "none"))
+	_check(_text_of(body).contains("Ledge grab") and _text_of(body).contains("Clamber over"), "MOBILITY tab lists ledge grab and clamber-over as innate")
+	var b := _row_button(body, "Running wall grab")
+	_check(b != null and not b.disabled, "MOBILITY tab offers Running wall grab (%s)" % (b.text if b != null else "none"))
 	if b != null:
 		b.pressed.emit()
-	_check(m.has("climb") and m.points == pts - 1, "Climb learned from the screen (points %d → %d)" % [pts, m.points])
-	var wb := _row_button(ui.deck_screen.body, "Running wall grab")
-	_check(wb != null and (m.points >= 2) == (not wb.disabled), "wall grab affordable state matches points (%s)" % (wb.text if wb != null else "none"))
+	_check(m.has("wall_climb") and m.points == pts - 1, "Running wall grab learned from the screen (points %d → %d)" % [pts, m.points])
+	var wb := _row_button(ui.deck_screen.body, "Wall jump")
+	_check(wb != null and wb.disabled, "Wall jump locked until Wall run (%s)" % (wb.text if wb != null else "none"))
 	ui.deck_screen.set_tab(3)
 	_check(_text_of(ui.deck_screen.body).contains("OCULAR FIRMWARE"), "OPTICS tab renders")
 	ui.toggle_journal()
@@ -389,7 +422,7 @@ func _r_deck_ui() -> void:
 	var lr := SaveService.load_game("route_deck")
 	await _frames(3)
 	_check(lr.ok, "save loads")
-	_check(S().mobility.has("climb"), "mobility unlock restored")
+	_check(S().mobility.has("wall_climb"), "mobility unlock restored")
 	_check(S().deck.ic_holder("ic.longshot") == "hush" and S().deck.optics_tier == 2, "deck loadout and firmware restored")
 	_check(S().network.is_overridden("lock.annex_front") and not S().network.light_on("light.yard_flood"), "spoofed lock and dark floodlight restored")
 	var flood: Node = gr.street.entities.get_node_or_null("light_yard_flood")

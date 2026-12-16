@@ -100,14 +100,15 @@ On a GPU PC, set `NOEN_USE_LAVAPIPE=0` so the wrappers never select the CPU rend
 | Mouse | Look |
 | Shift | Sprint (forward). Sprint speed carries into jumps |
 | Ctrl or C | Crouch (quieter, lower profile). While sprinting: **slide** (keeps momentum, fits under low gaps; jump out of it to carry the speed) |
-| Space | Jump. At a ledge or obstacle: mantle, clamber, and with mobility skills speed vault, climb/hang, running wall grab, wall run, wall jump |
+| Space | Jump. At any edge you can reach: **mantle** onto it, or **catch and hang**. At a rail, fence or thin wall: **go over** it, even into a drop. With mobility skills: speed vault, running wall grab, quick climb, wall run, wall jump. Level boundaries (razor wire) are never climbed |
+| While hanging | A / D shimmy along the edge · W or Space climb up or over · S or Ctrl drop · with Quick climb, Space while pulling away kicks off the wall |
 | E | Interact / talk / use. With the deck in hand at a WaveOS port: **jack in** to its local domain |
 | F | Optic scan: a pulse sweeps out and highlights points of interest. What it shows depends on the ocular firmware (Mk I devices in sight; Mk II people and through walls; Mk III details and network links) |
 | Q | Kinetic burst (costs HEAM stress). In mid-air with Kinetic dash: a dash |
 | X | Cyberdeck in hand / stowed |
 | R | Upload the selected DAEMON into the cyberware of the guard under the reticle (deck in hand) |
-| T | Next DAEMON |
-| 1–4 | Dialogue, panel and hack-view choices |
+| T / mouse wheel / 1–4 | With the deck in hand: choose a DAEMON. Every loaded DAEMON is listed on the deck panel (bottom right) and on the deck itself, with cost, upload time and IC |
+| 1–4 | Dialogue, panel and hack-view choices (they take priority over DAEMON choice) |
 | Tab | Cyberdeck screen: JOURNAL, DECK (DAEMONs, IC slots, buffer), MOBILITY (spend skill points), OPTICS (firmware) |
 | Esc | Pause: resume, save, load, settings, controls, restart, quit |
 | F6 / F7 | Toggle rain / toggle lighting preset |
@@ -125,9 +126,9 @@ Every wrapper writes into `artifacts/<build_id>/`.
 | Command | What it does | Output |
 | --- | --- | --- |
 | `tools/test.sh artifacts/<id>/tests` | Runs the headless unit tests for the pure models | `test_results.json`, `test_results.junit.xml`, `test_log.txt` |
-| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 21 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
+| `tools/validate.sh <id>` | Checks asset provenance, then runs the unit tests, the 22 headless route playthroughs and the stress run | `tests/*.json`, `logs/routes.log`, `logs/stress.log` |
 | `python3 tools/validate_assets.py [--write]` | Checks the asset manifest, hashes, licences and references; `--write` rebuilds `assets_manifest.json` | console, `--report <json>` |
-| `tools/capture.sh <id> [all\|01,02,…]` | Renders the 24 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
+| `tools/capture.sh <id> [all\|01,02,…]` | Renders the 26 evidence screenshots through the real Forward+ renderer | `screenshots/`, `capture_manifest.json`, `contact_sheet.png` |
 | `tools/benchmark.sh <id> [seconds] [tag]` | Fixed route (street → cafe → annex → Deep Sea) in a real window, timed by wall clock. Three runs: one cold, two warm (`BENCH_RUNS`, `BENCH_COLD`, `BENCH_PROFILE`); see `docs/performance.md` | `benchmarks/<tag>_runN_frames.csv`, `<tag>_runN_summary.json`, `<tag>_runs.json` |
 | `tools/export.sh <id>` | Fetches and verifies the export templates, then exports Linux and Windows | `builds/NOEN_v0.1_*`, `artifacts/<id>/build_hashes.sha256` |
 | `tools/smoke_export.sh <id>` | Runs the route suite inside the exported Linux binary, then launches it plainly and takes a screenshot | `logs/export_linux_routes.log`, `launch/launch_plain_t60.png` |
@@ -146,6 +147,8 @@ godot --headless --fixed-fps 60 --path game -- --autoplay=all --artifact-dir="$P
   `caught_reset`, `save_load`, `scale_data`, `audio`, `restart`.
 - Gameplay pass: `mouse_look`, `movement`, `slide`, `parkour`, `wallrun`, `scan_tiers`, `deck_hack`, `hack_trace`,
   `daemons`, `deck_ui`.
+- Gameplay pass 2: `edges` (rails, fences, crates and boundaries on Vela Street itself, plus the fall safety net);
+  `parkour` and `daemons` were extended.
 
 `++` works in place of `--` before the user arguments; use it from PowerShell, which treats a bare `--` as its own
 token.
@@ -159,7 +162,7 @@ From the repository root, with `$godot` set to the full path of `Godot_v4.x-stab
 & $godot --headless --path game --script res://tests/run_tests.gd ++ --artifact-dir="$PWD\artifacts\win\tests"
 & $godot --headless --fixed-fps 60 --path game ++ --autoplay=all --artifact-dir="$PWD\artifacts\win"
 & $godot --headless --fixed-fps 60 --path game ++ --stress --artifact-dir="$PWD\artifacts\win"
-& $godot --path game --resolution 1920x1080 ++ --capture-suite=08,18,19,20,21,22,23,24 --artifact-dir="$PWD\artifacts\win" --seed=2207
+& $godot --path game --resolution 1920x1080 ++ --capture-suite=08,18,19,20,21,22,23,24,25,26 --artifact-dir="$PWD\artifacts\win" --seed=2207
 & $godot --path game
 ```
 
@@ -176,7 +179,7 @@ benchmark on target hardware says anything about frame rate.
 | `game/` | Godot project: `core/`, `network/`, `mission/`, `player/`, `npc/`, `deep_sea/`, `world/`, `ui/`, `data/`, `tests/` |
 | `assets/source/` | Seeded generators for textures (numpy), models (Blender `bpy`) and audio (numpy). Textures and audio are byte-reproducible; models are geometrically reproducible |
 | `game/assets/runtime/` | Generated runtime assets, listed with hashes in `assets_manifest.json` |
-| `docs/` | `PLAN.md`, `architecture.md`, `visual_bible.md`, `performance.md`, `preflight.md`, `decisions/` (ADRs) |
+| `docs/` | `PLAN.md`, `architecture.md`, `visual_bible.md`, `performance.md`, `preflight.md`, `decisions/` (ADRs), `graphics_uplift.md` (what the look needs next), `vehicles_and_transit.md` (future driving and metro, needs El's approval) |
 | `lore/` | Canon index with status flags, the entity list, and lore decisions |
 | `third_party/` | `dependencies.lock.json` (URLs and hashes) and `licenses/` |
 | `tools/` | Bootstrap, asset generation, validation, test, capture, benchmark and export wrappers |

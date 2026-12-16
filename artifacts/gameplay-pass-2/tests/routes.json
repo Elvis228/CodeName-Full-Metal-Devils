@@ -1,0 +1,1586 @@
+{
+  "build_id": "gameplay-pass-2",
+  "cases": [
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "contractor granted scoped token",
+          "ok": true
+        },
+        {
+          "desc": "guard does not react to a credentialed contractor tech (suspicion 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "front maglock engaged before presenting token",
+          "ok": true
+        },
+        {
+          "desc": "term.annex_front offers enabled action 'present'",
+          "ok": true
+        },
+        {
+          "desc": "WaveOS A-01 accepts token",
+          "ok": true
+        },
+        {
+          "desc": "front maglock released (authorised)",
+          "ok": true
+        },
+        {
+          "desc": "front door opens",
+          "ok": true
+        },
+        {
+          "desc": "annex interior zone registered entry",
+          "ok": true
+        },
+        {
+          "desc": "relay inspected, fault noted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "stage relay_restored",
+          "ok": true
+        },
+        {
+          "desc": "Civic Exchange back online (shared component)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1767,
+      "name": "social",
+      "ok": true,
+      "t0": 1803
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "on the walkway deck (y=3.72)",
+          "ok": true
+        },
+        {
+          "desc": "maglock circuit isolated",
+          "ok": true
+        },
+        {
+          "desc": "side maglock released (fail-safe on power loss)",
+          "ok": true
+        },
+        {
+          "desc": "override noted in journal",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "no alarm raised",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag unnoticed == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after discreet report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = discreet",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[3.6s] guard at (68.2, 0.1, -2.1) after 8.0s"
+      ],
+      "ms": 6360,
+      "name": "stealth",
+      "ok": true,
+      "t0": 3589
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "dived into the Civic Exchange (domain=civic_exchange)",
+          "ok": true
+        },
+        {
+          "desc": "USHER-7 explains lane B",
+          "ok": true
+        },
+        {
+          "desc": "impossible transition moved the diver 40 m down without a load (y 0.0 → -40.0)",
+          "ok": true
+        },
+        {
+          "desc": "lane table matches charter",
+          "ok": true
+        },
+        {
+          "desc": "commit accepted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored from the domain",
+          "ok": true
+        },
+        {
+          "desc": "stability cost applied (54 == 54)",
+          "ok": true
+        },
+        {
+          "desc": "jacked out to the physical world",
+          "ok": true
+        },
+        {
+          "desc": "returned to the booth pose ((18.3, 0.12, -11.9))",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after discreet report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = discreet",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[3.7s] solution [2, 2, 2] from [1, 2, 0]"
+      ],
+      "ms": 4742,
+      "name": "digital",
+      "ok": true,
+      "t0": 9968
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "stealth prep: side maglock released",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "digital restore after switching plans",
+          "ok": true
+        },
+        {
+          "desc": "annex cabinet reflects the digital restore (Relay VELA-07 · ONLINE)",
+          "ok": true
+        },
+        {
+          "desc": "hands-on restore now unavailable (already restored)",
+          "ok": true
+        },
+        {
+          "desc": "isolated circuit stays isolated (world state persists)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1016,
+      "name": "late_switch",
+      "ok": true,
+      "t0": 14725
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "lane pulls persist after jacking out ([2, 0, 1])",
+          "ok": true
+        },
+        {
+          "desc": "switch to authorised route",
+          "ok": true
+        },
+        {
+          "desc": "hands-on restore after a partial dive",
+          "ok": true
+        },
+        {
+          "desc": "domain lane table now matches the charter too",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 959,
+      "name": "late_switch_physical",
+      "ok": true,
+      "t0": 15758
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "trespasser seen → ALERT alarm (after 1.0s)",
+          "ok": true
+        },
+        {
+          "desc": "alarm_triggered route flag set",
+          "ok": true
+        },
+        {
+          "desc": "search ends and security stands down (3.0s)",
+          "ok": true
+        },
+        {
+          "desc": "alarm remains on the record after recovery",
+          "ok": true
+        },
+        {
+          "desc": "not caught",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 2586,
+      "name": "alarm_recover",
+      "ok": true,
+      "t0": 16732
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "checkpoint saved at mission accept",
+          "ok": true
+        },
+        {
+          "desc": "guard closes in and catches the player (1.0s)",
+          "ok": true
+        },
+        {
+          "desc": "checkpoint restored: stage accepted",
+          "ok": true
+        },
+        {
+          "desc": "player back at the checkpoint pose ((22.26, 0.12, -10.42))",
+          "ok": true
+        },
+        {
+          "desc": "alarm cleared after reset",
+          "ok": true
+        },
+        {
+          "desc": "being caught stays on the record",
+          "ok": true
+        },
+        {
+          "desc": "guard back on patrol",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 527,
+      "name": "caught_reset",
+      "ok": true,
+      "t0": 19332
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "physical save written",
+          "ok": true
+        },
+        {
+          "desc": "physical save loads",
+          "ok": true
+        },
+        {
+          "desc": "relay state rolled back by load",
+          "ok": true
+        },
+        {
+          "desc": "token + authorisation restored",
+          "ok": true
+        },
+        {
+          "desc": "player pose restored",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "mid-dive save written",
+          "ok": true
+        },
+        {
+          "desc": "mid-dive save resumes in the physical world",
+          "ok": true
+        },
+        {
+          "desc": "lane pulls and stability preserved",
+          "ok": true
+        },
+        {
+          "desc": "resumes at the booth return anchor",
+          "ok": true
+        },
+        {
+          "desc": "corrupt save rejected (parse: Expected value, got 'EOF' (line 0))",
+          "ok": true
+        },
+        {
+          "desc": "running game unchanged after rejected load",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 1010,
+      "name": "save_load",
+      "ok": true,
+      "t0": 19873
+    },
+    {
+      "checks": [
+        {
+          "desc": "scale demo data present",
+          "ok": true
+        },
+        {
+          "desc": "network validates with data-only additions []",
+          "ok": true
+        },
+        {
+          "desc": "spawned 2 data-only entities",
+          "ok": true
+        },
+        {
+          "desc": "new maglock engaged",
+          "ok": true
+        },
+        {
+          "desc": "new terminal offers token presentation",
+          "ok": true
+        },
+        {
+          "desc": "new terminal authorises the new lock with existing rules",
+          "ok": true
+        },
+        {
+          "desc": "new door reads the shared lock state",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 10,
+      "name": "scale_data",
+      "ok": true,
+      "t0": 20897
+    },
+    {
+      "checks": [
+        {
+          "desc": "audio director present",
+          "ok": true
+        },
+        {
+          "desc": "37 audio streams load (bad: [])",
+          "ok": true
+        },
+        {
+          "desc": "street: open rain bed (1.00 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "cafe: muffled rain crossfade (0.90 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "booth.cafe_dive offers enabled action 'dive'",
+          "ok": true
+        },
+        {
+          "desc": "Deep Sea: drone in, physical beds out (1.00 / 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "jack-out: drone fades (0.00)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 2215,
+      "name": "audio",
+      "ok": true,
+      "t0": 20922
+    },
+    {
+      "checks": [
+        {
+          "desc": "no HUD control at the screen centre swallows mouse events []",
+          "ok": true
+        },
+        {
+          "desc": "motion at the screen centre turns the view (yaw 0.000 -> -0.461)",
+          "ok": true
+        },
+        {
+          "desc": "moving the mouse up pitches the view up (-0.371 -> -0.218)",
+          "ok": true
+        },
+        {
+          "desc": "motion over a HUD panel still turns the view (yaw -0.461 -> -0.154)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 27,
+      "name": "mouse_look",
+      "ok": true,
+      "t0": 23156
+    },
+    {
+      "checks": [
+        {
+          "desc": "from rest: 3.74 m/s after 0.1 s (smooth, not instant)",
+          "ok": true
+        },
+        {
+          "desc": "sprint settles at 5.60 m/s",
+          "ok": true
+        },
+        {
+          "desc": "letting go stops within 0.25 s (0.46 m/s)",
+          "ok": true
+        },
+        {
+          "desc": "sprint take-off adds speed (5.60 -> 6.40 m/s)",
+          "ok": true
+        },
+        {
+          "desc": "run-jump with keys released still carries 4.30 m (>= 3.6)",
+          "ok": true
+        },
+        {
+          "desc": "momentum kept in the air: 6.40 -> 6.19 m/s",
+          "ok": true
+        },
+        {
+          "desc": "run-jump 4.30 m vs walk-jump 2.19 m",
+          "ok": true
+        },
+        {
+          "desc": "coyote: jump 0.07 s after leaving the edge works (vy 4.08)",
+          "ok": true
+        },
+        {
+          "desc": "coyote window ends: jump 0.25 s late does nothing (vy -4.39)",
+          "ok": true
+        },
+        {
+          "desc": "jump buffer: early press jumps on landing (vy 4.08)",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[1.3s] walk-jump { \"v0\": 3.19988012313843, \"v_take\": 3.19988107681274, \"v_land\": 3.19722032546997, \"air\": 0.66666666666667, \"dist\": 2.18521595001221 }",
+        "[1.3s] run-jump { \"v0\": 5.5997896194458, \"v_take\": 6.3997917175293, \"v_land\": 6.1899847984314, \"air\": 0.66666666666667, \"dist\": 4.30152320861816 }",
+        "[1.3s] run-jump, keys released { \"v0\": 5.5997896194458, \"v_take\": 6.3997917175293, \"v_land\": 6.1899847984314, \"air\": 0.66666666666667, \"dist\": 4.30152320861816 }"
+      ],
+      "ms": 2523,
+      "name": "movement",
+      "ok": true,
+      "t0": 23205
+    },
+    {
+      "checks": [
+        {
+          "desc": "standing up, the 1.3 m bar blocks (x -0.47)",
+          "ok": true
+        },
+        {
+          "desc": "crouch at a sprint starts a slide (mode slide)",
+          "ok": true
+        },
+        {
+          "desc": "slide entry boost: 5.60 -> 7.11 m/s",
+          "ok": true
+        },
+        {
+          "desc": "slide holds speed: min 5.60 m/s over the first 0.6 s",
+          "ok": true
+        },
+        {
+          "desc": "slid under the bar in 0.58 s",
+          "ok": true
+        },
+        {
+          "desc": "released crouch: standing again past the bar",
+          "ok": true
+        },
+        {
+          "desc": "slide-jump take-off at 7.08 m/s",
+          "ok": true
+        },
+        {
+          "desc": "slide-jump carries 4.99 m with keys released",
+          "ok": true
+        },
+        {
+          "desc": "Power slide goes further: 12.28 m vs 6.60 m",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[2.7s] slide distance { \"[]\": 6.6048469543457, \"[\\\"slide_boost\\\"]\": 12.2805080413818 }"
+      ],
+      "ms": 2728,
+      "name": "slide",
+      "ok": true,
+      "t0": 25750
+    },
+    {
+      "checks": [
+        {
+          "desc": "mantle onto a 1.1 m box (feet (3.5, 1.1, 16.0))",
+          "ok": true
+        },
+        {
+          "desc": "ledge grab, no skills: catch, hang, climb a 2.4 m ledge (feet y 2.40)",
+          "ok": true
+        },
+        {
+          "desc": "let go of forward: keep hanging (mode hang)",
+          "ok": true
+        },
+        {
+          "desc": "crouch drops from the ledge (feet y 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "shimmy along the ledge: 1.04 m sideways, still hanging",
+          "ok": true
+        },
+        {
+          "desc": "shimmy stops with both hands still on the ledge (z 25.19, block ends at 25.5)",
+          "ok": true
+        },
+        {
+          "desc": "climb up where the shimmy ended (feet y 2.40)",
+          "ok": true
+        },
+        {
+          "desc": "Quick climb: climb-up 0.30 s vs 0.50 s",
+          "ok": true
+        },
+        {
+          "desc": "Quick climb: jump while pulling away kicks off the wall (vx -4.60)",
+          "ok": true
+        },
+        {
+          "desc": "3.5 m ledge out of reach without Running wall grab (feet y 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "Running wall grab: up a 3.5 m wall (feet y 3.50)",
+          "ok": true
+        },
+        {
+          "desc": "no Speed vault: clamber over the low wall (feet (0.87, 0.0, 40.0))",
+          "ok": true
+        },
+        {
+          "desc": "a clamber is slow: 0.67 s, 5.60 m/s in",
+          "ok": true
+        },
+        {
+          "desc": "Speed vault clears the 0.9 m wall (feet (1.05, 0.0, 40.0))",
+          "ok": true
+        },
+        {
+          "desc": "vault keeps speed: 5.60 -> 5.48 m/s in 0.37 s",
+          "ok": true
+        },
+        {
+          "desc": "climb over a 2.4 m fence (feet (6.85, 0.0, 64.0))",
+          "ok": true
+        },
+        {
+          "desc": "boundary fence is never climbed (feet (-0.32, 0.0, 72.0))",
+          "ok": true
+        },
+        {
+          "desc": "clamber over a rail into a 4 m drop (feet (5.3, 0.0, 80.0))",
+          "ok": true
+        },
+        {
+          "desc": "Speed vault over the rail keeps the run into the drop (feet (7.96, 0.0, 80.0))",
+          "ok": true
+        },
+        {
+          "desc": "climb a balcony over its rail (feet (6.3, 2.4, 88.0))",
+          "ok": true
+        },
+        {
+          "desc": "catch and climb a 10 cm slab edge (feet y 2.30)",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 7571,
+      "name": "parkour",
+      "ok": true,
+      "t0": 28492
+    },
+    {
+      "checks": [
+        {
+          "desc": "no Wall run: an ordinary jump (0.43 s in the air)",
+          "ok": true
+        },
+        {
+          "desc": "Wall run: 1.45 s off the ground, 10.09 m along the wall",
+          "ok": true
+        },
+        {
+          "desc": "camera leans during the wall run (11.0°)",
+          "ok": true
+        },
+        {
+          "desc": "jump without Wall jump: small push-off (2.56 m/s)",
+          "ok": true
+        },
+        {
+          "desc": "Wall jump: strong kick off the wall (4.93 m/s)",
+          "ok": true
+        },
+        {
+          "desc": "4 m drop without a roll: stagger (2.42 m/s after 0.2 s)",
+          "ok": true
+        },
+        {
+          "desc": "Breakfall roll keeps momentum (5.60 m/s after 0.2 s)",
+          "ok": true
+        },
+        {
+          "desc": "burst in the air without Kinetic dash: no dash (3.41 m/s)",
+          "ok": true
+        },
+        {
+          "desc": "Kinetic dash: 8.49 m/s in the air",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[0.8s] wall run { \"air\": 1.45, \"travel\": 10.0864448547363, \"roll_deg\": 10.9999496488665, \"out\": 0.0 }"
+      ],
+      "ms": 3014,
+      "name": "wallrun",
+      "ok": true,
+      "t0": 36076
+    },
+    {
+      "checks": [
+        {
+          "desc": "walkway: clamber over the rail, drop to the street (feet (50.0, 0.0, -0.18))",
+          "ok": true
+        },
+        {
+          "desc": "stair: clamber over the handrail to the street (feet (39.48, 0.0, 0.45))",
+          "ok": true
+        },
+        {
+          "desc": "yard fence: catch the top, climb over into the yard (feet (69.52, 0.12, -3.0))",
+          "ok": true
+        },
+        {
+          "desc": "yard: mantle onto the crate stack and stand on it (feet (67.6, 0.78, 4.99))",
+          "ok": true
+        },
+        {
+          "desc": "alley fence (boundary) is never climbed (feet (36.64, 0.68, -8.58))",
+          "ok": true
+        },
+        {
+          "desc": "alley fence: not even from the crate stack (feet (37.3, 0.64, -7.3))",
+          "ok": true
+        },
+        {
+          "desc": "west end (boundary) is never climbed (feet (1.02, 0.0, 0.5))",
+          "ok": true
+        },
+        {
+          "desc": "fell out of the level: back on solid ground (feet (50.0, 0.0, -2.0))",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 2443,
+      "name": "edges",
+      "ok": true,
+      "t0": 39103
+    },
+    {
+      "checks": [
+        {
+          "desc": "starts on optic firmware Mk I",
+          "ok": true
+        },
+        {
+          "desc": "Mk I scan fires",
+          "ok": true
+        },
+        {
+          "desc": "Mk I numbers from data (cooldown 12, active 4)",
+          "ok": true
+        },
+        {
+          "desc": "pulse quad shown",
+          "ok": true
+        },
+        {
+          "desc": "Mk I finds devices (5)",
+          "ok": true
+        },
+        {
+          "desc": "Mk I shows no people",
+          "ok": true
+        },
+        {
+          "desc": "Mk I contacts are all in line of sight",
+          "ok": true
+        },
+        {
+          "desc": "relay inside the annex not on a Mk I scan",
+          "ok": true
+        },
+        {
+          "desc": "contacts light up as the wavefront reaches them (5)",
+          "ok": true
+        },
+        {
+          "desc": "rim highlight applied to point-of-interest meshes (12)",
+          "ok": true
+        },
+        {
+          "desc": "no arm raise for the scan",
+          "ok": true
+        },
+        {
+          "desc": "scan respects its cooldown",
+          "ok": true
+        },
+        {
+          "desc": "scan ends: contacts and highlights cleared",
+          "ok": true
+        },
+        {
+          "desc": "firmware Mk II refused without credits (credits)",
+          "ok": true
+        },
+        {
+          "desc": "firmware Mk II licensed for 150 cr",
+          "ok": true
+        },
+        {
+          "desc": "Mk II scan fires",
+          "ok": true
+        },
+        {
+          "desc": "Mk II shows people (4)",
+          "ok": true
+        },
+        {
+          "desc": "Mk II tags the guard",
+          "ok": true
+        },
+        {
+          "desc": "Mk II sees the relay through the annex wall",
+          "ok": true
+        },
+        {
+          "desc": "Mk II has through-wall contacts (4)",
+          "ok": true
+        },
+        {
+          "desc": "Mk II has no detail lines",
+          "ok": true
+        },
+        {
+          "desc": "Mk II draws no network links",
+          "ok": true
+        },
+        {
+          "desc": "Mk III scan fires",
+          "ok": true
+        },
+        {
+          "desc": "Mk III recharge 8 s",
+          "ok": true
+        },
+        {
+          "desc": "Mk III shows guard detail: implants: optics · balance · comms",
+          "ok": true
+        },
+        {
+          "desc": "Mk III traces network links (6)",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[2.1s] Mk III contacts: Pieter Mabaso · contractor, WaveOS Y-03 · yard controller · flood ON, Maglock isolator · circuit LIVE, Annex security · patrolling, Yard floodlight · ON, WaveOS A-01 · scope annex.service · lock ENGAGED, Annex front door maglock · maglock ENGAGED, Civilian · no flagged implants, Clipboard — change ticket MW-2207-14, Annex side service door maglock · maglock ENGAGED, Relay VELA-07 · FAULT · lane B → PRIVATE, WaveOS R-07 · relay console, Civilian · no flagged implants, Civilian · no flagged implants, Civilian · no flagged implants, Civilian · no flagged implants"
+      ],
+      "ms": 2064,
+      "name": "scan_tiers",
+      "ok": true,
+      "t0": 41559
+    },
+    {
+      "checks": [
+        {
+          "desc": "Y-03 under the reticle (term.yard_ctrl)",
+          "ok": true
+        },
+        {
+          "desc": "no jack-in prompt with the deck stowed",
+          "ok": true
+        },
+        {
+          "desc": "Y-03 panel advertises its domain port",
+          "ok": true
+        },
+        {
+          "desc": "deck out: prompt is 'Jack in — Y-03 local domain'",
+          "ok": true
+        },
+        {
+          "desc": "HUD prompt shows the jack-in",
+          "ok": true
+        },
+        {
+          "desc": "jacked into Y-03 (hack view open)",
+          "ok": true
+        },
+        {
+          "desc": "player input paused while jacked in",
+          "ok": true
+        },
+        {
+          "desc": "floodlight killed from the domain",
+          "ok": true
+        },
+        {
+          "desc": "floodlight entity went dark",
+          "ok": true
+        },
+        {
+          "desc": "action cost: stability -6, trace 20",
+          "ok": true
+        },
+        {
+          "desc": "guard knows the yard is dark (sight x0.6)",
+          "ok": true
+        },
+        {
+          "desc": "toggle shows its other side (y03.flood_on, y03.page, y03.patrol)",
+          "ok": true
+        },
+        {
+          "desc": "PA page lures the guard (investigating)",
+          "ok": true
+        },
+        {
+          "desc": "patrol pattern note from the CCTV buffer",
+          "ok": true
+        },
+        {
+          "desc": "read-once action refused the second time (already read)",
+          "ok": true
+        },
+        {
+          "desc": "open domain: no alarm whatever the trace (60)",
+          "ok": true
+        },
+        {
+          "desc": "jacked out cleanly",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable from outside the gate",
+          "ok": true
+        },
+        {
+          "desc": "BLINDSPOT upload started",
+          "ok": true
+        },
+        {
+          "desc": "guard blinded for 9.6s (PERSIST)",
+          "ok": true
+        },
+        {
+          "desc": "A-01 under the reticle",
+          "ok": true
+        },
+        {
+          "desc": "A-01 prompt marks the domain secured",
+          "ok": true
+        },
+        {
+          "desc": "jacked into A-01",
+          "ok": true
+        },
+        {
+          "desc": "spoofed session released the maglock",
+          "ok": true
+        },
+        {
+          "desc": "no token was used",
+          "ok": true
+        },
+        {
+          "desc": "front entry on a spoofed session counts as a quiet entry",
+          "ok": true
+        },
+        {
+          "desc": "hacked_entry recorded",
+          "ok": true
+        },
+        {
+          "desc": "no alarm raised",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 3326,
+      "name": "deck_hack",
+      "ok": true,
+      "t0": 43639
+    },
+    {
+      "checks": [
+        {
+          "desc": "guard out of sight before the hack (patrolling)",
+          "ok": true
+        },
+        {
+          "desc": "jacked into A-01",
+          "ok": true
+        },
+        {
+          "desc": "session alive at trace 75",
+          "ok": true
+        },
+        {
+          "desc": "access log read",
+          "ok": true
+        },
+        {
+          "desc": "trace filled on the second spoof",
+          "ok": true
+        },
+        {
+          "desc": "WaveOS dropped the session (hack view closed)",
+          "ok": true
+        },
+        {
+          "desc": "security searching (alarm level 1)",
+          "ok": true
+        },
+        {
+          "desc": "guard searches (searching)",
+          "ok": true
+        },
+        {
+          "desc": "search centred on the A-01 door ((68.8, 0.1, 3.2))",
+          "ok": true
+        },
+        {
+          "desc": "the run is no longer unnoticed",
+          "ok": true
+        },
+        {
+          "desc": "spoofed release stands after the drop",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 78,
+      "name": "hack_trace",
+      "ok": true,
+      "t0": 46983
+    },
+    {
+      "checks": [
+        {
+          "desc": "deck stowed: no DAEMON",
+          "ok": true
+        },
+        {
+          "desc": "deck panel and the deck in hand list all 3 DAEMONs [\"BLINDSPOT\", \"VERTIGO\", \"HUSH\"]",
+          "ok": true
+        },
+        {
+          "desc": "mouse wheel down: next DAEMON (vertigo)",
+          "ok": true
+        },
+        {
+          "desc": "mouse wheel up: previous DAEMON (blindspot)",
+          "ok": true
+        },
+        {
+          "desc": "key 3 picks the third DAEMON, marked in the panel (3 ▸ HUSH       comms       3 cyc · 14s)",
+          "ok": true
+        },
+        {
+          "desc": "each choice names the DAEMON on screen (DAEMON 3/3 · HUSH — comms · 3 cycles)",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable from outside the gate",
+          "ok": true
+        },
+        {
+          "desc": "BLINDSPOT upload started",
+          "ok": true
+        },
+        {
+          "desc": "upload took 1.00s (1.0 in data)",
+          "ok": true
+        },
+        {
+          "desc": "guard blinded (6.0s)",
+          "ok": true
+        },
+        {
+          "desc": "a blinded guard cannot see the player",
+          "ok": true
+        },
+        {
+          "desc": "buffer paid 3 cycles (8.00 → 5.00)",
+          "ok": true
+        },
+        {
+          "desc": "guard status shows the DAEMON (BLINDSPOT 6s)",
+          "ok": true
+        },
+        {
+          "desc": "guard traces the intrusion back (investigating)",
+          "ok": true
+        },
+        {
+          "desc": "investigates the upload source",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable again",
+          "ok": true
+        },
+        {
+          "desc": "VERTIGO upload started",
+          "ok": true
+        },
+        {
+          "desc": "upload lost when aim leaves the target; nothing spent",
+          "ok": true
+        },
+        {
+          "desc": "OVERCLOCK: upload 0.40s, cost 3",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable again",
+          "ok": true
+        },
+        {
+          "desc": "VERTIGO landed in 0.42s; guard staggered 4.0s",
+          "ok": true
+        },
+        {
+          "desc": "staggered guard stands still",
+          "ok": true
+        },
+        {
+          "desc": "GHOST slotted on BLINDSPOT",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable again",
+          "ok": true
+        },
+        {
+          "desc": "GHOST: no trace-back when it ends (patrolling)",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable again",
+          "ok": true
+        },
+        {
+          "desc": "HUSH running (14.0s)",
+          "ok": true
+        },
+        {
+          "desc": "jammed guard cannot call in the alarm",
+          "ok": true
+        },
+        {
+          "desc": "guard targetable again",
+          "ok": true
+        },
+        {
+          "desc": "short buffer refuses the upload",
+          "ok": true
+        },
+        {
+          "desc": "civilian under the reticle: Refused — civilian cyberware is off-limits",
+          "ok": true
+        },
+        {
+          "desc": "DAEMON refused on a civilian",
+          "ok": true
+        },
+        {
+          "desc": "DAEMON use recorded",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 5163,
+      "name": "daemons",
+      "ok": true,
+      "t0": 47080
+    },
+    {
+      "checks": [
+        {
+          "desc": "Tab opens the cyberdeck screen",
+          "ok": true
+        },
+        {
+          "desc": "JOURNAL tab shows the journal",
+          "ok": true
+        },
+        {
+          "desc": "DECK tab lists DAEMONs and IC",
+          "ok": true
+        },
+        {
+          "desc": "MOBILITY tab lists ledge grab and clamber-over as innate",
+          "ok": true
+        },
+        {
+          "desc": "MOBILITY tab offers Running wall grab (Unlock · 1 pt)",
+          "ok": true
+        },
+        {
+          "desc": "Running wall grab learned from the screen (points 3 → 2)",
+          "ok": true
+        },
+        {
+          "desc": "Wall jump locked until Wall run (Unlock · 2 pts — needs Wall run)",
+          "ok": true
+        },
+        {
+          "desc": "OPTICS tab renders",
+          "ok": true
+        },
+        {
+          "desc": "Tab closes the screen",
+          "ok": true
+        },
+        {
+          "desc": "save written",
+          "ok": true
+        },
+        {
+          "desc": "save loads",
+          "ok": true
+        },
+        {
+          "desc": "mobility unlock restored",
+          "ok": true
+        },
+        {
+          "desc": "deck loadout and firmware restored",
+          "ok": true
+        },
+        {
+          "desc": "spoofed lock and dark floodlight restored",
+          "ok": true
+        },
+        {
+          "desc": "floodlight entity reflects the loaded state",
+          "ok": true
+        },
+        {
+          "desc": "jacked into Y-03",
+          "ok": true
+        },
+        {
+          "desc": "caught: session ended, deck stowed",
+          "ok": true
+        }
+      ],
+      "log": [],
+      "ms": 445,
+      "name": "deck_ui",
+      "ok": true,
+      "t0": 52261
+    },
+    {
+      "checks": [
+        {
+          "desc": "mission accepted via liaison dialogue (stage=accepted)",
+          "ok": true
+        },
+        {
+          "desc": "contractor granted scoped token",
+          "ok": true
+        },
+        {
+          "desc": "guard does not react to a credentialed contractor tech (suspicion 0.00)",
+          "ok": true
+        },
+        {
+          "desc": "front maglock engaged before presenting token",
+          "ok": true
+        },
+        {
+          "desc": "term.annex_front offers enabled action 'present'",
+          "ok": true
+        },
+        {
+          "desc": "WaveOS A-01 accepts token",
+          "ok": true
+        },
+        {
+          "desc": "front maglock released (authorised)",
+          "ok": true
+        },
+        {
+          "desc": "front door opens",
+          "ok": true
+        },
+        {
+          "desc": "annex interior zone registered entry",
+          "ok": true
+        },
+        {
+          "desc": "relay inspected, fault noted",
+          "ok": true
+        },
+        {
+          "desc": "relay restored by hand",
+          "ok": true
+        },
+        {
+          "desc": "stage relay_restored",
+          "ok": true
+        },
+        {
+          "desc": "Civic Exchange back online (shared component)",
+          "ok": true
+        },
+        {
+          "desc": "flag authorized == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag stealth_entry == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag digital == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "flag physical_restore == true (got true)",
+          "ok": true
+        },
+        {
+          "desc": "flag alarm_triggered == false (got false)",
+          "ok": true
+        },
+        {
+          "desc": "mission complete after public report (stage=complete)",
+          "ok": true
+        },
+        {
+          "desc": "report choice recorded = public",
+          "ok": true
+        },
+        {
+          "desc": "reward granted once: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "second report refused (already_reported)",
+          "ok": true
+        },
+        {
+          "desc": "no double reward: credits=400",
+          "ok": true
+        },
+        {
+          "desc": "mission-complete screen shown",
+          "ok": true
+        },
+        {
+          "desc": "completion screen open before restart",
+          "ok": true
+        },
+        {
+          "desc": "completion screen offers 'Restart mission'",
+          "ok": true
+        },
+        {
+          "desc": "Restart reloaded the scene (new GameRoot)",
+          "ok": true
+        },
+        {
+          "desc": "game not paused after restart",
+          "ok": true
+        },
+        {
+          "desc": "fresh contract: stage not_started (was complete)",
+          "ok": true
+        },
+        {
+          "desc": "credits reset: 0 (was 400)",
+          "ok": true
+        },
+        {
+          "desc": "gameplay and route flags cleared: [] (had 8; presentation keys ignored)",
+          "ok": true
+        },
+        {
+          "desc": "no report or token carried over",
+          "ok": true
+        },
+        {
+          "desc": "completion screen closed",
+          "ok": true
+        },
+        {
+          "desc": "player present in the new scene",
+          "ok": true
+        }
+      ],
+      "log": [
+        "[2.8s] pressing Restart mission",
+        "[2.9s] reloaded scene running"
+      ],
+      "ms": 2888,
+      "name": "restart",
+      "ok": true,
+      "t0": 52725
+    }
+  ],
+  "failed": 0,
+  "fixed_fps": 0,
+  "mode": "headless",
+  "suite": "routes",
+  "total": 22,
+  "utc": "2026-12-16T05:49:53"
+}

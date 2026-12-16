@@ -55,6 +55,8 @@ var auto_target: Vector3 = Vector3.INF
 var auto_run: bool = false
 var auto_crouch: bool = false
 var harness_unseen: bool = false  # set only by the capture harness (core/dev_harness.gd)
+var falls_recovered: int = 0     # times the out-of-level safety net put the player back
+var _safe_pos := Vector3.INF     # last ground the player stood on (physical world)
 var force_mouse_look: bool = false  # tests only: headless runs have no real cursor to capture
 var motor: Locomotion
 ## Tests only: simulated controls {"move": Vector2, "run": bool, "crouch": bool, "jump": bool, "burst": bool}.
@@ -209,6 +211,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		deploy_daemon()
 	elif event.is_action_pressed("daemon_next"):
 		cycle_daemon(1)
+	elif deck_out and event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
+			and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		cycle_daemon(-1 if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP else 1)
+	elif deck_out:
+		# With the deck in hand, 1-4 pick a DAEMON directly (in dialogue and panels the UI takes those keys first).
+		for i in 4:
+			if event.is_action_pressed("dialogue_%d" % (i + 1)):
+				select_daemon(i)
+				break
 
 
 ## Kinetic burst (HEAM-limited). In mid-air with Kinetic dash it also throws the player forward.
@@ -255,7 +266,10 @@ func set_deck_out(v: bool) -> void:
 		daemon_target = null
 	if v and not WorldState.state.get_flag("deck_hint_shown"):
 		WorldState.state.set_flag("deck_hint_shown", true)
-		WorldState.notify.emit("Cyberdeck out — [R] upload DAEMON · [T] next DAEMON · [E] jack in at a WaveOS port · [Tab] loadout", "aug")
+		var dk := WorldState.state.deck
+		var names: Array = dk.daemons.map(func(x: String) -> String: return dk.daemon_name(x))
+		WorldState.notify.emit("Cyberdeck out — %d DAEMONs loaded: %s. [T], mouse wheel or 1–%d to choose · [R] upload into a target's implants · [E] jack in at a WaveOS port · [Tab] loadout" % [
+			names.size(), ", ".join(names), names.size()], "aug")
 	deck_toggled.emit(v)
 	_refresh_target_prompt()
 
@@ -286,11 +300,25 @@ func cycle_daemon(step: int) -> void:
 	var d := WorldState.state.deck
 	if not deck_out or not upload.is_empty():
 		return
-	var id := d.select_next(step)
-	if id != "":
-		var st := d.stats(id)
-		WorldState.notify.emit("DAEMON · %s — %s · %d cycles%s" % [st.name, st.target, st.cost,
-			("  [" + ", ".join(st.ic.map(func(x: String) -> String: return d.ic_name(x))) + "]") if not (st.ic as Array).is_empty() else ""], "aug")
+	if d.select_next(step) != "":
+		_announce_daemon()
+
+
+## Picks the i-th loaded DAEMON (keys 1-4 with the deck out). False if there is none or an upload is running.
+func select_daemon(i: int) -> bool:
+	var d := WorldState.state.deck
+	if not deck_out or not upload.is_empty() or i < 0 or i >= d.daemons.size():
+		return false
+	d.select(d.daemons[i])
+	_announce_daemon()
+	return true
+
+
+func _announce_daemon() -> void:
+	var d := WorldState.state.deck
+	var st := d.stats(d.selected)
+	WorldState.notify.emit("DAEMON %d/%d · %s — %s · %d cycles%s" % [d.daemons.find(d.selected) + 1, d.daemons.size(), st.name, st.target, st.cost,
+		("  [" + ", ".join(st.ic.map(func(x: String) -> String: return d.ic_name(x))) + "]") if not (st.ic as Array).is_empty() else ""], "aug")
 
 
 ## Starts uploading the selected DAEMON into the targeted guard's cyberware. Returns a reason on refusal.
@@ -419,11 +447,11 @@ func _build_deck_view() -> Node3D:
 	smat.roughness = 0.25
 	screen.material_override = smat
 	root.add_child(screen)
-	# Live readout on the deck screen: selected DAEMON and buffer (updated in _update_arm).
+	# Live readout on the deck screen: every loaded DAEMON (selected marked) and the buffer (updated in _update_arm).
 	deck_label = Label3D.new()
-	deck_label.position = Vector3(0, 0.0135, -0.012)
+	deck_label.position = Vector3(-0.03, 0.0135, -0.012)  # left-aligned text starts at the origin: shift it so the block sits centred
 	deck_label.rotation_degrees = Vector3(-90, 0, 0)
-	deck_label.pixel_size = 0.00022
+	deck_label.pixel_size = 0.00019
 	deck_label.font_size = 40
 	deck_label.outline_size = 0
 	deck_label.modulate = Color(0.5, 1.0, 0.92)
@@ -456,6 +484,7 @@ func _physics_process(dt: float) -> void:
 	motor.parkour = auto_target == Vector3.INF
 	motor.speed_mult = aug.speed_multiplier()
 	motor.step(it, dt)
+	_fall_guard()
 	var hv := Vector3(velocity.x, 0, velocity.z)
 	_bob(hv.length() if motor.mode == Locomotion.M.GROUND else 0.0, dt, it.run)
 	_update_eye(dt)
@@ -463,6 +492,24 @@ func _physics_process(dt: float) -> void:
 	_update_target()
 	_update_daemon(dt)
 	_update_arm(dt)
+
+
+## Safety net for the open parkour: should the player ever end up below the level (a gap no probe caught), put them
+## back on the last ground they stood on. Physical world only; the Deep Sea domain has its own floors.
+const OOB_Y := -6.0
+
+
+func _fall_guard() -> void:
+	if WorldState.state.current_domain != "physical":
+		_safe_pos = Vector3.INF
+		return
+	if is_on_floor() and motor.mode == Locomotion.M.GROUND:
+		_safe_pos = global_position
+	elif global_position.y < OOB_Y and _safe_pos != Vector3.INF:
+		global_position = _safe_pos
+		reset_motion()
+		falls_recovered += 1
+		WorldState.notify.emit("Lost your footing — back on solid ground", "warning")
 
 
 ## This tick's controls: test simulation, else keyboard (when input is enabled), then the autopilot on top.
@@ -621,10 +668,16 @@ func _update_arm(dt: float) -> void:
 		deck_view.position = deck_view.position.lerp(dp + sway, k)
 		deck_view.visible = deck_view.position.y > -0.55
 		if deck_view.visible and deck_label != null:
+			# Every loaded DAEMON on the deck's own screen, the selected one marked.
 			var dk := WorldState.state.deck
-			var st := dk.stats(dk.selected)
-			var up := "" if upload.is_empty() else "\nUPLOAD %d%%" % int(100.0 * float(upload.t) / maxf(float(upload.need), 0.01))
-			deck_label.text = "%s\nbuf %.1f/%d%s" % [st.name, dk.buffer, int(dk.buffer_max()), up]
+			var lines: Array[String] = []
+			for i in dk.daemons.size():
+				var id: String = dk.daemons[i]
+				lines.append("%s%d %s" % ["> " if id == dk.selected else "  ", i + 1, dk.daemon_name(id)])
+			lines.append("buf %.1f/%d" % [dk.buffer, int(dk.buffer_max())])
+			if not upload.is_empty():
+				lines.append("UPLOAD %d%%" % int(100.0 * float(upload.t) / maxf(float(upload.need), 0.01)))
+			deck_label.text = "\n".join(lines)
 	if arm == null:
 		return
 	var aug := WorldState.state.augments

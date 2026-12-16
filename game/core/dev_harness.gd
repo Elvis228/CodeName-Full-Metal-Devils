@@ -193,6 +193,11 @@ func _shots() -> Array:
 			"post": "deck_screen", "note": "Tab cyberdeck screen, DECK tab: DAEMONs and IC slots"},
 		{"id": "24_mobility", "preset": "blue_hour", "rain": true, "cam": M.call("spawn"), "hud": true,
 			"post": "mobility", "note": "Tab cyberdeck screen, MOBILITY tab (one skill learned)"},
+		# Gameplay pass 2 (edges): level boundaries are marked with razor wire and are never climbed.
+		{"id": "25_boundary_west", "preset": "blue_hour", "rain": true, "cam": [Vector3(6.5, 1.74, -2.2), Vector3(0.2, 1.7, 1.2)], "hud": false,
+			"note": "west end: site fence with razor wire (level boundary, never climbed)"},
+		{"id": "26_boundary_alley", "preset": "blue_hour", "rain": true, "cam": [Vector3(37.0, 1.74, -4.6), Vector3(37.0, 1.6, -9.0)], "hud": false,
+			"note": "alley fence with razor wire (boundary); crates and barrel now have colliders matching the models"},
 	]
 
 
@@ -379,7 +384,7 @@ func _post_shot(shot: Dictionary) -> void:
 			gr.ui.toggle_journal(1)
 			await frames(2)
 		"mobility":
-			s.mobility.unlock("climb")
+			s.mobility.unlock("wall_climb")
 			gr.ui.toggle_journal(2)
 			await frames(2)
 

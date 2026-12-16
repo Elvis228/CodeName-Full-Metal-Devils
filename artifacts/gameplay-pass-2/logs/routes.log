@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+VelaStreet built in 1104 ms: { "glb": 386, "boxes": 193, "colliders": 120, "lights": 47, "shadow_lights": 6 }
+ROUTE social                 PASS  (24 checks, 1767 ms)
+ROUTE stealth                PASS  (18 checks, 6360 ms)
+ROUTE digital                PASS  (22 checks, 4742 ms)
+ROUTE late_switch            PASS  (16 checks, 1016 ms)
+ROUTE late_switch_physical   PASS  (9 checks, 959 ms)
+ROUTE alarm_recover          PASS  (6 checks, 2586 ms)
+ROUTE caught_reset           PASS  (8 checks, 527 ms)
+ROUTE save_load              PASS  (13 checks, 1010 ms)
+ROUTE scale_data             PASS  (7 checks, 10 ms)
+ROUTE audio                  PASS  (7 checks, 2215 ms)
+ROUTE mouse_look             PASS  (4 checks, 27 ms)
+ROUTE movement               PASS  (10 checks, 2523 ms)
+ROUTE slide                  PASS  (9 checks, 2728 ms)
+ROUTE parkour                PASS  (21 checks, 7571 ms)
+ROUTE wallrun                PASS  (9 checks, 3014 ms)
+ROUTE edges                  PASS  (8 checks, 2443 ms)
+ROUTE scan_tiers             PASS  (26 checks, 2064 ms)
+ROUTE deck_hack              PASS  (28 checks, 3326 ms)
+ROUTE hack_trace             PASS  (11 checks, 78 ms)
+ROUTE daemons                PASS  (33 checks, 5163 ms)
+ROUTE deck_ui                PASS  (17 checks, 445 ms)
+VelaStreet built in 35 ms: { "glb": 386, "boxes": 193, "colliders": 120, "lights": 47, "shadow_lights": 6 }
+ROUTE restart                PASS  (34 checks, 2888 ms)
+DevHarness done, exit 0
+WARNING: 206 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 15 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

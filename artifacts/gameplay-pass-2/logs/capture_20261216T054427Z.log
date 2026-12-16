@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.318 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+VelaStreet built in 1525 ms: { "glb": 386, "boxes": 193, "colliders": 120, "lights": 47, "shadow_lights": 6 }
+capture 19_yard_lit: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/19_yard_lit.png luma=0.157 std=0.106 pass=true (52785 ms)
+capture 22_daemon: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/22_daemon.png luma=0.175 std=0.134 pass=true (59546 ms)
+capture 23_deck_screen: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/23_deck_screen.png luma=0.143 std=0.124 pass=true (46481 ms)
+capture 24_mobility: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/24_mobility.png luma=0.137 std=0.118 pass=true (41975 ms)
+capture 25_boundary_west: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/25_boundary_west.png luma=0.186 std=0.076 pass=true (32439 ms)
+capture 26_boundary_alley: /home/user/CodeName-Full-Metal-Devils/artifacts/gameplay-pass-2/screenshots/26_boundary_alley.png luma=0.111 std=0.059 pass=true (26810 ms)
+DevHarness done, exit 0
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 64 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

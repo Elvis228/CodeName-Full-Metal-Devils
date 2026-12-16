@@ -1,0 +1,74 @@
+{
+  "build_id": "dev",
+  "case": {
+    "checks": [
+      {
+        "desc": "10/10 dive cycles returned to the booth pose",
+        "ok": true
+      },
+      {
+        "desc": "node count stable across dives (2236 → 2242)",
+        "ok": true
+      },
+      {
+        "desc": "3/3 stability exhaustions ejected safely (lanes reset, stability restored)",
+        "ok": true
+      },
+      {
+        "desc": "lane table reset after ejection",
+        "ok": true
+      },
+      {
+        "desc": "40/40 save/load round trips identical",
+        "ok": true
+      },
+      {
+        "desc": "door state consistent after 60 rapid toggles (even count)",
+        "ok": true
+      },
+      {
+        "desc": "interrupted tweens settle closed (hinge 0.0°)",
+        "ok": true
+      },
+      {
+        "desc": "alarm loops end cleared with the record kept",
+        "ok": true
+      },
+      {
+        "desc": "single restore under spam (second refused)",
+        "ok": true
+      },
+      {
+        "desc": "fault note recorded once",
+        "ok": true
+      },
+      {
+        "desc": "scan cooldown enforced under spam (1 accepted)",
+        "ok": true
+      },
+      {
+        "desc": "scan contacts and highlights cleared after the scan window",
+        "ok": true
+      },
+      {
+        "desc": "node count back to baseline (2236 → 2237)",
+        "ok": true
+      }
+    ],
+    "log": [],
+    "metrics": {
+      "dive_cycles": 10,
+      "nodes_end": 2237.0,
+      "nodes_start": 2236.0,
+      "objects_end": 5616.0,
+      "objects_start": 5521.0,
+      "static_mem_mb": 366.929182052612
+    },
+    "ms": 7372,
+    "name": "stress",
+    "ok": true,
+    "t0": 1796
+  },
+  "suite": "stress",
+  "utc": "2026-12-16T05:51:14"
+}

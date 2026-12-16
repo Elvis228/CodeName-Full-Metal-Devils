@@ -1,35 +1,140 @@
 {
   "schema": 1,
-  "comment": "Mobility skill tree (gameplay pass, El's feedback). Values are invented for the prototype. innate abilities are always owned; the rest cost points earned from contract stages. Ids are referenced by player/locomotion.gd.",
+  "comment": "Mobility skill tree (gameplay pass, El's feedback). Values are invented for the prototype. innate abilities are always owned; the rest cost points earned from contract stages. Ids are referenced by player/locomotion.gd. legacy_refund pays back points spent on skills that later became innate (old saves).",
   "start_points": 3,
-  "stage_points": {"accepted": 1, "relay_restored": 2, "complete": 2},
+  "stage_points": {
+    "accepted": 1,
+    "relay_restored": 2,
+    "complete": 2
+  },
   "innate": [
-    {"id": "sprint", "name": "Sprint", "desc": "Hold Shift moving forward. Speed carries into jumps."},
-    {"id": "slide", "name": "Slide", "desc": "Crouch while sprinting to slide. Keeps your momentum and fits under low gaps. Jump out of a slide to carry the speed."},
-    {"id": "mantle", "name": "Mantle", "desc": "Jump at a ledge up to chest height to pull yourself onto it without breaking stride."}
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "desc": "Hold Shift moving forward. Speed carries into jumps."
+    },
+    {
+      "id": "slide",
+      "name": "Slide",
+      "desc": "Crouch while sprinting to slide. Keeps your momentum and fits under low gaps. Jump out of a slide to carry the speed."
+    },
+    {
+      "id": "mantle",
+      "name": "Mantle",
+      "desc": "Jump at a ledge up to chest height to pull yourself onto it without breaking stride."
+    },
+    {
+      "id": "climb",
+      "name": "Ledge grab",
+      "desc": "Jump at any edge you can reach: catch it, hang, shimmy left or right, then climb up, or crouch to drop. Works on walls, slabs, rails and fences."
+    },
+    {
+      "id": "clamber",
+      "name": "Clamber over",
+      "desc": "Rails, fences and thin walls: jump at them to go over the top and down the far side, even into a drop. Nothing is climbed if there is no floor beyond."
+    }
   ],
   "branches": [
-    {"id": "vertical", "name": "VERTICAL"},
-    {"id": "flow", "name": "FLOW"},
-    {"id": "wall", "name": "WALL"},
-    {"id": "kinetic", "name": "KINETIC"}
+    {
+      "id": "vertical",
+      "name": "VERTICAL"
+    },
+    {
+      "id": "flow",
+      "name": "FLOW"
+    },
+    {
+      "id": "wall",
+      "name": "WALL"
+    },
+    {
+      "id": "kinetic",
+      "name": "KINETIC"
+    }
   ],
   "skills": [
-    {"id": "climb", "branch": "vertical", "tier": 1, "cost": 1, "requires": [],
-     "name": "Climb", "desc": "Catch ledges above your head when you jump at them, hang, then climb up. Hold forward to climb straight through; crouch to drop."},
-    {"id": "wall_climb", "branch": "vertical", "tier": 2, "cost": 2, "requires": ["climb"],
-     "name": "Running wall grab", "desc": "Sprint at a wall and jump: run up it and grab a ledge far out of normal reach."},
-    {"id": "vault", "branch": "flow", "tier": 1, "cost": 1, "requires": [],
-     "name": "Speed vault", "desc": "Jump at a low obstacle while moving fast to vault over it without losing speed."},
-    {"id": "roll", "branch": "flow", "tier": 2, "cost": 1, "requires": ["vault"],
-     "name": "Breakfall roll", "desc": "Roll out of high drops while moving: no stagger, momentum kept."},
-    {"id": "wall_run", "branch": "wall", "tier": 1, "cost": 1, "requires": [],
-     "name": "Wall run", "desc": "Jump along a wall while sprinting to run on it for a moment. Jump to push off."},
-    {"id": "wall_jump", "branch": "wall", "tier": 2, "cost": 2, "requires": ["wall_run"],
-     "name": "Wall jump", "desc": "Kick hard off any wall you touch in the air, or chain from one wall run to the next."},
-    {"id": "slide_boost", "branch": "kinetic", "tier": 1, "cost": 1, "requires": [],
-     "name": "Power slide", "desc": "Longer, faster slides. Slide-jumps launch further."},
-    {"id": "air_dash", "branch": "kinetic", "tier": 2, "cost": 2, "requires": ["slide_boost"],
-     "name": "Kinetic dash", "desc": "Kinetic burst [Q] in mid-air dashes you forward. Shares the burst's HEAM load."}
-  ]
+    {
+      "id": "wall_climb",
+      "branch": "vertical",
+      "tier": 1,
+      "cost": 1,
+      "requires": [],
+      "name": "Running wall grab",
+      "desc": "Sprint at a wall and jump: run up it and catch an edge far out of normal reach."
+    },
+    {
+      "id": "quick_climb",
+      "branch": "vertical",
+      "tier": 2,
+      "cost": 1,
+      "requires": [
+        "wall_climb"
+      ],
+      "name": "Quick climb",
+      "desc": "Climb-ups and climb-overs in about half the time, and you come out running. From a hang, jump while pulling away to kick off the wall."
+    },
+    {
+      "id": "vault",
+      "branch": "flow",
+      "tier": 1,
+      "cost": 1,
+      "requires": [],
+      "name": "Speed vault",
+      "desc": "Jump at a low obstacle while moving fast to vault over it without losing speed."
+    },
+    {
+      "id": "roll",
+      "branch": "flow",
+      "tier": 2,
+      "cost": 1,
+      "requires": [
+        "vault"
+      ],
+      "name": "Breakfall roll",
+      "desc": "Roll out of high drops while moving: no stagger, momentum kept."
+    },
+    {
+      "id": "wall_run",
+      "branch": "wall",
+      "tier": 1,
+      "cost": 1,
+      "requires": [],
+      "name": "Wall run",
+      "desc": "Jump along a wall while sprinting to run on it for a moment. Jump to push off."
+    },
+    {
+      "id": "wall_jump",
+      "branch": "wall",
+      "tier": 2,
+      "cost": 2,
+      "requires": [
+        "wall_run"
+      ],
+      "name": "Wall jump",
+      "desc": "Kick hard off any wall you touch in the air, or chain from one wall run to the next."
+    },
+    {
+      "id": "slide_boost",
+      "branch": "kinetic",
+      "tier": 1,
+      "cost": 1,
+      "requires": [],
+      "name": "Power slide",
+      "desc": "Longer, faster slides. Slide-jumps launch further."
+    },
+    {
+      "id": "air_dash",
+      "branch": "kinetic",
+      "tier": 2,
+      "cost": 2,
+      "requires": [
+        "slide_boost"
+      ],
+      "name": "Kinetic dash",
+      "desc": "Kinetic burst [Q] in mid-air dashes you forward. Shares the burst's HEAM load."
+    }
+  ],
+  "legacy_refund": {
+    "climb": 1
+  }
 }

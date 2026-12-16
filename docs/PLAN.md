@@ -66,6 +66,19 @@ El asked for these in session; they change mechanics inside the same slice, not 
 Not done in this pass: parkour affordances placed in Vela Street itself (the course is a test course above the
 street), animation for the parkour moves (camera-only feel), and any balance pass with a human player.
 
+## Gameplay pass 2 (El's feedback after playing the first pass)
+El asked for these in session. Like the first pass, they change mechanics in the same slice, not its scope.
+
+| Item | Result |
+| --- | --- |
+| DAEMONs easy to miss | The deck panel and the deck in hand list every loaded DAEMON with cost, time and IC. Choose with T, the mouse wheel or 1–4 while the deck is out; each choice names the DAEMON. Route `daemons` |
+| Grab any reachable edge | Ledge grab is innate: catch any edge in reach, hang, shimmy (stops with both hands on the edge), climb up. Works on walls, slabs, rails and fences. Route `parkour` |
+| Jump over ledges, rails and edges | Clamber-over is innate: rails, fences and thin walls are gone over, including into a drop; Speed vault keeps the run. Nothing is climbed with no floor beyond. Routes `parkour`, `edges` |
+| Edges in Vela Street itself | Walkway and stair rails, the yard fence and crates work as the player sees them (rail colliders match the 1.05 m rails; prop colliders match the models). Level boundaries carry razor wire and are never climbed; a fall out of the level puts you back. Route `edges` |
+| Mobility tree | Climb is now innate (old saves get the point back). New tier-2 skill Quick climb: about half-time climb-ups and a kick-off from a hang |
+| Future driving and metro | Design note only: `docs/vehicles_and_transit.md`. Outside the v0.1 brief; needs El's scope approval, after the engine gate |
+| Graphics breakdown | `docs/graphics_uplift.md`: what each layer of the look needs (characters, animation, materials, architecture, lighting, effects, post), sources, tools, people and order |
+
 ## Roadmap after v0.1
 
 ### v0.2 — Visual uplift (Godot, same slice)
@@ -100,6 +113,9 @@ size on any engine. Aim for strong AA quality and judge it against the visual bi
 - the 60 FPS gate is measured on the target PC;
 - the character gate is passed, or explicitly deferred by El.
 
+**Detailed breakdown:** `docs/graphics_uplift.md` explains each step in plain terms, with sources, tools, people
+and "done when" checks. It also schedules player-body and parkour animation as v0.3, after characters.
+
 ### Engine decision gate (end of v0.2, El decides)
 Decide whether to stay on Godot or move to Unreal Engine. The brief requires owner approval to change engines.
 
@@ -122,3 +138,10 @@ the capture tooling.
     run builds, Python editor scripts, automation tests and screenshot captures there.
   - Code-first working style: C++, editor Python scripting and data, with minimal Blueprints. Blueprints are binary
     assets that cannot be reviewed in a diff.
+
+### Future: vehicles and metro (needs El's scope approval)
+El wants driving and, if needed, metro riding with the feel of a big first-person open-city RPG. The v0.1 brief rules
+out vehicle driving, and driving needs a far larger world, so this is a scope change for El to approve. Order: after
+v0.2 and after the engine decision gate, because vehicle physics, world streaming and traffic are where the engines
+differ most. The design, phases (D0–D3 driving, M0–M1 metro), "done when" checks and open canon questions are in
+`docs/vehicles_and_transit.md`.

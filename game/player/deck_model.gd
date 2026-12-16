@@ -144,6 +144,16 @@ func spend(daemon: String) -> bool:
 	return true
 
 
+## Selects a loaded DAEMON by id. False if it is not on the deck.
+func select(daemon: String) -> bool:
+	if not daemons.has(daemon):
+		return false
+	if selected != daemon:
+		selected = daemon
+		changed.emit()
+	return true
+
+
 func select_next(step: int = 1) -> String:
 	if daemons.is_empty():
 		return ""

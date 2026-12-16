@@ -1,0 +1,322 @@
+{
+	"engine": "4.8-stable (official)",
+	"failed": 0,
+	"headless": true,
+	"ms": 64,
+	"passed": 39,
+	"results": [
+		{
+			"checks": 7,
+			"failures": [],
+			"ms": 1,
+			"name": "test_heam_limits_burst",
+			"status": "passed",
+			"suite": "test_augments_puzzle"
+		},
+		{
+			"checks": 6,
+			"failures": [],
+			"ms": 0,
+			"name": "test_puzzle_coupling_and_determinism",
+			"status": "passed",
+			"suite": "test_augments_puzzle"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 0,
+			"name": "test_scan_cooldown",
+			"status": "passed",
+			"suite": "test_augments_puzzle"
+		},
+		{
+			"checks": 4,
+			"failures": [],
+			"ms": 0,
+			"name": "test_stability_and_ejection",
+			"status": "passed",
+			"suite": "test_augments_puzzle"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 1,
+			"name": "test_wrong_commit_costs_stability",
+			"status": "passed",
+			"suite": "test_augments_puzzle"
+		},
+		{
+			"checks": 9,
+			"failures": [],
+			"ms": 1,
+			"name": "test_buffer_spend_and_regen",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 0,
+			"name": "test_deck_data_validates",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 4,
+			"failures": [],
+			"ms": 1,
+			"name": "test_deck_save_roundtrip",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 10,
+			"failures": [],
+			"ms": 0,
+			"name": "test_hack_session_rules",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 11,
+			"failures": [],
+			"ms": 1,
+			"name": "test_ic_modifies_daemon_stats",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 15,
+			"failures": [],
+			"ms": 1,
+			"name": "test_mobility_tree_rules",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 1,
+			"name": "test_network_overrides_and_lights_save",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 1,
+			"name": "test_optics_purchase",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 9,
+			"failures": [],
+			"ms": 0,
+			"name": "test_secured_trace_raises_search",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 1,
+			"name": "test_stability_gates_actions",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 1,
+			"failures": [],
+			"ms": 0,
+			"name": "test_stage_awards_points",
+			"status": "passed",
+			"suite": "test_deck_mobility"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 2,
+			"name": "test_atomic_write_and_corrupt_file",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 4,
+			"failures": [],
+			"ms": 1,
+			"name": "test_contractor_token_and_alarm_reaction",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 8,
+			"failures": [],
+			"ms": 0,
+			"name": "test_dialogue_files_valid",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 7,
+			"failures": [],
+			"ms": 1,
+			"name": "test_liaison_conversation_accepts_contract",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 4,
+			"failures": [],
+			"ms": 0,
+			"name": "test_liaison_reacts_to_alarm_and_restoration",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 6,
+			"failures": [],
+			"ms": 0,
+			"name": "test_save_corruption_rejected",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 10,
+			"failures": [],
+			"ms": 1,
+			"name": "test_save_roundtrip",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 1,
+			"name": "test_unknown_ids_in_save_ignored",
+			"status": "passed",
+			"suite": "test_dialogue_save"
+		},
+		{
+			"checks": 6,
+			"failures": [],
+			"ms": 1,
+			"name": "test_digital_route_requires_puzzle",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 4,
+			"failures": [],
+			"ms": 0,
+			"name": "test_objective_text_per_stage",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 3,
+			"failures": [],
+			"ms": 0,
+			"name": "test_out_of_order_restore_before_accept",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 9,
+			"failures": [],
+			"ms": 1,
+			"name": "test_physical_restore_syncs_domain_lane_table",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 1,
+			"name": "test_report_requires_restore",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 0,
+			"name": "test_reward_granted_once_across_routes",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 11,
+			"failures": [],
+			"ms": 1,
+			"name": "test_social_route_converges",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 5,
+			"failures": [],
+			"ms": 0,
+			"name": "test_stealth_route_unnoticed",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 3,
+			"failures": [],
+			"ms": 0,
+			"name": "test_stealth_with_alarm_is_not_unnoticed",
+			"status": "passed",
+			"suite": "test_mission"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 0,
+			"name": "test_alarm_levels",
+			"status": "passed",
+			"suite": "test_network"
+		},
+		{
+			"checks": 1,
+			"failures": [],
+			"ms": 1,
+			"name": "test_network_data_validates",
+			"status": "passed",
+			"suite": "test_network"
+		},
+		{
+			"checks": 10,
+			"failures": [],
+			"ms": 0,
+			"name": "test_power_propagation_and_fail_safe_locks",
+			"status": "passed",
+			"suite": "test_network"
+		},
+		{
+			"checks": 2,
+			"failures": [],
+			"ms": 0,
+			"name": "test_power_source_off_cuts_everything",
+			"status": "passed",
+			"suite": "test_network"
+		},
+		{
+			"checks": 7,
+			"failures": [],
+			"ms": 1,
+			"name": "test_relay_restore_idempotent_and_domain_follows",
+			"status": "passed",
+			"suite": "test_network"
+		},
+		{
+			"checks": 7,
+			"failures": [],
+			"ms": 0,
+			"name": "test_token_scopes",
+			"status": "passed",
+			"suite": "test_network"
+		}
+	],
+	"total": 39
+}

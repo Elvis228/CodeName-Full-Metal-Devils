@@ -11,6 +11,8 @@ static var _scenes: Dictionary = {}
 var root: Node3D
 var body: StaticBody3D          # all static collision proxies (also the navmesh source)
 var see_body: StaticBody3D      # see-through blockers (fences, grilles): block movement, not sight (layer 16)
+var bound_body: StaticBody3D    # level boundaries: block like walls, never an edge for parkour (group no_climb)
+var bound_see_body: StaticBody3D  # boundary fences: see-through and never climbable
 var geo: Node3D                 # static render geometry
 var props: Node3D
 var lights: Node3D
@@ -32,6 +34,17 @@ func _init(level_root: Node3D, seed: int = 2207) -> void:
 	see_body.collision_mask = 0
 	see_body.add_to_group("nav_source")
 	root.add_child(see_body)
+	bound_body = StaticBody3D.new()
+	bound_body.name = "BoundaryCollision"
+	bound_body.collision_mask = 0
+	bound_see_body = StaticBody3D.new()
+	bound_see_body.name = "BoundarySeeThroughCollision"
+	bound_see_body.collision_layer = LAYER_SEE_THROUGH
+	bound_see_body.collision_mask = 0
+	for b: StaticBody3D in [bound_body, bound_see_body]:
+		b.add_to_group("nav_source")
+		b.add_to_group("no_climb")
+		root.add_child(b)
 	geo = _group("Geometry")
 	props = _group("Props")
 	lights = _group("Lights")
@@ -85,6 +98,46 @@ func collider_see(center: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO) -
 	body.remove_child(cs)
 	see_body.add_child(cs)
 	return cs
+
+
+## Level-boundary collider: blocks movement like any wall, but parkour never treats it as an edge
+## (Locomotion.is_no_climb). Mark it in the world too (razor_wire) so the rule is readable.
+func collider_bound(center: Vector3, size: Vector3, see_through: bool = false, rot: Vector3 = Vector3.ZERO) -> CollisionShape3D:
+	var cs := collider(center, size, rot)
+	body.remove_child(cs)
+	(bound_see_body if see_through else bound_body).add_child(cs)
+	return cs
+
+
+## Concertina razor wire along the top of a boundary, from `a` to `b` (both at the wire's base): one MultiMesh of
+## tilted rings, so the "not climbable" rule is visible.
+func razor_wire(a: Vector3, b: Vector3, radius: float = 0.2) -> MultiMeshInstance3D:
+	var run := b - a
+	var len := run.length()
+	var n := maxi(2, int(len / 0.22))
+	var ring := TorusMesh.new()
+	ring.inner_radius = radius - 0.012
+	ring.outer_radius = radius
+	ring.rings = 18
+	ring.ring_segments = 4
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = ring
+	mm.instance_count = n
+	var along := run / len
+	# TorusMesh lies in XZ (axis Y); turn its axis onto the wire, then tilt every other ring for the concertina look.
+	var base := Basis(Quaternion(Vector3.UP, along))
+	for i in n:
+		var t := (float(i) + 0.5) / float(n)
+		var tilt := Basis(Vector3.RIGHT, deg_to_rad(18.0 if i % 2 == 0 else -18.0))
+		mm.set_instance_transform(i, Transform3D(base * tilt, a + run * t + Vector3.UP * radius))
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = MaterialLibrary.get_mat("steel_brushed")
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.name = "RazorWire"
+	geo.add_child(mi)
+	return mi
 
 
 ## Render box (+ collider unless collide=false). mat: MaterialLibrary name or "ground:<kind>".

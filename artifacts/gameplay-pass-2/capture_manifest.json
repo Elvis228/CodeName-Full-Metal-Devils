@@ -1,0 +1,263 @@
+{
+  "build_id": "gameplay-pass-2",
+  "captures": [
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          61.2,
+          1.663,
+          -3.8
+        ],
+        "rotation_deg": [
+          -5.56,
+          -122.217,
+          0.0
+        ]
+      },
+      "capture_id": "19_yard_lit",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1571,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1064
+      },
+      "domain": "physical",
+      "file": "screenshots/19_yard_lit.png",
+      "height": 1080,
+      "hud": false,
+      "note": "yard with the floodlight on (reference for 20)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "35cc27eb394e65abe537e1fae6d0acab289f5cf7ba82cd6a39bdcc0b420a9764",
+      "utc": "2026-12-16T05:45:23",
+      "wall_ms": 52785,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          62.2,
+          1.621,
+          1.4
+        ],
+        "rotation_deg": [
+          -3.146,
+          -92.854,
+          0.0
+        ]
+      },
+      "capture_id": "22_daemon",
+      "checks": {
+        "black_fraction": 0.0165,
+        "mean_luma": 0.1751,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1339
+      },
+      "domain": "physical",
+      "file": "screenshots/22_daemon.png",
+      "height": 1080,
+      "hud": true,
+      "note": "deck in hand, BLINDSPOT uploading into the guard's optics (upload progress held at 62% for the still)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "aa4f017d3910542e8b3addc21d101035a6180e05ed2c3f6e98a4c47cc2193281",
+      "utc": "2026-12-16T05:46:23",
+      "wall_ms": 59546,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          5.0,
+          1.62,
+          0.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -82.03,
+          0.0
+        ]
+      },
+      "capture_id": "23_deck_screen",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1434,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1236
+      },
+      "domain": "physical",
+      "file": "screenshots/23_deck_screen.png",
+      "height": 1080,
+      "hud": true,
+      "note": "Tab cyberdeck screen, DECK tab: DAEMONs and IC slots",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "12efc9cc3e05bbf000c3be2d0effca72ce10f87ee0133c3440901750045d33bd",
+      "utc": "2026-12-16T05:47:10",
+      "wall_ms": 46481,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          5.0,
+          1.62,
+          0.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -82.03,
+          0.0
+        ]
+      },
+      "capture_id": "24_mobility",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1369,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.1176
+      },
+      "domain": "physical",
+      "file": "screenshots/24_mobility.png",
+      "height": 1080,
+      "hud": true,
+      "note": "Tab cyberdeck screen, MOBILITY tab (one skill learned)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "d2b894a4d2cf8e085056c136e079e6ea385634f280db5598353ee7c7cbd6ce97",
+      "utc": "2026-12-16T05:47:52",
+      "wall_ms": 41975,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          6.5,
+          1.621,
+          -2.2
+        ],
+        "rotation_deg": [
+          -0.32,
+          118.355,
+          0.0
+        ]
+      },
+      "capture_id": "25_boundary_west",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1862,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.076
+      },
+      "domain": "physical",
+      "file": "screenshots/25_boundary_west.png",
+      "height": 1080,
+      "hud": false,
+      "note": "west end: site fence with razor wire (level boundary, never climbed)",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "e5d943c549fb86a8ffaa3abffee22d10b5ba11531592bb98d8a9bdbdb1fd81b2",
+      "utc": "2026-12-16T05:48:25",
+      "wall_ms": 32439,
+      "wetness": 1.0,
+      "width": 1920
+    },
+    {
+      "camera": {
+        "fov_v": 65.0,
+        "position": [
+          37.0,
+          1.74,
+          -4.6
+        ],
+        "rotation_deg": [
+          -1.822,
+          0.0,
+          0.0
+        ]
+      },
+      "capture_id": "26_boundary_alley",
+      "checks": {
+        "black_fraction": 0.0,
+        "mean_luma": 0.1113,
+        "nonblack": true,
+        "nonuniform": true,
+        "pass": true,
+        "std_luma": 0.0592
+      },
+      "domain": "physical",
+      "file": "screenshots/26_boundary_alley.png",
+      "height": 1080,
+      "hud": false,
+      "note": "alley fence with razor wire (boundary); crates and barrel now have colliders matching the models",
+      "preset": "blue_hour",
+      "rain": true,
+      "rain_amount": 1.0,
+      "settle_frames": 24,
+      "setup": "",
+      "sha256": "3e486941878a898692f793660bbed14dde47c977593cbc6ed6505b4d21032a71",
+      "utc": "2026-12-16T05:48:53",
+      "wall_ms": 26810,
+      "wetness": 1.0,
+      "width": 1920
+    }
+  ],
+  "created_utc": "2026-12-16T05:44:29",
+  "note": "Real Forward+ renders read back from the viewport after frame_post_draw. On a GPU-less host the Vulkan device is Mesa lavapipe (CPU); frame times from such a host are not performance evidence.",
+  "profile": "quality",
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "api_version": "1.4.318",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_threads": 4,
+    "display_server": "X11",
+    "driver": "vulkan",
+    "godot": "4.7.2-stable (official)",
+    "msaa_3d": 0,
+    "os": "Linux",
+    "profile": "quality",
+    "rendering_method": "forward_plus",
+    "scaling_3d_scale": 1.0,
+    "vendor": "Unknown",
+    "window": [
+      1920,
+      1080
+    ]
+  },
+  "seed": 2207,
+  "settle_frames": 24
+}

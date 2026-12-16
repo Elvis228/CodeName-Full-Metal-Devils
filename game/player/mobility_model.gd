@@ -13,6 +13,7 @@ var branches: Array = []
 var innate: Array[String] = []
 var innate_defs: Array = []
 var stage_points: Dictionary = {}
+var legacy_refund: Dictionary = {}  # skill id -> points paid back if an old save learned a skill now innate
 var start_points: int = 0
 var unlocked: Array[String] = []
 var points: int = 0
@@ -30,6 +31,7 @@ func _init(data: Dictionary = {}) -> void:
 		innate_defs.append(i)
 	branches = d.get("branches", [])
 	stage_points = d.get("stage_points", {})
+	legacy_refund = d.get("legacy_refund", {})
 	start_points = int(d.get("start_points", 0))
 	points = start_points
 
@@ -102,9 +104,12 @@ func to_dict() -> Dictionary:
 
 func apply_dict(d: Dictionary) -> void:
 	unlocked.clear()
+	var refund := 0
 	for id: Variant in d.get("unlocked", []):
 		if defs.has(str(id)) and not unlocked.has(str(id)):
 			unlocked.append(str(id))
-	points = maxi(0, int(d.get("points", start_points)))
+		elif legacy_refund.has(str(id)):
+			refund += int(legacy_refund[str(id)])  # bought in an older build, innate now: points back
+	points = maxi(0, int(d.get("points", start_points))) + refund
 	awarded.assign((d.get("awarded", []) as Array).map(func(v): return str(v)))
 	changed.emit()

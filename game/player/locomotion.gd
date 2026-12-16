@@ -5,16 +5,17 @@ extends RefCounted
 ## Ground: exponential acceleration toward the wish velocity. Speed above the current cap (a run-jump landing, a slide
 ## exit, the end of a burst) bleeds off over about a second instead of vanishing. Air: input steers and can add speed
 ## up to the wish speed, but never removes momentum, so a run-jump carries forward even with the keys released.
-## Parkour modes are gated by MobilityModel (Deck → Mobility). Probes only see world collision (layer 1):
-## see-through fences (16) and people (4) are never climbable, which keeps the annex yard's intended routes.
+## Parkour modes are gated by MobilityModel (Deck → Mobility). Any edge within reach can be caught: world collision
+## (layer 1) and see-through rails and fences (16), however thin. Surfaces in the "no_climb" group (level boundaries,
+## marked in the world with razor wire) never count, and nothing is climbed over unless there is floor beyond it.
 
 signal jumped
 signal landed(impact: float)
 signal slid
 signal mode_changed(from: int, to: int)
 
-enum M { GROUND, AIR, SLIDE, MANTLE, VAULT, HANG, CLIMB_UP, WALL_CLIMB, WALL_RUN, ROLL }
-const MODE_NAMES: Array[String] = ["ground", "air", "slide", "mantle", "vault", "hang", "climb_up", "wall_climb", "wall_run", "roll"]
+enum M { GROUND, AIR, SLIDE, MANTLE, VAULT, HANG, CLIMB_UP, WALL_CLIMB, WALL_RUN, ROLL, CLIMB_OVER }
+const MODE_NAMES: Array[String] = ["ground", "air", "slide", "mantle", "vault", "hang", "climb_up", "wall_climb", "wall_run", "roll", "climb_over"]
 
 
 ## One tick of controls. Filled from the keyboard, the autopilot or a test.
@@ -65,15 +66,25 @@ const SLIDE_JUMP_EXTRA_POWER := 1.1
 # Ledges and obstacles (heights are above the feet)
 const LEDGE_MIN := 0.4
 const MANTLE_GROUND_MAX := 1.35 # chest height, from standing with the jump key
-const MANTLE_AIR_MAX := 1.0     # without Climb, mid-air catches stop here
-const MANTLE_DIRECT_MAX := 1.2  # above this, Climb hangs first
-const CLIMB_REACH := 2.05       # with Climb: hands above the head
+const MANTLE_AIR_MAX := 1.0     # mid-air catches stop here if ledge grab is ever taken away (tests)
+const MANTLE_DIRECT_MAX := 1.2  # above this, a caught edge is hung from first
+const CLIMB_REACH := 2.2        # ledge grab: hands at full stretch above the head
 const PROBE_REACH := 0.6
+const PROBE_STEP := 0.1         # vertical spacing of the face rays
+const PROBE_MASK := 1 | 16      # world and see-through rails/fences
+const TOP_INSETS: Array[float] = [0.03, 0.07, 0.14, 0.3]
+const RAIL_MAX := 1.3           # a rail on a ledge's lip is climbed over if no taller than this
 const VAULT_MIN := 0.45
 const VAULT_MAX := 1.25
-const VAULT_DEPTH := 1.3
 const VAULT_SPEED := 3.6
+const OVER_DEPTH := 1.3         # a top deeper than this is a ledge to stand on, not something to go over
+const OVER_LAND_MAX := 1.3      # floor this far below the top: land on it; further: let go and drop
+const DROP_MAX := 8.0           # no floor within this below the far side: refused (never off the level)
 const HANG_DROP := 1.55         # feet below the ledge top while hanging (eyes just over the edge)
+const SHIMMY_SPEED := 1.3
+const SHIMMY_HAND := 0.3        # half the hand span: the leading hand must stay on the edge
+const EJECT_OUT := 4.6          # Quick climb: kick off the wall from a hang
+const EJECT_UP := 3.6
 # Walls
 const WALL_PROBE := 0.42
 const WALLRUN_MIN_SPEED := 4.0
@@ -114,6 +125,8 @@ var _roll_t := 0.0
 var _ledge_block := 0.0
 var _hang_push := 0.0
 var _ledge: Dictionary = {}
+var _shimmied := false
+var _sc_air := false            # the scripted move ends in the air (a drop over a rail or fence)
 var _wall_n := Vector3.ZERO
 var _wr_side := 0.0
 var _wr_block_n := Vector3.ZERO
@@ -160,7 +173,7 @@ func reset() -> void:
 ## 0..1 progress through a scripted move (mantle, vault, climb-up, roll); 0 otherwise. Drives camera cues.
 func scripted_u() -> float:
 	match mode:
-		M.MANTLE, M.VAULT, M.CLIMB_UP:
+		M.MANTLE, M.VAULT, M.CLIMB_UP, M.CLIMB_OVER:
 			return clampf(_mode_t / _sc_dur, 0.0, 1.0)
 		M.ROLL:
 			return clampf(_mode_t / ROLL_TIME, 0.0, 1.0)
@@ -174,7 +187,7 @@ func camera_roll() -> float:
 			return -_wr_side * 11.0
 		M.SLIDE:
 			return 3.0
-		M.MANTLE, M.CLIMB_UP:
+		M.MANTLE, M.CLIMB_UP, M.CLIMB_OVER:
 			return 2.5 * sin(scripted_u() * PI)
 	return 0.0
 
@@ -183,7 +196,7 @@ func camera_roll() -> float:
 func camera_pitch() -> float:
 	var u := scripted_u()
 	match mode:
-		M.MANTLE, M.CLIMB_UP:
+		M.MANTLE, M.CLIMB_UP, M.CLIMB_OVER:
 			return -0.14 * sin(u * PI)
 		M.VAULT:
 			return -0.08 * sin(u * PI)
@@ -222,7 +235,7 @@ func step(it: Intent, dt: float) -> void:
 	_wr_block_t = maxf(0.0, _wr_block_t - dt)
 	_ledge_block = maxf(0.0, _ledge_block - dt)
 	match mode:
-		M.MANTLE, M.VAULT, M.CLIMB_UP:
+		M.MANTLE, M.VAULT, M.CLIMB_UP, M.CLIMB_OVER:
 			_step_scripted(dt)
 		M.HANG:
 			_step_hang(it, dt)
@@ -468,6 +481,12 @@ func _ray(from: Vector3, to: Vector3, mask: int = 1) -> Dictionary:
 	return _space().intersect_ray(q)
 
 
+## Level boundaries (anything in the "no_climb" group) are never edges: to the probes they are plain walls.
+static func is_no_climb(hit: Dictionary) -> bool:
+	var c: Variant = hit.get("collider")
+	return c is Node and (c as Node).is_in_group("no_climb")
+
+
 ## A capsule standing at `feet` overlaps nothing (world, people, fences).
 func capsule_free(feet: Vector3, low: bool = true) -> bool:
 	var q := PhysicsShapeQueryParameters3D.new()
@@ -479,90 +498,218 @@ func capsule_free(feet: Vector3, low: bool = true) -> bool:
 	return _space().intersect_shape(q, 1).is_empty()
 
 
-## The near face and top of an obstacle in front: {"face", "n" (horizontal face normal), "top", "h"} or {}.
-func _probe_edge(dir: Vector3, min_h: float, max_h: float, reach: float) -> Dictionary:
+## Every edge in front of the player between min_h and max_h above the feet, lowest first: the top of anything with
+## a near face there, however thin (a rail, a fence, a slab). World (1) and see-through rails and fences (16) count;
+## no_climb surfaces never do. Each: {"face", "n" (flat face normal, toward the player), "top", "h", "inset"}.
+func edges(dir: Vector3, min_h: float, max_h: float, reach: float) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	dir = Vector3(dir.x, 0.0, dir.z)
 	if dir.length_squared() < 0.0001:
-		return {}
+		return out
 	dir = dir.normalized()
 	var feet := body.global_position
-	var face := {}
+	var y_hi := feet.y + max_h + 0.3
+	var known_top := -INF
 	var h := min_h + 0.05
 	while h <= max_h + 0.01:
-		var o := feet + Vector3.UP * h
-		var hit := _ray(o, o + dir * (Player.RADIUS + reach))
-		if not hit.is_empty() and absf((hit.normal as Vector3).y) < 0.5:
-			face = hit
-			break
-		h += 0.2
-	if face.is_empty():
-		return {}
-	var n := Vector3(face.normal.x, 0.0, face.normal.z).normalized()
-	if n.dot(-dir) < 0.5:
-		return {}  # glancing (more than 60° off): not this surface
-	var fp: Vector3 = face.position
-	for d: float in [0.12, 0.3]:
-		var c := Vector3(fp.x, feet.y, fp.z) - n * d
-		var top := _ray(c + Vector3.UP * (max_h + 0.3), c + Vector3.UP * (min_h - 0.05))
-		if top.is_empty() or (top.normal as Vector3).y < 0.7:
+		var hy := feet.y + h
+		h += PROBE_STEP
+		if hy <= known_top + 0.02:
+			continue  # still the face of an obstacle whose top is known
+		var o := Vector3(feet.x, hy, feet.z)
+		var hit := _ray(o, o + dir * (Player.RADIUS + reach), PROBE_MASK)
+		if hit.is_empty() or absf((hit.normal as Vector3).y) >= 0.5:
 			continue
-		var th: float = (top.position as Vector3).y - feet.y
-		if th < min_h or th > max_h:
+		if is_no_climb(hit):
+			break  # a boundary in front: nothing above it is an edge
+		var n := Vector3(hit.normal.x, 0.0, hit.normal.z).normalized()
+		if n.dot(-dir) < 0.5:
+			continue  # glancing (more than 60° off): not this surface
+		var fp: Vector3 = hit.position
+		var top := _top_behind(fp, n, y_hi, hy - 0.05)
+		if top.is_empty():
+			var hi := Vector3(feet.x, y_hi - 0.05, feet.z)
+			if not _ray(hi, hi + dir * (Player.RADIUS + reach + 0.1), PROBE_MASK).is_empty():
+				break  # the face goes on above the reach
 			continue
-		return {"face": fp, "n": n, "top": top.position, "h": th}
+		var tp: Vector3 = top.position
+		known_top = tp.y
+		var th := tp.y - feet.y
+		if th >= min_h and th <= max_h:
+			out.append({"face": fp, "n": n, "top": tp, "h": th, "inset": float(top.inset)})
+	if out.is_empty():
+		var e := _edge_from_above(dir, feet, min_h, max_h, reach)
+		if not e.is_empty():
+			out.append(e)
+	return out
+
+
+## The top just behind a face point: the first surface a down ray meets at a few insets. Thin rails need the small ones.
+func _top_behind(fp: Vector3, n: Vector3, y_from: float, y_to: float) -> Dictionary:
+	for inset: float in TOP_INSETS:
+		var c := fp - n * inset
+		var hit := _ray(Vector3(c.x, y_from, c.z), Vector3(c.x, y_to, c.z), PROBE_MASK)
+		if hit.is_empty():
+			continue
+		if is_no_climb(hit) or (hit.normal as Vector3).y < 0.7:
+			return {}
+		return {"position": hit.position, "inset": inset}
 	return {}
 
 
-## A ledge the player can stand on: the edge plus floor and crouch room on top, and no ceiling over the climb.
+## Thin slabs can slip between the face rays: look down just ahead for a top, then find its face.
+func _edge_from_above(dir: Vector3, feet: Vector3, min_h: float, max_h: float, reach: float) -> Dictionary:
+	for d: float in [Player.RADIUS + 0.08, Player.RADIUS + 0.22, Player.RADIUS + 0.38]:
+		if d > Player.RADIUS + reach + 0.05:
+			break
+		var c := feet + dir * d
+		var hit := _ray(Vector3(c.x, feet.y + max_h + 0.3, c.z), Vector3(c.x, feet.y + min_h - 0.05, c.z), PROBE_MASK)
+		if hit.is_empty() or is_no_climb(hit) or (hit.normal as Vector3).y < 0.7:
+			continue
+		var ty: float = (hit.position as Vector3).y
+		if ty - feet.y < min_h or ty - feet.y > max_h:
+			continue
+		for dy: float in [0.03, 0.06, 0.09]:
+			var o := Vector3(feet.x, ty - dy, feet.z)
+			var f := _ray(o, o + dir * (d + 0.1), PROBE_MASK)
+			if f.is_empty() or is_no_climb(f) or absf((f.normal as Vector3).y) >= 0.5:
+				continue
+			var n := Vector3(f.normal.x, 0.0, f.normal.z).normalized()
+			if n.dot(-dir) < 0.5:
+				continue
+			return {"face": f.position, "n": n, "top": hit.position, "h": ty - feet.y, "inset": 0.05}
+	return {}
+
+
+## How far a top surface at `top_y` runs from `start` along `into` before it ends; -1 when it goes past `max_d`.
+func _top_depth(start: Vector3, into: Vector3, top_y: float, max_d: float) -> float:
+	var d := 0.0
+	while d <= max_d:
+		var c := start + into * d
+		var hit := _ray(Vector3(c.x, top_y + 0.1, c.z), Vector3(c.x, top_y - 0.15, c.z), PROBE_MASK)
+		if hit.is_empty():
+			return d
+		d += 0.05
+	return -1.0
+
+
+## A ledge the player can stand on, at any reachable height: an edge with floor and crouch room behind its lip, a
+## clear way over the lip (or over a thin rail on it) and no ceiling over the climb. Adds "land" and "peak".
 func find_ledge(dir: Vector3, min_h: float, max_h: float, reach: float = PROBE_REACH) -> Dictionary:
-	var e := _probe_edge(dir, min_h, max_h, reach)
-	if e.is_empty():
-		return {}
+	for e: Dictionary in edges(dir, min_h, max_h, reach):
+		var l := _stand_on(e)
+		if not l.is_empty():
+			return l
+	return {}
+
+
+func _stand_on(e: Dictionary) -> Dictionary:
 	var feet := body.global_position
 	var n: Vector3 = e.n
 	var top: Vector3 = e.top
 	var fp: Vector3 = e.face
-	var land := Vector3(fp.x, top.y, fp.z) - n * (Player.RADIUS + 0.14)
-	var floor_hit := _ray(land + Vector3.UP * 0.3, land + Vector3.DOWN * 0.3)
-	if floor_hit.is_empty() or (floor_hit.normal as Vector3).y < 0.7:
-		return {}  # thin wall: nothing to stand on
-	land.y = (floor_hit.position as Vector3).y
-	if not capsule_free(land):
-		return {}
+	var lip := Vector3(fp.x, top.y, fp.z)
+	var land := lip - n * (Player.RADIUS + 0.14)
+	var fl := _ray(land + Vector3.UP * 0.3, land + Vector3.DOWN * 0.3, PROBE_MASK)
+	if fl.is_empty() or (fl.normal as Vector3).y < 0.7 or is_no_climb(fl):
+		return {}  # thin: nothing to stand on (climb over it instead)
+	land.y = (fl.position as Vector3).y
 	if not _ray(feet + Vector3.UP * 1.2, Vector3(feet.x, top.y + 1.25, feet.z)).is_empty():
 		return {}  # a ceiling over the approach
-	e["land"] = land
-	return e
+	var peak := land.y
+	if not capsule_free(land) or not _ray(lip + n * 0.1 + Vector3.UP * 0.3, land + Vector3.UP * 0.3, PROBE_MASK).is_empty():
+		var r := _rail_on(lip, n)  # a balcony or landing with a rail on its lip: over the rail, onto the floor
+		if r.is_empty():
+			return {}
+		land = r.land
+		peak = r.peak
+	var l := e.duplicate()
+	l["land"] = land
+	l["peak"] = peak
+	l["kind"] = "up"
+	return l
 
 
-func _probe_vault(dir: Vector3, reach: float) -> Dictionary:
-	var e := _probe_edge(dir, VAULT_MIN, VAULT_MAX, reach)
-	if e.is_empty():
-		return {}
-	var feet := body.global_position
-	var into: Vector3 = -(e.n as Vector3)
+func _rail_on(lip: Vector3, n: Vector3) -> Dictionary:
+	for inset: float in [0.03, 0.08, 0.14, 0.22]:
+		var c := lip - n * inset
+		var hit := _ray(Vector3(c.x, lip.y + RAIL_MAX, c.z), Vector3(c.x, lip.y + 0.1, c.z), PROBE_MASK)
+		if hit.is_empty():
+			continue
+		if is_no_climb(hit) or (hit.normal as Vector3).y < 0.7:
+			return {}
+		var ry: float = (hit.position as Vector3).y
+		var depth := _top_depth(Vector3(c.x, ry, c.z), -n, ry, 0.5)
+		if depth < 0.0:
+			return {}
+		var land := lip - n * (inset + depth + Player.RADIUS + 0.12)
+		var fl := _ray(Vector3(land.x, lip.y + 0.3, land.z), Vector3(land.x, lip.y - 0.3, land.z), PROBE_MASK)
+		if fl.is_empty() or (fl.normal as Vector3).y < 0.7 or is_no_climb(fl):
+			return {}
+		land.y = (fl.position as Vector3).y
+		var mid := c - n * (depth * 0.5)
+		if not capsule_free(land) or not capsule_free(Vector3(mid.x, ry + 0.06, mid.z)):
+			return {}
+		return {"land": land, "peak": ry + 0.08}
+	return {}
+
+
+## Something thin to go over: a rail, a fence, a low wall with nothing to stand on. kind "over_land" ends on the floor
+## beyond (no more than OVER_LAND_MAX below the top); "over_drop" lets go just past the top and falls the rest. A far
+## side with no floor within DROP_MAX is refused, so a climb never leaves the level.
+func find_over(dir: Vector3, min_h: float, max_h: float, reach: float) -> Dictionary:
+	for e: Dictionary in edges(dir, min_h, max_h, reach):
+		var o := _over(e)
+		if not o.is_empty():
+			return o
+	return {}
+
+
+func _over(e: Dictionary) -> Dictionary:
+	var n: Vector3 = e.n
+	var into := -n
 	var fp: Vector3 = e.face
 	var top_y: float = (e.top as Vector3).y
-	var depth := -1.0
-	var d := 0.15
-	while d <= VAULT_DEPTH:
-		var c := Vector3(fp.x, top_y, fp.z) + into * d
-		if _ray(c + Vector3.UP * 0.1, c + Vector3.DOWN * 0.2).is_empty():
-			depth = d
-			break
-		d += 0.1
+	var depth := _top_depth(Vector3(fp.x, top_y, fp.z) + into * float(e.inset), into, top_y, OVER_DEPTH)
 	if depth < 0.0:
-		return {}  # too deep to clear: mantle onto it instead
-	var lx := Vector3(fp.x, feet.y, fp.z) + into * (depth + Player.RADIUS + 0.3)
-	var g := _ray(Vector3(lx.x, top_y + 0.1, lx.z), lx + Vector3.DOWN * 0.9)
-	if g.is_empty() or (g.normal as Vector3).y < 0.7:
-		return {}
-	var land: Vector3 = g.position
-	if land.y > feet.y + 0.35 or not capsule_free(land):
-		return {}
+		return {}  # deep enough to stand on: a ledge, not a rail
+	depth += float(e.inset)
 	if not capsule_free(Vector3(fp.x, top_y + 0.06, fp.z) + into * (depth * 0.5)):
 		return {}  # no room to pass over the top
-	return {"edge": e, "land": land, "top_y": top_y}
+	var far := Vector3(fp.x, top_y, fp.z) + into * (depth + Player.RADIUS + 0.12)
+	var g := _ray(far + Vector3.UP * 0.1, far + Vector3.DOWN * DROP_MAX, PROBE_MASK)
+	if g.is_empty() or (g.normal as Vector3).y < 0.7 or is_no_climb(g):
+		return {}  # nothing to land on beyond
+	var gy: float = (g.position as Vector3).y
+	if gy > top_y - 0.15:
+		return {}  # the far side is as high as the top: mantle onto it instead
+	var o := e.duplicate()
+	o["peak"] = top_y + 0.1
+	if gy >= top_y - OVER_LAND_MAX:
+		var land := Vector3(far.x, gy, far.z)
+		if not capsule_free(land):
+			return {}
+		o["land"] = land
+		o["kind"] = "over_land"
+	else:
+		var let_go := Vector3(far.x, top_y - 0.45, far.z)
+		if not capsule_free(let_go):
+			return {}
+		o["land"] = let_go
+		o["kind"] = "over_drop"
+	return o
+
+
+## The edge under the hands while hanging (after a shimmy it may not be the one first caught).
+func _edge_here() -> Dictionary:
+	for e: Dictionary in edges(-_wall_n, HANG_DROP - 0.35, HANG_DROP + 0.35, 0.3):
+		var l := _stand_on(e)
+		if not l.is_empty():
+			return l
+		var o := _over(e)
+		if not o.is_empty():
+			return o
+	return {}
 
 
 func _probe_side_wall(dir: Vector3) -> Dictionary:
@@ -601,28 +748,39 @@ func _try_vault(hv: Vector3, wish: Vector3) -> bool:
 	var dir := hv.normalized()
 	if wish.length_squared() > 0.01 and wish.normalized().dot(dir) < 0.5:
 		return false
-	var p := _probe_vault(dir, 0.55 + hv.length() * 0.06)
-	if p.is_empty():
+	var o := find_over(dir, VAULT_MIN, VAULT_MAX, 0.55 + hv.length() * 0.06)
+	if o.is_empty():
 		return false
-	var from := body.global_position
-	var to: Vector3 = p.land
-	var spd := hv.length()
-	var dist := Vector2(to.x - from.x, to.z - from.z).length()
-	var out := Vector3(to.x - from.x, 0.0, to.z - from.z).normalized()
-	_begin_scripted(M.VAULT, to, clampf(dist / maxf(spd, 4.0), 0.28, 0.7), float(p.top_y) + 0.08, out * spd * 0.97)
+	_begin_over(o, hv.length(), true)
 	return true
 
 
-## Without Speed vault a thin waist-high wall is still passable: a slow clamber that costs the momentum.
+## Without Speed vault a rail, a fence top or a thin low wall is still passable: a slower clamber that costs the run.
 func _try_clamber(dir: Vector3) -> bool:
-	var p := _probe_vault(dir, 0.75)
-	if p.is_empty():
+	if not can("clamber"):
 		return false
-	var to: Vector3 = p.land
-	var from := body.global_position
-	var out := Vector3(to.x - from.x, 0.0, to.z - from.z).normalized()
-	_begin_scripted(M.VAULT, to, 0.55 + float((p.edge as Dictionary).h) * 0.2, float(p.top_y) + 0.12, out * 1.5, "clamber")
+	var o := find_over(dir, VAULT_MIN, MANTLE_GROUND_MAX, 0.75)
+	if o.is_empty():
+		return false
+	_begin_over(o, 0.0, false)
 	return true
+
+
+func _begin_over(o: Dictionary, spd: float, fast: bool) -> void:
+	var from := body.global_position
+	var to: Vector3 = o.land
+	var flat := Vector3(to.x - from.x, 0.0, to.z - from.z)
+	var out := flat.normalized() if flat.length_squared() > 0.0001 else -(o.n as Vector3)
+	var drop: bool = o.kind == "over_drop"
+	var dur: float
+	var exit_v: Vector3
+	if fast:
+		dur = clampf(flat.length() / maxf(spd, 4.0), 0.25, 0.6)
+		exit_v = out * spd * (0.9 if drop else 0.97)
+	else:
+		dur = 0.5 + float(o.h) * 0.15
+		exit_v = out * (2.0 if drop else 1.5)
+	_begin_scripted(M.VAULT, to, dur, float(o.peak), exit_v, "vault" if fast else "clamber", drop)
 
 
 func _try_mantle_ground(hv: Vector3, wish: Vector3) -> bool:
@@ -636,31 +794,30 @@ func _try_mantle_ground(hv: Vector3, wish: Vector3) -> bool:
 	return true
 
 
+## In the air: catch any edge within reach. Low ones are mantled (or, if thin, gone over) at once; higher ones hang.
 func _try_air_ledge(wish: Vector3, hv: Vector3) -> bool:
 	if _ledge_block > 0.0 or wish.length_squared() < 0.04 or not can("mantle"):
 		return false
+	var dir := wish.normalized()
 	var reach_max := CLIMB_REACH if can("climb") else MANTLE_AIR_MAX
-	var l := find_ledge(wish.normalized(), LEDGE_MIN, reach_max, 0.42)
-	if l.is_empty():
-		# Jumped early at a low wall: vault it from the air (Speed vault keeps the run, otherwise a clamber).
-		var dir := wish.normalized()
-		var fast := can("vault") and hv.length() >= VAULT_SPEED and dir.dot(hv.normalized()) > 0.5
-		var p := _probe_vault(dir, 0.45)
-		if p.is_empty():
-			return false
-		var to: Vector3 = p.land
-		var from := body.global_position
-		var out := Vector3(to.x - from.x, 0.0, to.z - from.z).normalized()
-		if fast:
-			var spd := hv.length()
-			_begin_scripted(M.VAULT, to, clampf(Vector2(to.x - from.x, to.z - from.z).length() / spd, 0.25, 0.6), float(p.top_y) + 0.08, out * spd * 0.97)
+	var l := find_ledge(dir, LEDGE_MIN, reach_max, 0.42)
+	if not l.is_empty():
+		if float(l.h) <= MANTLE_DIRECT_MAX:
+			_begin_mantle(l, Vector2(body.velocity.x, body.velocity.z).length())
 		else:
-			_begin_scripted(M.VAULT, to, 0.55, float(p.top_y) + 0.12, out * 1.5, "clamber")
+			_enter_hang(l)
 		return true
-	if float(l.h) <= MANTLE_DIRECT_MAX:
-		_begin_mantle(l, Vector2(body.velocity.x, body.velocity.z).length())
+	if not can("clamber"):
+		return false
+	var o := find_over(dir, LEDGE_MIN, reach_max, 0.45)
+	if o.is_empty():
+		return false
+	if float(o.h) <= MANTLE_DIRECT_MAX:
+		var spd := hv.length()
+		var fast := can("vault") and spd >= VAULT_SPEED and dir.dot(hv / maxf(spd, 0.01)) > 0.5
+		_begin_over(o, spd, fast)
 	else:
-		_enter_hang(l)
+		_enter_hang(o)
 	return true
 
 
@@ -668,45 +825,116 @@ func _begin_mantle(l: Dictionary, spd_in: float) -> void:
 	var h: float = l.h
 	var n: Vector3 = l.n
 	_ledge = l
-	_begin_scripted(M.MANTLE, l.land, 0.2 + h * 0.2, 0.0, -n * clampf(spd_in * 0.8, 1.2, RUN))
+	var over_rail: float = float(l.get("peak", 0.0)) - (l.land as Vector3).y
+	_begin_scripted(M.MANTLE, l.land, 0.2 + h * 0.2 + maxf(over_rail, 0.0) * 0.25, float(l.get("peak", 0.0)), -n * clampf(spd_in * 0.8, 1.2, RUN))
 
 
 func _enter_hang(l: Dictionary) -> void:
-	_ledge = l
+	_ledge = l.duplicate()
 	_wall_n = l.n
 	_sc_from = body.global_position
 	var fp: Vector3 = l.face
 	_sc_to = Vector3(fp.x, (l.top as Vector3).y - HANG_DROP, fp.z) + _wall_n * (Player.RADIUS + 0.04)
 	body.velocity = Vector3.ZERO
 	_hang_push = 0.0
+	_shimmied = false
 	_buffer = 0.0
 	_set_mode(M.HANG)
 	_event("hang")
 
 
+## Hanging: forward or jump climbs up (or over), left/right shimmies along the edge, crouch or back lets go.
+## With Quick climb, jump while pulling away kicks off the wall instead.
 func _step_hang(it: Intent, dt: float) -> void:
 	var u := clampf(_mode_t / 0.12, 0.0, 1.0)
-	body.global_position = _sc_from.lerp(_sc_to, 1.0 - (1.0 - u) * (1.0 - u))
 	body.velocity = Vector3.ZERO
 	if u < 1.0:
+		body.global_position = _sc_from.lerp(_sc_to, 1.0 - (1.0 - u) * (1.0 - u))
 		return
 	var wish := _wish(it)
+	var away := wish.dot(_wall_n) > 0.5
+	var side := Vector3(-_wall_n.z, 0.0, _wall_n.x)
+	var lat := wish.dot(side)
 	_hang_push = _hang_push + dt if wish.dot(-_wall_n) > 0.3 else 0.0
-	if _buffer > 0.0 or _hang_push > 0.08:
-		_begin_scripted(M.CLIMB_UP, _ledge.land, 0.5, 0.0, -_wall_n * 1.2)
-	elif it.crouch_pressed or wish.dot(_wall_n) > 0.5:
+	if _buffer > 0.0 and away and can("quick_climb"):
+		_buffer = 0.0
+		_ledge_block = 0.35
+		body.velocity = _wall_n * EJECT_OUT + Vector3.UP * EJECT_UP
+		_jump_rising = false
+		_set_mode(M.AIR)
+		_event("eject")
+		jumped.emit()
+		return
+	if (_buffer > 0.0 and not away) or _hang_push > 0.08:
+		_climb_from_hang()
+		return
+	if it.crouch_pressed or away:
 		_ledge_block = 0.4
 		body.velocity = _wall_n * 0.8
 		_set_mode(M.AIR)
 		_event("drop")
+		return
+	if absf(lat) > 0.35:
+		_shimmy(side * signf(lat) * SHIMMY_SPEED * dt)
 
 
-func _begin_scripted(kind: int, to: Vector3, dur: float, peak_y: float, exit_v: Vector3, ev: String = "") -> void:
+func _climb_from_hang() -> void:
+	var t := _edge_here()
+	if t.is_empty():
+		_buffer = 0.0
+		_hang_push = 0.0
+		return  # nothing to climb onto or over here: keep hanging
+	var quick := can("quick_climb")
+	if str(t.kind).begins_with("over"):
+		var drop: bool = t.kind == "over_drop"
+		_begin_scripted(M.CLIMB_OVER, t.land, 0.4 if quick else 0.65, float(t.peak), -_wall_n * (2.6 if quick else 1.5) + (Vector3.DOWN * 0.5 if drop else Vector3.ZERO), "climb_over", drop)
+	else:
+		_begin_scripted(M.CLIMB_UP, t.land, 0.3 if quick else 0.5, float(t.peak), -_wall_n * (RUN * 0.8 if quick else 1.2))
+
+
+## Moves the hanging body along the edge by `step` if the edge goes on there (a corner or a gap stops it).
+func _shimmy(step: Vector3) -> void:
+	var top_y: float = (_ledge.top as Vector3).y
+	var p2 := body.global_position + step
+	# The leading hand must still have edge under it: stop with both hands on the ledge, not half off it.
+	var lead := p2 + step.normalized() * SHIMMY_HAND
+	var lo := Vector3(lead.x, top_y - 0.1, lead.z)
+	var lf := _ray(lo, lo - _wall_n * (Player.RADIUS + 0.3), PROBE_MASK)
+	if lf.is_empty() or is_no_climb(lf) or (Vector3(lf.normal.x, 0.0, lf.normal.z).normalized()).dot(_wall_n) < 0.9:
+		return
+	if _top_behind(lf.position, _wall_n, top_y + 0.35, top_y - 0.35).is_empty():
+		return
+	var o := Vector3(p2.x, top_y - 0.1, p2.z)
+	var f := _ray(o, o - _wall_n * (Player.RADIUS + 0.3), PROBE_MASK)
+	if f.is_empty() or is_no_climb(f) or absf((f.normal as Vector3).y) >= 0.5:
+		return
+	var n := Vector3(f.normal.x, 0.0, f.normal.z).normalized()
+	if n.dot(_wall_n) < 0.9:
+		return
+	var fp: Vector3 = f.position
+	var t := _top_behind(fp, n, top_y + 0.35, top_y - 0.35)
+	if t.is_empty():
+		return
+	var tp: Vector3 = t.position
+	var to := Vector3(fp.x, tp.y - HANG_DROP, fp.z) + n * (Player.RADIUS + 0.04)
+	if not capsule_free(to, false):
+		return
+	body.global_position = to
+	_wall_n = n
+	_ledge["top"] = tp
+	_ledge["face"] = fp
+	if not _shimmied:
+		_shimmied = true
+		_event("shimmy")
+
+
+func _begin_scripted(kind: int, to: Vector3, dur: float, peak_y: float, exit_v: Vector3, ev: String = "", air_exit: bool = false) -> void:
 	_sc_from = body.global_position
 	_sc_to = to
 	_sc_dur = maxf(dur, 0.12)
 	_sc_peak = peak_y
 	_sc_exit = exit_v
+	_sc_air = air_exit
 	_buffer = 0.0
 	_coyote = 0.0
 	body.velocity = Vector3.ZERO
@@ -717,23 +945,39 @@ func _begin_scripted(kind: int, to: Vector3, dur: float, peak_y: float, exit_v: 
 
 func _step_scripted(_dt: float) -> void:
 	var u := clampf(_mode_t / _sc_dur, 0.0, 1.0)
+	var hi := maxf(_sc_peak, _sc_to.y)
 	var p: Vector3
-	if mode == M.VAULT:
-		var flat := _sc_from.lerp(_sc_to, u)
-		var y := lerpf(lerpf(_sc_from.y, _sc_peak, smoothstep(0.0, 0.35, u)), _sc_to.y, smoothstep(0.6, 1.0, u))
-		p = Vector3(flat.x, y, flat.z)
-	else:
-		# Rise first, then roll over the edge.
-		var r := minf(1.0, u / 0.7)
-		var rise := 1.0 - (1.0 - r) * (1.0 - r)
-		var over := smoothstep(0.3, 1.0, u)
-		p = Vector3(lerpf(_sc_from.x, _sc_to.x, over), lerpf(_sc_from.y, _sc_to.y, rise), lerpf(_sc_from.z, _sc_to.z, over))
+	match mode:
+		M.VAULT:
+			var flat := _sc_from.lerp(_sc_to, u)
+			var y := lerpf(lerpf(_sc_from.y, _sc_peak, smoothstep(0.0, 0.35, u)), _sc_to.y, smoothstep(0.6, 1.0, u))
+			p = Vector3(flat.x, y, flat.z)
+		M.CLIMB_OVER:
+			# Haul up to the top, swing over it, then down the far side.
+			var r := minf(1.0, u / 0.5)
+			var y := lerpf(_sc_from.y, hi, 1.0 - (1.0 - r) * (1.0 - r))
+			y = lerpf(y, _sc_to.y, smoothstep(0.7, 1.0, u))
+			var over := smoothstep(0.35, 0.9, u)
+			p = Vector3(lerpf(_sc_from.x, _sc_to.x, over), y, lerpf(_sc_from.z, _sc_to.z, over))
+		_:
+			# Mantle and climb-up: rise first (over any rail on the lip), then roll over the edge.
+			var r := minf(1.0, u / 0.7)
+			var y := lerpf(_sc_from.y, hi, 1.0 - (1.0 - r) * (1.0 - r))
+			if hi > _sc_to.y + 0.01:
+				y = lerpf(y, _sc_to.y, smoothstep(0.75, 1.0, u))
+			var over := smoothstep(0.3, 1.0, u)
+			p = Vector3(lerpf(_sc_from.x, _sc_to.x, over), y, lerpf(_sc_from.z, _sc_to.z, over))
 	body.global_position = p
 	body.velocity = Vector3.ZERO
 	if u >= 1.0:
 		body.velocity = _sc_exit
-		_coyote = COYOTE
-		_set_mode(M.GROUND)
+		if _sc_air:
+			_ledge_block = 0.3
+			_air_t = 0.3  # no wall run or grab straight out of a drop
+			_set_mode(M.AIR)
+		else:
+			_coyote = COYOTE
+			_set_mode(M.GROUND)
 
 
 # ------------------------------------------------------------------------------------------ walls
@@ -743,8 +987,8 @@ func _try_wall_climb(hv: Vector3) -> bool:
 	var dir := hv.normalized()
 	var o := body.global_position + Vector3.UP * 1.1
 	var hit := _ray(o, o + dir * (Player.RADIUS + 0.9))
-	if hit.is_empty() or absf((hit.normal as Vector3).y) > 0.3:
-		return false
+	if hit.is_empty() or absf((hit.normal as Vector3).y) > 0.3 or is_no_climb(hit):
+		return false  # boundaries (razor wire) are never run up
 	var n := Vector3(hit.normal.x, 0.0, hit.normal.z).normalized()
 	if n.dot(-dir) < 0.8:
 		return false  # more than ~37° off head-on: that is a wall run, not a climb
@@ -764,11 +1008,15 @@ func _step_wall_climb(it: Intent, dt: float) -> void:
 	var v := body.velocity
 	v.y -= WALLCLIMB_GRAVITY * dt
 	var l := find_ledge(-_wall_n, LEDGE_MIN, CLIMB_REACH, 0.5)
+	if l.is_empty() and can("clamber"):
+		l = find_over(-_wall_n, LEDGE_MIN, CLIMB_REACH, 0.5)
 	if not l.is_empty():
-		if float(l.h) <= MANTLE_DIRECT_MAX:
+		if float(l.h) > MANTLE_DIRECT_MAX:
+			_enter_hang(l)
+		elif l.kind == "up":
 			_begin_mantle(l, 2.0)
 		else:
-			_enter_hang(l)
+			_begin_over(l, 0.0, false)
 		return
 	if _buffer > 0.0 and can("wall_jump"):
 		_buffer = 0.0
